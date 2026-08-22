@@ -1,0 +1,2009 @@
+1
+00:00:00,000 --> 00:00:02,045
+核心概念一
+Core concept number one,
+
+2
+00:00:02,045 --> 00:00:04,195
+XML结构化系统提示
+XML structured system prompts.
+
+3
+00:00:04,195 --> 00:00:06,605
+系统提示是设计元素
+System prompts are design artifacts.
+
+4
+00:00:06,605 --> 00:00:10,010
+考试将它们视为工程规范
+The exam treats them as engineering specifications,
+
+5
+00:00:10,010 --> 00:00:11,885
+非随意指示
+not casual instructions.
+
+6
+00:00:11,885 --> 00:00:13,245
+这里就是区别
+Here's the difference.
+
+7
+00:00:13,245 --> 00:00:15,340
+非结构化系统提示
+Unstructured system prompt.
+
+8
+00:00:15,340 --> 00:00:17,115
+您是一位乐于助人的助手
+You are a helpful assistant.
+
+9
+00:00:17,115 --> 00:00:19,025
+回答关于产品的问题
+Answer questions about products.
+
+10
+00:00:19,025 --> 00:00:20,390
+请提供需要翻译的文本
+Be concise.
+
+11
+00:00:20,390 --> 00:00:22,620
+XML结构化系统提示
+XML structured system prompt.
+
+12
+00:00:22,620 --> 00:00:24,975
+考试直接测试这一点
+The exam tests this directly.
+
+13
+00:00:24,975 --> 00:00:31,605
+XML标签提示比无结构文本提高了约30%的可靠性
+XML tag prompts improve reliability by approximately 30% compared to unstructured text.
+
+14
+00:00:31,605 --> 00:00:32,300
+为什么？
+Why?
+
+15
+00:00:32,300 --> 00:00:33,810
+Claude可以解析结构
+Claude can parse structure.
+
+16
+00:00:33,810 --> 00:00:35,410
+标签创建边界
+Tags create boundaries.
+
+17
+00:00:35,410 --> 00:00:39,675
+该模型知道什么是指令、上下文和示例
+The model knows what's an instruction versus context versus example.
+
+18
+00:00:39,675 --> 00:00:40,840
+考试笔记
+Exam note.
+
+19
+00:00:40,840 --> 00:00:42,680
+考试领域，提示
+The exam domain, prompt,
+
+20
+00:00:42,680 --> 00:00:47,375
+将11%的问题分配给这个主题
+and context engineering allocates 11% of questions to this topic.
+
+21
+00:00:47,375 --> 00:00:52,720
+预期至少有三到四个问题要求您识别哪个系统提示
+Expect at least three to four questions asking you to identify which system-prompt
+
+22
+00:00:52,720 --> 00:00:55,175
+结构产生更可靠的输出
+structure produces more reliable outputs.
+
+23
+00:00:55,175 --> 00:00:58,760
+正确的答案总是涉及清晰的XML标签
+The correct answer always involves clear XML tags.
+
+24
+00:00:58,760 --> 00:01:03,115
+常见错误，学生认为XML只是格式
+Common mistake, students think XML is just formatting.
+
+25
+00:01:03,115 --> 00:01:03,930
+错误
+Wrong.
+
+26
+00:01:03,930 --> 00:01:08,075
+XML使Claude能够区分不同类型的信息
+XML enables Claude to separate different kinds of information.
+
+27
+00:01:08,075 --> 00:01:09,315
+当你编写约束时
+When you write constraints,
+
+28
+00:01:09,315 --> 00:01:11,630
+永远不要做X/约束
+never do X slash constraints.
+
+29
+00:01:11,630 --> 00:01:16,110
+克劳德对这种情况的处理方式与段落中从未出现“做X”不同
+Claude treats that differently than if never do X appears in a paragraph.
+
+30
+00:01:16,110 --> 00:01:18,305
+考试将显示两个提示
+The exam will show two prompts,
+
+31
+00:01:18,305 --> 00:01:20,560
+一个有标签，一个没有标签
+one with tags, one without,
+
+32
+00:01:20,560 --> 00:01:23,200
+询问哪种能产生更一致的结果
+and ask which produces more consistent results.
+
+33
+00:01:23,200 --> 00:01:25,815
+始终选择XML结构化选项
+Always choose the XML structured option.
+
+34
+00:01:25,815 --> 00:01:27,620
+以下每个主要标签的功能
+Here's what each major tag does.
+
+35
+00:01:27,620 --> 00:01:31,670
+滚动设定了克劳德的身份和专业领域
+Roll sets Claude's identity and expertise domain.
+
+36
+00:01:31,670 --> 00:01:36,270
+指令、明确的步骤或规则克劳德必须遵守
+Instructions, explicit steps or rules Claude must follow.
+
+37
+00:01:36,270 --> 00:01:37,385
+上下文
+Context.
+
+38
+00:01:37,385 --> 00:01:39,245
+背景信息克劳德需要的
+Background information Claude needs,
+
+39
+00:01:39,245 --> 00:01:41,305
+但不应将其视为命令
+but shouldn't treat as commands.
+
+40
+00:01:41,305 --> 00:01:45,055
+以下将展示几个少样本演示的例子
+Examples, few-shot demonstrations will cover these next.
+
+41
+00:01:45,055 --> 00:01:46,555
+输出其分数格式
+Output in her score format.
+
+42
+00:01:46,555 --> 00:01:48,900
+指定结构、长度、
+Specifies structure, length,
+
+43
+00:01:48,900 --> 00:01:50,410
+或回复风格
+or style of response.
+
+44
+00:01:50,410 --> 00:01:52,315
+限制，硬性限制
+Constraints, hard limits,
+
+45
+00:01:52,315 --> 00:01:53,995
+克劳德绝不能做的事情
+what Claude must never do.
+
+46
+00:01:53,995 --> 00:01:56,220
+每次不需要所有六个标签
+You don't need all six tags every time.
+
+47
+00:01:56,220 --> 00:01:58,535
+使用能阐明你意图的内容
+Use what clarifies your intent.
+
+48
+00:01:58,535 --> 00:02:01,490
+考试测试你是否知道何时添加结构
+The exam tests whether you know when to add structure.
+
+49
+00:02:01,490 --> 00:02:02,325
+规则
+Rule.
+
+50
+00:02:02,325 --> 00:02:05,085
+如果您的提示包含多种信息
+If your prompt has more than one kind of information,
+
+51
+00:02:05,085 --> 00:02:07,020
+指令加上下文
+instructions plus context,
+
+52
+00:02:07,020 --> 00:02:08,845
+或规则加示例
+or rules plus examples.
+
+53
+00:02:08,845 --> 00:02:10,780
+使用XML标签
+Use XML tags.
+
+54
+00:02:10,780 --> 00:02:12,465
+核心概念二
+Core concept number two.
+
+55
+00:02:12,465 --> 00:02:13,905
+少量示例
+Few shot examples.
+
+56
+00:02:13,905 --> 00:02:19,050
+少量示例是展示你想要的精确行为的输入-输出对
+Few shot examples are input-output pairs that demonstrate the exact behavior you want.
+
+57
+00:02:19,050 --> 00:02:21,360
+考试测试三个方面的内容
+The exam tests three things,
+
+58
+00:02:21,360 --> 00:02:23,875
+格式、数字和多样性
+format, number, and diversity.
+
+59
+00:02:23,875 --> 00:02:24,460
+格式
+Format.
+
+60
+00:02:24,460 --> 00:02:28,480
+每个示例都必须清楚地显示输入和期望的输出
+Each example must show input and desired output clearly.
+
+61
+00:02:28,480 --> 00:02:31,635
+数字，考试明确测试这一点
+Number, the exam test this explicitly.
+
+62
+00:02:31,635 --> 00:02:33,465
+一个例子太少
+One example is too few.
+
+63
+00:02:33,465 --> 00:02:35,260
+一个示例显示了格式
+One example shows the format,
+
+64
+00:02:35,260 --> 00:02:36,710
+但不变化
+but not variation.
+
+65
+00:02:36,710 --> 00:02:39,385
+克劳德可能对这个单一案例过度拟合
+Claude might overfit to that single case.
+
+66
+00:02:39,385 --> 00:02:40,965
+考试支持的答案
+The exam-backed answer.
+
+67
+00:02:40,965 --> 00:02:43,185
+两个到五个例子效果最佳
+Two to five examples work best.
+
+68
+00:02:43,185 --> 00:02:45,375
+两个例子显示了变化
+Two examples show variation.
+
+69
+00:02:45,375 --> 00:02:48,120
+三个到五个例子涵盖了边缘情况
+Three to five examples cover edge cases.
+
+70
+00:02:48,120 --> 00:02:51,325
+你的浪费上下文窗口中超过五个
+More than five in your wasting context window,
+
+71
+00:02:51,325 --> 00:02:52,900
+五次之后效果递减
+diminishing returns after five.
+
+72
+00:02:52,900 --> 00:02:58,200
+考试笔记，预期会有类似“你应该提供多少个少样本例子”的问题
+Exam note, expect a question like how many few shot examples should you provide to
+
+73
+00:02:58,200 --> 00:03:00,035
+优化Claude的性能？
+optimize Claude's performance?
+
+74
+00:03:00,035 --> 00:03:03,060
+正确答案在二到五的范围之内
+The correct answer is in the two to five range.
+
+75
+00:03:03,060 --> 00:03:06,830
+选项如一个例子或10个以上例子都是错误的
+Options like one example or 10 plus examples are wrong.
+
+76
+00:03:06,830 --> 00:03:08,100
+记住这个
+Memorize this.
+
+77
+00:03:08,100 --> 00:03:10,515
+二到五为测试范围
+Two to five is the tested range.
+
+78
+00:03:10,515 --> 00:03:11,555
+多元性
+Diversity.
+
+79
+00:03:11,555 --> 00:03:14,660
+您的示例必须涵盖不同场景
+Your examples must cover different scenarios.
+
+80
+00:03:14,660 --> 00:03:17,935
+以上三个例子展示了不同的用户需求
+All three examples above show different user needs.
+
+81
+00:03:17,935 --> 00:03:20,175
+预算有限，性能导向
+Budget constrained, performance focused,
+
+82
+00:03:20,175 --> 00:03:21,535
+便携性优先
+portability focused.
+
+83
+00:03:21,535 --> 00:03:25,390
+如果这三个例子都是800美元以下的预算型笔记本电脑
+If all three examples were budget laptops under $800,
+
+84
+00:03:25,390 --> 00:03:28,325
+克劳德会倾向于便宜的建议
+Claude would bias toward cheap recommendations.
+
+85
+00:03:28,325 --> 00:03:32,040
+常见错误，学生提供的例子过于相似
+Common mistake, students provide examples that are too similar.
+
+86
+00:03:32,040 --> 00:03:36,335
+考试将展示一组少量示例并要求
+The exam will present a set of few-shot examples and ask,
+
+87
+00:03:36,335 --> 00:03:38,945
+哪个集合展示了足够的多样性？
+which set demonstrates sufficient diversity?
+
+88
+00:03:38,945 --> 00:03:42,390
+寻找在任务关键维度上有所不同的例子
+Look for examples that vary in the key dimensions of the task,
+
+89
+00:03:42,390 --> 00:03:44,750
+价格范围，产品类别
+price range, product category,
+
+90
+00:03:44,750 --> 00:03:46,165
+用户需求类型
+user requirement type,
+
+91
+00:03:46,165 --> 00:03:48,060
+思维链提示
+chain of thought prompting.
+
+92
+00:03:48,060 --> 00:03:52,310
+注意每个示例上述都包括答案前的推理
+Notice each example above includes reasoning before the answer.
+
+93
+00:03:52,310 --> 00:03:53,760
+这是思维链
+This is chain of thought.
+
+94
+00:03:53,760 --> 00:03:55,950
+你在教Claude展示其工作过程
+You're teaching Claude to show its work.
+
+95
+00:03:55,950 --> 00:03:57,750
+考试会测试这一点
+The exam tests this.
+
+96
+00:03:57,750 --> 00:04:00,475
+当你在少量示例中加入推理时
+When you include reasoning in your few-shot examples,
+
+97
+00:04:00,475 --> 00:04:03,430
+克劳德在其回应中产生推理
+Claude produces reasoning in its responses.
+
+98
+00:04:03,430 --> 00:04:09,200
+这可以提高复杂决策的准确性约20至25个百分点，因为
+This improves accuracy on complex decisions by approximately 20 to 25 percent because
+
+99
+00:04:09,200 --> 00:04:11,425
+克劳德在推理过程中自行纠正
+Claude self-corrects mid-reasoning.
+
+100
+00:04:11,425 --> 00:04:12,595
+考试笔记
+Exam note.
+
+101
+00:04:12,595 --> 00:04:16,825
+关于思维链的问题总是将其与直接回答格式进行对比
+Questions about chain of thought always contrast it with direct answer formats.
+
+102
+00:04:16,825 --> 00:04:21,085
+思维链选项包括中间步骤或推理
+The chain of thought option includes intermediate steps or reasoning.
+
+103
+00:04:21,085 --> 00:04:24,355
+直接回答选项直接跳转到输出
+The direct answer option jumps straight to the output.
+
+104
+00:04:24,355 --> 00:04:26,155
+四个复杂任务
+Four complex tasks.
+
+105
+00:04:26,155 --> 00:04:28,540
+任何需要多步逻辑的
+Anything requiring multi-step logic.
+
+106
+00:04:28,540 --> 00:04:31,220
+思维链是正确的考试答案
+Chain of thought is the correct exam answer.
+
+107
+00:04:31,220 --> 00:04:33,110
+扩展思考提示
+Extended thinking prompts.
+
+108
+00:04:33,110 --> 00:04:34,970
+这是一个较新的功能
+This is a newer capability.
+
+109
+00:04:34,970 --> 00:04:40,025
+当你添加扩展下划线思考标签或使用特定预填充内容时
+When you add extended underscore thinking tags or use specific pre-fills,
+
+110
+00:04:40,025 --> 00:04:43,645
+克劳德对复杂问题进行更深入的推理
+Claude engages deeper reasoning for complex problems.
+
+111
+00:04:43,645 --> 00:04:47,835
+考试可能需要多步骤分析的场景
+The exam may present a scenario requiring multi-step analysis,
+
+112
+00:04:47,835 --> 00:04:51,005
+类似于建筑设计的决策或调试
+like architectural design decisions or debugging,
+
+113
+00:04:51,005 --> 00:04:53,455
+询问应使用哪种提示技术
+and ask which prompting technique to use.
+
+114
+00:04:53,455 --> 00:04:58,290
+扩展思考在需要分析权衡时是正确的
+Extended thinking is correct when the problem requires analyzing tradeoffs,
+
+115
+00:04:58,290 --> 00:05:00,150
+考虑多条路径
+considering multiple paths,
+
+116
+00:05:00,150 --> 00:05:02,165
+或解决逐步逻辑
+or solving step-by-step logic,
+
+117
+00:05:02,165 --> 00:05:04,915
+格式，或者你可以使用这种思维方式
+the format, or you can use the thinking,
+
+118
+00:05:04,915 --> 00:05:09,465
+预填充模式，您以“让我仔细想想”开始Claude的回答
+pre-fill pattern where you start Claude's response with Let Me Think Through This,
+
+119
+00:05:09,465 --> 00:05:11,265
+克劳德继续说道
+and Claude continues from there.
+
+120
+00:05:11,265 --> 00:05:16,915
+考试笔记，扩展思维成本更高，因为Claude字面意义上输出其推理过程
+Exam note, Extended Thinking costs more tokens because Claude literally outputs its reason
+
+121
+00:05:16,915 --> 00:05:18,130
+推理过程
+reasoning process.
+
+122
+00:05:18,130 --> 00:05:21,630
+考试可能会询问何时使用它与标准思维链
+The exam may ask when to use it versus standard chain of thought.
+
+123
+00:05:21,630 --> 00:05:26,145
+在问题真正复杂时，使用扩展思维
+Use extended thinking when the problem is genuinely complex,
+
+124
+00:05:26,145 --> 00:05:27,810
+建筑决策
+architectural decisions,
+
+125
+00:05:27,810 --> 00:05:31,345
+调试多层问题或数学证明
+debugging multi-layered issues or mathematical proofs.
+
+126
+00:05:31,345 --> 00:05:36,440
+使用标准思维链进行日常多步骤任务，如产品推荐
+Use standard chain of thought for routine multi-step tasks like the product recommendation
+
+127
+00:05:36,440 --> 00:05:37,980
+以上示例
+examples above.
+
+128
+00:05:37,980 --> 00:05:39,880
+核心概念三
+Core concept number three,
+
+129
+00:05:39,880 --> 00:05:41,885
+结构化JSON输出
+structured JSON output.
+
+130
+00:05:41,885 --> 00:05:44,965
+非结构化输出，Claude返回优点
+Unstructured Output, Claude Returns Pros.
+
+131
+00:05:44,965 --> 00:05:47,245
+我推荐戴尔Insperon 15
+I recommend the Dell Insperon 15.
+
+132
+00:05:47,245 --> 00:05:51,765
+售价749美元，拥有16GB内存
+It costs $749 and has 16 gigabytes RAM.
+
+133
+00:05:51,765 --> 00:05:54,740
+结构化输出，Claude 返回 JSON
+Structured Output, Claude Returns JSON.
+
+134
+00:05:54,740 --> 00:05:57,960
+考试测试结构化输出输出执行
+The exam test structured output output enforcement.
+
+135
+00:05:57,960 --> 00:06:01,275
+没有执行，Claude的JSON输出会漂移
+Without enforcement, Claude's JSON output drifts.
+
+136
+00:06:01,275 --> 00:06:03,050
+有时它会添加字段
+Sometimes it adds fields,
+
+137
+00:06:03,050 --> 00:06:04,510
+有时它会省略它们
+sometimes it omits them,
+
+138
+00:06:04,510 --> 00:06:06,130
+有时它会改变类型
+sometimes it changes types,
+
+139
+00:06:06,130 --> 00:06:07,440
+字符串而不是数字
+string instead of number.
+
+140
+00:06:07,440 --> 00:06:08,600
+考試筆記
+Exam Note.
+
+141
+00:06:08,600 --> 00:06:12,435
+考试将提供一个场景，其中你需要可靠的JSON进行下载
+The exam will present a scenario where you need reliable JSON for down.
+
+142
+00:06:12,435 --> 00:06:13,865
+下游处理
+downstream processing,
+
+143
+00:06:13,865 --> 00:06:15,445
+将数据输入到数据库中
+feeding into a database,
+
+144
+00:06:15,445 --> 00:06:16,790
+触发自动化
+triggering automation,
+
+145
+00:06:16,790 --> 00:06:18,505
+或API集成
+or API integration.
+
+146
+00:06:18,505 --> 00:06:23,020
+确保Claude每次都生成有效的JSON
+The question asks how to ensure Claude produces valid JSON every time.
+
+147
+00:06:23,020 --> 00:06:25,745
+正确答案涉及模式强制执行
+The correct answer involves schema enforcement.
+
+148
+00:06:25,745 --> 00:06:29,740
+模式约束通过指定确切的结构来工作
+Schema enforcement works by specifying the exact structure.
+
+149
+00:06:29,740 --> 00:06:31,035
+常见错误
+Common mistake.
+
+150
+00:06:31,035 --> 00:06:33,080
+不严格执行模式
+Not enforcing schema strictly.
+
+151
+00:06:33,080 --> 00:06:35,395
+考试将显示输出漂移
+The exam will show output drift,
+
+152
+00:06:35,395 --> 00:06:38,570
+克劳德添加了一个未请求的折扣字段
+Claude adding a discount field that wasn't requested,
+
+153
+00:06:38,570 --> 00:06:41,300
+或把价格从数字改为字符串 $749
+or changing price from number to string $749.
+
+154
+00:06:41,300 --> 00:06:45,930
+正确的答案总是明确找到模式
+The correct answer is always to find the schema explicitly,
+
+155
+00:06:45,930 --> 00:06:49,575
+指定类型，并告知Claude不要偏离
+specify types, and tell Claude not to deviate.
+
+156
+00:06:49,575 --> 00:06:54,830
+考试还测试何时使用JSON模式与工具的格式化输出
+The exam also tests when to use JSON mode versus structured output with tools.
+
+157
+00:06:54,830 --> 00:06:56,140
+JSON模式
+JSON mode.
+
+158
+00:06:56,140 --> 00:06:57,915
+您希望Claude返回JSON
+You want Claude to return JSON,
+
+159
+00:06:57,915 --> 00:06:59,935
+但你正在自己处理解析
+but you're handling parsing yourself.
+
+160
+00:06:59,935 --> 00:07:02,135
+使用工具进行结构化输出
+Structured output with tools.
+
+161
+00:07:02,135 --> 00:07:04,925
+您正在使用函数调用或工具使用
+You're using function calling or tool use,
+
+162
+00:07:04,925 --> 00:07:07,735
+Claude必须与工具模式完全匹配
+and Claude must match the tool schema exactly.
+
+163
+00:07:07,735 --> 00:07:11,235
+工具使用时，模式强制执行是自动的
+For tool use, the schema enforcement is automatic.
+
+164
+00:07:11,235 --> 00:07:14,055
+Claude必须返回有效的工具输入
+Claude must return valid tool input.
+
+165
+00:07:14,055 --> 00:07:16,425
+直接JSON响应
+For direct JSON responses,
+
+166
+00:07:16,425 --> 00:07:19,175
+您通过系统提示指令执行它
+you enforce it via system prompt instructions.
+
+167
+00:07:19,175 --> 00:07:23,470
+考试注意事项，预期会有一道对比这两种方法的问题
+Exam note, expect a question contrasting these two approaches.
+
+168
+00:07:23,470 --> 00:07:27,150
+用户需要可靠的JSON用于数据库插入
+User needs reliable JSON for database insertion,
+
+169
+00:07:27,150 --> 00:07:29,790
+确保有效JSON的方法
+which approach ensures valid JSON.
+
+170
+00:07:29,790 --> 00:07:30,890
+选项A
+Option A.
+
+171
+00:07:30,890 --> 00:07:33,460
+请礼貌地请克劳德返回JSON
+Ask Claude politely to return JSON.
+
+172
+00:07:33,460 --> 00:07:35,245
+错误，没有执行
+Wrong, no enforcement.
+
+173
+00:07:35,245 --> 00:07:41,280
+选项B，在系统提示中定义JSON模式，并指示Claude不要偏离
+Option B, define JSON schema in system prompt and instruct Claude not to deviate.
+
+174
+00:07:41,280 --> 00:07:42,520
+正确
+Correct.
+
+175
+00:07:42,520 --> 00:07:43,925
+显式模式
+Explicit schema.
+
+176
+00:07:43,925 --> 00:07:45,160
+选项C
+Option C.
+
+177
+00:07:45,160 --> 00:07:48,335
+解析条款响应并随后修复错误
+Parse Clause response and fix errors afterward.
+
+178
+00:07:48,335 --> 00:07:49,130
+错误
+Wrong.
+
+179
+00:07:49,130 --> 00:07:50,920
+纠正错误是被动反应的
+Fixing errors is reactive,
+
+180
+00:07:50,920 --> 00:07:52,085
+不主动
+not proactive.
+
+181
+00:07:52,085 --> 00:07:54,635
+考试需要主动执行
+The exam wants proactive enforcement.
+
+182
+00:07:54,635 --> 00:07:56,530
+核心概念第四点
+Core concept number four.
+
+183
+00:07:56,530 --> 00:07:58,265
+上下文窗口管理
+Context window management.
+
+184
+00:07:58,265 --> 00:08:00,670
+上下文窗口是有限的
+Context window is finite.
+
+185
+00:08:00,670 --> 00:08:05,520
+当前语言模型中的上下文窗口量以数十万个标记计算
+Current clod models have context windows measured in hundreds of thousands of tokens,
+
+186
+00:08:05,520 --> 00:08:07,710
+但你不会获得无限空间
+but you don't get infinite space.
+
+187
+00:08:07,710 --> 00:08:09,890
+考试测试什么属于哪里
+The exam tests what belongs where.
+
+188
+00:08:09,890 --> 00:08:11,180
+系统提示
+System prompt.
+
+189
+00:08:11,180 --> 00:08:13,735
+角色、指令、约束
+role, instructions, constraints,
+
+190
+00:08:13,735 --> 00:08:16,395
+输出格式，以及fuchshot示例
+output format, and fuchshot examples.
+
+191
+00:08:16,395 --> 00:08:20,570
+任何定义Claude在所有交互中应如何表现的内容
+Anything that defines how Claude should behave across all interactions.
+
+192
+00:08:20,570 --> 00:08:24,795
+用户信息，此次交互的具体查询或任务
+User message, the specific query or task for this interaction.
+
+193
+00:08:24,795 --> 00:08:27,210
+针对此请求的特定联系
+Contact specific to this request.
+
+194
+00:08:27,210 --> 00:08:29,370
+工具，函数定义
+Tools, function definitions,
+
+195
+00:08:29,370 --> 00:08:32,855
+架构，以及Claude可以调用的外部数据源
+schemas, and external data sources Claude can call.
+
+196
+00:08:32,855 --> 00:08:36,835
+常见错误，学生把所有内容都丢进系统提示框
+Common mistake, students dump everything into the system prompt.
+
+197
+00:08:36,835 --> 00:08:40,640
+考试将展示一个开发者将产品目录数据放入场景
+The exam will show a scenario where a developer puts product catalog data,
+
+198
+00:08:40,640 --> 00:08:43,520
+数千个项目，输入到系统中
+thousands of items, into the system prompt.
+
+199
+00:08:43,520 --> 00:08:44,355
+错误
+Wrong.
+
+200
+00:08:44,355 --> 00:08:46,670
+产品目录属于工具类别
+Product catalog belongs in tools,
+
+201
+00:08:46,670 --> 00:08:49,390
+或者通过检索增强生成
+either via retrieval augmented generation,
+
+202
+00:08:49,390 --> 00:08:51,570
+R-A-G，或函数调用
+R-A-G, or function-calling.
+
+203
+00:08:51,570 --> 00:08:53,635
+系统提示用于行为
+System-prompt is for behavior,
+
+204
+00:08:53,635 --> 00:08:54,680
+非数据
+not data.
+
+205
+00:08:54,680 --> 00:08:55,770
+考试笔记
+Exam note.
+
+206
+00:08:55,770 --> 00:08:59,340
+关于上下文窗口管理的问题询问“X应该去哪里”
+Questions about context window management ask where should X go.
+
+207
+00:08:59,340 --> 00:09:01,125
+如果X是指令
+If X is instructions,
+
+208
+00:09:01,125 --> 00:09:02,230
+系统提示
+system prompt.
+
+209
+00:09:02,230 --> 00:09:04,255
+如果X是一个大数据集
+If X is a large data set,
+
+210
+00:09:04,255 --> 00:09:06,380
+工具，或R-A-G
+tools, or R-A-G.
+
+211
+00:09:06,380 --> 00:09:09,295
+如果X是特定用户请求
+If X is a specific user request,
+
+212
+00:09:09,295 --> 00:09:10,040
+用户消息
+user message.
+
+213
+00:09:10,040 --> 00:09:12,360
+记住这个分布
+Memorize this distribution.
+
+214
+00:09:12,360 --> 00:09:14,425
+另一个经过考试检验的概念
+Another exam-tested concept.
+
+215
+00:09:14,425 --> 00:09:17,975
+系统提示在多轮对话中持续存在
+System prompts persist across multi-turn conversations.
+
+216
+00:09:17,975 --> 00:09:20,350
+用户消息是特定于轮次的
+User messages are turn-specific.
+
+217
+00:09:20,350 --> 00:09:23,305
+如果您需要克劳德在回合间记住某些事情
+If you need Claude to remember something across turns,
+
+218
+00:09:23,305 --> 00:09:25,665
+你要么将其包含在系统提示中
+you either include it in the system prompt,
+
+219
+00:09:25,665 --> 00:09:28,865
+如果是行为上的，或者你使用了聊天历史
+if it's behavioral, or you use conversation history,
+
+220
+00:09:28,865 --> 00:09:30,710
+如果是前几回合的数据
+if it's data from previous turns.
+
+221
+00:09:30,710 --> 00:09:33,760
+系统提示大小近似规则
+Approximate rule for system prompt size,
+
+222
+00:09:33,760 --> 00:09:37,475
+大多数应用中保持在2,000到30-100个字符内
+keep it under 2,000 to 30-100 tokens for most applications.
+
+223
+00:09:37,475 --> 00:09:39,925
+这为用户消息留出空间
+That leaves room for user messages,
+
+224
+00:09:39,925 --> 00:09:42,135
+例子，以及工具输出
+examples, and tool outputs.
+
+225
+00:09:42,135 --> 00:09:44,865
+考试可能会涉及优化
+The exam may ask about optimization.
+
+226
+00:09:44,865 --> 00:09:46,520
+系统提示为5000
+System prompt is 5,000
+
+227
+00:09:46,520 --> 00:09:48,755
+令牌并导致延迟
+tokens and causing latency.
+
+228
+00:09:48,755 --> 00:09:49,790
+你应该做什么？
+What should you do?
+
+229
+00:09:49,790 --> 00:09:51,180
+正确答案
+Correct answer.
+
+230
+00:09:51,180 --> 00:09:54,335
+将数据移至工具，浓缩指令
+Move data to tools, condense instructions,
+
+231
+00:09:54,335 --> 00:09:56,485
+减少冗余示例
+reduce redundant examples.
+
+232
+00:09:56,485 --> 00:09:57,745
+实验室暂停
+Lab Pause.
+
+233
+00:09:57,745 --> 00:09:58,995
+实验7
+Lab 7.
+
+234
+00:09:58,995 --> 00:10:03,560
+XML结构化系统提示，包含少量示例和JSON架构
+XML structured system prompt with few shot examples and JSON schema.
+
+235
+00:10:03,560 --> 00:10:07,065
+在此处暂停并完成GitHub仓库中的第7个实验
+Pause here and complete Lab 7 in the GitHub repo.
+
+236
+00:10:07,065 --> 00:10:10,015
+您将使用XML标签编写一个系统提示
+You'll write a system prompt using XML tags.
+
+237
+00:10:10,015 --> 00:10:15,700
+{
+  "examples": [
+    {
+      "text": "在餐厅里，我向服务员点了份意大利面。",
+      "translation": "在餐厅里，我向服务员点了份意大利面。"
+    },
+    {
+      "text": "我决定利用周末去公园散步。",
+      "translation": "我决定利用周末去公园散步。"
+    },
+    {
+      "text": "老师鼓励学生们在学习中多提问。",
+      "translation": "老师鼓励学生们在学习中多提问。"
+    }
+  ]
+}
+include three few-shot examples demonstrating diverse scenarios and enforce a JSON output
+
+238
+00:10:15,700 --> 00:10:16,485
+模式
+schema.
+
+239
+00:10:16,485 --> 00:10:20,875
+您还将测试复杂的推理任务中的扩展思维能力
+You'll also test extended thinking for a complex reasoning task.
+
+240
+00:10:20,875 --> 00:10:23,555
+实验室大约需要20到25分钟
+The lab takes about 20 to 25 minutes.
+
+241
+00:10:23,555 --> 00:10:24,935
+期望输出
+Expected output.
+
+242
+00:10:24,935 --> 00:10:28,385
+Claude返回符合您方案的有效JSON
+Claude returns valid JSON matching your schema.
+
+243
+00:10:28,385 --> 00:10:30,140
+推理包含在内
+Reasoning is included.
+
+244
+00:10:30,140 --> 00:10:34,650
+扩展思考模式在提示下会显示中间问题解决步骤
+An extended thinking mode shows intermediate problem-solving steps when prompted.
+
+245
+00:10:34,650 --> 00:10:40,060
+回来确认Claude的JSON输出没有错误正确解析后
+Come back when you verified Claude's JSON output parses correctly without errors and
+
+246
+00:10:40,060 --> 00:10:42,425
+匹配您架构中的每个字段
+matches every field in your schema.
+
+247
+00:10:42,425 --> 00:10:44,180
+考试题目讲解
+Exam questions walk through.
+
+248
+00:10:44,180 --> 00:10:45,335
+问题 1.
+Question 1.
+
+249
+00:10:45,335 --> 00:10:50,105
+开发者需要Claude将客户支持工单分类
+A developer needs Claude to classify customer support tickets into categories.
+
+250
+00:10:50,105 --> 00:10:52,215
+账单，技术账户
+Billing, technical account.
+
+251
+00:10:52,215 --> 00:10:55,430
+开发者提供了一个账单票据的示例
+The developer provides one example of a billing ticket.
+
+252
+00:10:55,430 --> 00:10:58,280
+克劳德分类不一致
+Claude classifications are inconsistent.
+
+253
+00:10:58,280 --> 00:10:59,800
+开发者应该做什么？
+What should the developer do?
+
+254
+00:10:59,800 --> 00:11:00,535
+A.
+A.
+
+255
+00:11:00,535 --> 00:11:03,370
+为每个类别添加更详细的说明
+Add more detailed instructions about each category.
+
+256
+00:11:03,370 --> 00:11:04,085
+B.
+B.
+
+257
+00:11:04,085 --> 00:11:07,910
+将温度增加到0.9以增加更多变化
+Increase temperature to 0.9 for more variation.
+
+258
+00:11:07,910 --> 00:11:08,280
+C.
+C.
+
+259
+00:11:09,660 --> 00:11:12,170
+为每个类别提供三个例子
+to three examples for each category,
+
+260
+00:11:12,170 --> 00:11:14,265
+六个到九个总例
+six to nine total examples.
+
+261
+00:11:14,265 --> 00:11:18,810
+D，为每一类使用扩展思维模式
+D, use extended thinking mode for every classification.
+
+262
+00:11:18,810 --> 00:11:23,825
+答案，C，考试测试的是少样本示例数量和多样性
+Answer, C, the exam tests few-shot example number and diversity.
+
+263
+00:11:23,825 --> 00:11:26,690
+一个类别仅举一个例子是不够的
+One example per category is insufficient.
+
+264
+00:11:26,690 --> 00:11:31,195
+开发者需要每个类别多个示例以展示变化
+The developer needs multiple examples per category to show variation.
+
+265
+00:11:31,195 --> 00:11:33,335
+六个至九个总例子
+Six to nine total examples,
+
+266
+00:11:33,335 --> 00:11:35,360
+每个类别两到三个
+two to three per category,
+
+267
+00:11:35,360 --> 00:11:40,600
+在有三个不同任务的情况下，您需要在每个任务中提供两到五个示例
+is within the two to five examples per task guideline when you have three distinct tasks.
+
+268
+00:11:40,600 --> 00:11:41,830
+选项可能有所帮助
+Option it might help,
+
+269
+00:11:41,830 --> 00:11:44,460
+但没有解决核心问题
+but doesn't address the core issue.
+
+270
+00:11:44,460 --> 00:11:45,815
+缺乏示例
+Lack of examples.
+
+271
+00:11:45,815 --> 00:11:47,470
+选项B是错误的
+Option B is wrong.
+
+272
+00:11:47,470 --> 00:11:49,645
+更高温度增加了随机性
+Higher temperature adds randomness,
+
+273
+00:11:49,645 --> 00:11:50,990
+非一致性
+not consistency.
+
+274
+00:11:50,990 --> 00:11:51,985
+选项D
+Option D.
+
+275
+00:11:51,985 --> 00:11:53,130
+浪费代币
+Waste tokens.
+
+276
+00:11:53,130 --> 00:11:57,885
+车票分类并不复杂，不需要深入思考
+Ticket classification isn't complex enough to need extended thinking.
+
+277
+00:11:57,885 --> 00:11:59,065
+考试笔记
+Exam note.
+
+278
+00:11:59,065 --> 00:12:03,700
+这个问题测试你是否知道少量样本是解决不一致性的解决方案
+This question tests whether you know few shot examples are the solution to inconsistent
+
+279
+00:12:03,700 --> 00:12:06,860
+当仅有指令不起作用时，输出
+and outputs when instructions alone don't work.
+
+280
+00:12:06,860 --> 00:12:07,850
+问题2
+Question 2.
+
+281
+00:12:07,850 --> 00:12:10,795
+开发者系统提示包括指令
+A developer's system prompt includes instructions,
+
+282
+00:12:10,795 --> 00:12:13,750
+上下文、示例和约束
+context, examples, and constraints,
+
+283
+00:12:13,750 --> 00:12:15,435
+所有内容都在一个段落中
+all in a single paragraph.
+
+284
+00:12:15,435 --> 00:12:17,950
+克劳德有时会忽视约束
+Claude sometimes ignores constraints.
+
+285
+00:12:17,950 --> 00:12:19,495
+开发者应该做什么？
+What should the developer do?
+
+286
+00:12:19,495 --> 00:12:20,150
+A.
+A.
+
+287
+00:12:20,150 --> 00:12:23,385
+重复约束三次以示强调
+Repeat constraints three times for emphasis.
+
+288
+00:12:23,385 --> 00:12:24,170
+B.
+B.
+
+289
+00:12:24,170 --> 00:12:26,345
+将移动约束移至用户消息
+Move constraints to the user message.
+
+290
+00:12:26,345 --> 00:12:27,065
+C.
+C.
+
+291
+00:12:27,065 --> 00:12:30,035
+结构化系统提示的XML标签
+Structure the system prompt with XML tags.
+
+292
+00:12:30,035 --> 00:12:32,080
+指令，约束
+Instructions, constraints,
+
+293
+00:12:32,080 --> 00:12:32,520
+示例
+examples.
+
+294
+00:12:32,520 --> 00:12:33,810
+D.
+D.
+
+295
+00:12:33,810 --> 00:12:36,010
+缩短系统提示长度
+Reduce the system prompt length.
+
+296
+00:12:36,010 --> 00:12:36,380
+返回结果
+Answer.
+
+297
+00:12:37,860 --> 00:12:40,220
+该考试测试XML结构
+The exam tests XML structure.
+
+298
+00:12:40,220 --> 00:12:42,735
+当信息类型在优点中混合时
+When information types are mixed in pros,
+
+299
+00:12:42,735 --> 00:12:45,540
+克劳德无法可靠地解析边界
+Claude can't reliably parse boundaries.
+
+300
+00:12:45,540 --> 00:12:47,545
+XML标签解决此问题
+XML tag solve this.
+
+301
+00:12:47,545 --> 00:12:49,525
+选项A是错误的
+Option A is wrong.
+
+302
+00:12:49,525 --> 00:12:52,955
+重复会加重标记的负担，并不能提高解析能力
+Repetition weighs tokens and doesn't improve parsing.
+
+303
+00:12:52,955 --> 00:12:54,440
+选项B是错误的
+Option B is wrong.
+
+304
+00:12:54,440 --> 00:12:56,655
+约束属于系统提示中
+Constraints belong in the system prompt,
+
+305
+00:12:56,655 --> 00:12:58,145
+非用户消息
+not user messages.
+
+306
+00:12:58,145 --> 00:13:01,610
+选项D可能有所帮助，但并未解决根本原因
+Option D might help, but doesn't address the root cause.
+
+307
+00:13:01,610 --> 00:13:02,500
+缺乏结构
+Lack of structure.
+
+308
+00:13:02,500 --> 00:13:04,165
+常见错误
+Common mistake.
+
+309
+00:13:04,165 --> 00:13:06,505
+学生们认为问题是提示长度
+Students think the issue is prompt length.
+
+310
+00:13:06,505 --> 00:13:08,130
+问题在于结构
+The issue is structure.
+
+311
+00:13:08,130 --> 00:13:11,210
+考试将始终优先考虑结构化解决方案
+The exam will always prefer structural solutions,
+
+312
+00:13:11,210 --> 00:13:16,840
+XML标签，当问题涉及克劳德缺失特定内容时，应优先考虑基于长度的解决方案
+XML tags, over length-based solutions when a problem is about Claude missing specific
+
+313
+00:13:16,840 --> 00:13:18,165
+信息类型
+types of information.
+
+314
+00:13:18,165 --> 00:13:19,560
+问题 3.
+Question 3.
+
+315
+00:13:19,560 --> 00:13:24,960
+应用程序需要Claude以JSON格式返回产品推荐
+An application needs Claude to return product recommendations as JSON for database
+
+316
+00:13:24,960 --> 00:13:25,695
+插入
+insertion.
+
+317
+00:13:25,695 --> 00:13:28,040
+有时克劳德会回专业球
+Sometimes Claude returns pros,
+
+318
+00:13:28,040 --> 00:13:30,740
+有时带有额外字段的JSON
+sometimes JSON with extra fields.
+
+319
+00:13:30,740 --> 00:13:34,100
+开发者应如何强制执行JSON结构
+How should the developer enforce JSON structure.
+
+320
+00:13:34,100 --> 00:13:34,860
+A.
+A.
+
+321
+00:13:34,860 --> 00:13:37,510
+请礼貌地要求克劳德返回JSON
+Ask Claude to return JSON politely.
+
+322
+00:13:37,510 --> 00:13:38,435
+B.
+B.
+
+323
+00:13:38,435 --> 00:13:41,970
+解析Claude的回复并提取其中的JSON（如果存在）
+parse Claude's response and extract JSON if present.
+
+324
+00:13:41,970 --> 00:13:42,630
+C.
+C.
+
+325
+00:13:42,630 --> 00:13:47,475
+定义JSON模式，在系统提示中明确字段名称和类型
+Define JSON schema in system prompt with explicit field names and types.
+
+326
+00:13:47,475 --> 00:13:49,910
+指示克劳德不要偏离
+Instruct Claude not to deviate.
+
+327
+00:13:49,910 --> 00:13:50,620
+D.
+D.
+
+328
+00:13:50,620 --> 00:13:53,945
+使用温度0.0以降低变化
+Use temperature 0.0 to reduce variation.
+
+329
+00:13:53,945 --> 00:13:54,845
+返回结果
+Answer.
+
+330
+00:13:54,845 --> 00:13:55,560
+C.
+C.
+
+331
+00:13:55,560 --> 00:13:58,545
+考试测试结构化输出执行
+The exam test structured output enforcement.
+
+332
+00:13:58,545 --> 00:14:02,390
+系统提示中的模式定义是主动解决方案
+Schema definition in the system prompt is the proactive solution.
+
+333
+00:14:02,390 --> 00:14:04,260
+选项A太弱了
+Option A is too weak,
+
+334
+00:14:04,260 --> 00:14:05,955
+礼貌地不强制执行
+politely doesn't enforce.
+
+335
+00:14:05,955 --> 00:14:07,955
+选项B是反应性的
+Option B is reactive,
+
+336
+00:14:07,955 --> 00:14:09,635
+事后修复
+fixing after the fact.
+
+337
+00:14:09,635 --> 00:14:11,815
+选项D可能会减少差异
+Option D might reduce variation,
+
+338
+00:14:11,815 --> 00:14:13,505
+但不强制执行结构
+but doesn't enforce structure.
+
+339
+00:14:13,505 --> 00:14:17,040
+克劳德在0.0摄氏度时仍能返回专业选手
+Claude could still return pros at temperature 0.0.
+
+340
+00:14:17,040 --> 00:14:18,175
+考试笔记
+Exam note.
+
+341
+00:14:18,175 --> 00:14:23,380
+关于JSON输出的问题总是测试你是否知道如何显式地定义模式
+Questions about JSON output always test whether you know to define the schema explicitly.
+
+342
+00:14:23,380 --> 00:14:27,090
+正确答案包括向克劳德展示确切的架构
+The correct answer involves showing Claude the exact schema.
+
+343
+00:14:27,090 --> 00:14:28,340
+问题4
+Question 4.
+
+344
+00:14:28,340 --> 00:14:31,260
+开发者的系统提示为4000
+A developer's system prompt is 4,000
+
+345
+00:14:31,260 --> 00:14:35,105
+令牌和包含，500个项目的产品目录
+tokens and includes, a product catalog with 500 items.
+
+346
+00:14:35,105 --> 00:14:36,605
+API调用速度慢
+API calls are slow.
+
+347
+00:14:36,605 --> 00:14:38,120
+开发者应该做什么？
+What should the developer do?
+
+348
+00:14:38,120 --> 00:14:41,365
+将5个少样本示例减少到2个
+A, reduce few shot examples from 5 to 2.
+
+349
+00:14:41,365 --> 00:14:45,220
+将产品目录移至工具或RAG系统
+B, move product catalog to a tool or RAG system.
+
+350
+00:14:45,220 --> 00:14:46,120
+C.
+C.
+
+351
+00:14:46,120 --> 00:14:49,140
+增加最大令牌数以允许更长的上下文
+Increase max tokens to allow longer context.
+
+352
+00:14:49,140 --> 00:14:49,835
+D.
+D.
+
+353
+00:14:49,835 --> 00:14:53,900
+利用扩展思维帮助Claude更快地处理目录
+Use extended thinking to help Claude process the catalog faster.
+
+354
+00:14:53,900 --> 00:14:55,330
+答案，B
+Answer, B.
+
+355
+00:14:55,330 --> 00:14:57,880
+考试测试上下文窗口管理
+The exam test context window management.
+
+356
+00:14:57,880 --> 00:15:00,500
+产品目录数据属于工具
+Product catalog data belongs in tools,
+
+357
+00:15:00,500 --> 00:15:01,620
+非系统提示
+not the system prompt.
+
+358
+00:15:01,620 --> 00:15:07,020
+系统提示是为了行为选项，可能有所帮助，但并未解决根本原因
+system prompts are for behavior option it might help but doesn't address the root cause
+
+359
+00:15:07,020 --> 00:15:14,600
+数据在错误选项c中是错误的，增加最大令牌数不能解决缓慢的API调用
+data in a wrong option c is wrong increasing max tokens doesn't solve slow api calls
+
+360
+00:15:14,600 --> 00:15:20,700
+由大型系统提示选项d是无意义的，扩展思维不会加快
+caused by large system prompts option d is nonsense extended thinking doesn't speed up
+
+361
+00:15:20,700 --> 00:15:26,600
+处理常见错误：学生在不移动数据的情况下尝试优化提示长度
+processing common mistake students try to optimize prompt length without moving data to
+
+362
+00:15:26,600 --> 00:15:31,935
+正确的位置，考试要求建筑解决方案章节摘要
+the correct location the exam wants architectural solutions Chapter Summary.
+
+363
+00:15:31,935 --> 00:15:35,185
+系统提示是工程规范
+System prompts are engineering specifications.
+
+364
+00:15:35,185 --> 00:15:38,160
+使用XML标签，滚动，指令
+Use XML tags, roll, instructions,
+
+365
+00:15:39,320 --> 00:15:40,505
+约束，示例
+constraints, examples,
+
+366
+00:15:40,505 --> 00:15:42,740
+返回下划线格式以结构化它们
+output underscore format to structure them.
+
+367
+00:15:42,740 --> 00:15:46,560
+XML提高了可靠性约30%
+XML improves reliability by approximately 30%.
+
+368
+00:15:46,560 --> 00:15:48,330
+少量示例
+Few shot examples.
+
+369
+00:15:48,330 --> 00:15:53,075
+提供两个至五个具有不同场景且格式一致的例子
+Provide two to five examples with diverse scenarios and consistent format.
+
+370
+00:15:53,075 --> 00:15:56,755
+包含复杂任务的思维链推理
+Include chain of thought reasoning for complex tasks.
+
+371
+00:15:56,755 --> 00:15:58,495
+一个例子太少
+One example is too few.
+
+372
+00:15:58,495 --> 00:16:01,350
+超过五个会产生递减回报
+More than five has diminishing returns.
+
+373
+00:16:01,350 --> 00:16:02,725
+结构化输出
+Structured output.
+
+374
+00:16:02,725 --> 00:16:06,415
+在您的系统提示中明确定义JSON模式
+Define JSON schema explicitly in your system prompt.
+
+375
+00:16:06,415 --> 00:16:08,850
+指定字段名称、类型、
+Specify field names, types,
+
+376
+00:16:08,850 --> 00:16:11,260
+告诉Clod不要偏离
+and tell clod not to deviate.
+
+377
+00:16:11,260 --> 00:16:12,775
+没有模式约束
+Without schema enforcement,
+
+378
+00:16:12,775 --> 00:16:14,055
+输出漂移
+output drifts.
+
+379
+00:16:14,055 --> 00:16:15,400
+扩展思考
+Extended thinking.
+
+380
+00:16:15,400 --> 00:16:21,000
+用于真正复杂的问题，需要多步骤推理或权衡分析
+Use for genuinely complex problems requiring multi-step reasoning or trade-off analysis.
+
+381
+00:16:21,000 --> 00:16:25,060
+花费更多代币，但能提高解决难题的准确性
+Costs more tokens, but improves accuracy on hard problems.
+
+382
+00:16:25,060 --> 00:16:26,835
+上下文窗口管理
+Context window management.
+
+383
+00:16:26,835 --> 00:16:28,625
+系统提示行为
+System prompt for behavior.
+
+384
+00:16:28,625 --> 00:16:31,260
+用户留言用于特定查询
+User message for specific queries,
+
+385
+00:16:31,260 --> 00:16:32,325
+数据工具
+tools for data.
+
+386
+00:16:32,325 --> 00:16:35,135
+不要将数据集倒入系统提示中
+Don't dump data sets into system prompts.
+
+387
+00:16:35,135 --> 00:16:36,720
+考试测试
+The exam tests.
+
+388
+00:16:36,720 --> 00:16:39,380
+XML与无结构提示
+XML versus unstructure prompts.
+
+389
+00:16:39,380 --> 00:16:41,545
+最佳少样本示例数量
+Optimal number of few shot examples,
+
+390
+00:16:41,545 --> 00:16:43,255
+JSON模式强制执行
+JSON schema enforcement,
+
+391
+00:16:43,255 --> 00:16:45,980
+系统提示和工具的内容划分要清晰明确
+and what belongs in system prompt versus tools.
+
+392
+00:16:45,980 --> 00:16:47,090
+务必铭刻在心
+Memorize.
+
+393
+00:16:47,090 --> 00:16:48,765
+请列举两到五个例子吧
+Two to five examples.
+
+394
+00:16:48,765 --> 00:16:51,315
+采用XML标签可以提升数据的可靠性
+XML tags improve reliability.
+
+395
+00:16:51,315 --> 00:16:53,435
+模式定义要清晰明确
+Define schemas explicitly.
+
+396
+00:16:53,435 --> 00:16:54,945
+第七章内容已全部讲解完毕
+End of Chapter 7.
+
+397
+00:16:54,945 --> 00:16:58,770
+接下来，我们将继续学习，进入第八章，主题是检索增强生成
+Next, Chapter 8 covers retrieval augmented generation,
+
+398
+00:16:58,770 --> 00:17:01,060
+R-A-G，即基于嵌入技术的搜索，这是一种先进的方法
+R-A-G, embedding-based search,
+
+399
+00:17:01,060 --> 00:17:02,900
+接下来，我们将详细讨论分块策略的应用以及如何进行相关评分
+chunking strategies, and relevant scoring.
