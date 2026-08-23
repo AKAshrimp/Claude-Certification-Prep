@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthropic Claude Certified Developer – Foundations (CCDV-F) Exam Studio</title>
+  <style>
+    :root {
+      --ink: #edf3ff; --muted: #93a4c5; --bg: #08111f; --panel: #101d31;
+      --panel-2: #14253d; --line: #253955; --cyan: #6ee7f5; --violet: #a78bfa;
+      --green: #7ce7b4; --yellow: #f7d774; --red: #ff8e9e; --shadow: 0 24px 70px #0007;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(circle at 85% -10%, #274c80 0, transparent 33rem),
+        radial-gradient(circle at -10% 20%, #352464 0, transparent 30rem), var(--bg);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.04em; }
+    .mark { display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+      color:#08111f; background:linear-gradient(135deg,var(--cyan),var(--violet)); }
+    nav { display:flex; gap:20px; color:var(--muted); font-size:14px; }
+    nav a:hover, nav a:focus { color:var(--cyan); }
+    .hero { display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; padding:56px 0 48px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; font-size:12px; font-weight:800; letter-spacing:.16em; }
+    h1 { max-width:760px; margin:12px 0 18px; font-size:clamp(40px, 7vw, 76px); line-height:.98; letter-spacing:-.06em; }
+    h2 { margin:0 0 12px; font-size:clamp(25px, 4vw, 38px); letter-spacing:-.04em; }
+    h3 { margin:0 0 8px; font-size:20px; }
+    p { color:var(--muted); }
+    .hero p { max-width:690px; font-size:18px; }
+    .cn { color:#c6d1e5; font-size:.93em; }
+    .hero-card, .card { background:linear-gradient(145deg,#172a45cc,#0d192bcc); border:1px solid var(--line);
+      border-radius:24px; box-shadow:var(--shadow); }
+    .hero-card { padding:24px; transform:rotate(2deg); }
+    .terminal { border:1px solid #314765; border-radius:16px; overflow:hidden; background:#07101d; }
+    .terminal-head { display:flex; gap:7px; padding:12px 14px; border-bottom:1px solid #1d3049; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--red); }
+    .dot:nth-child(2) { background:var(--yellow); }.dot:nth-child(3) { background:var(--green); }
+    pre { margin:0; padding:18px; color:#b9d7ff; font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; }
+    .accent { color:var(--cyan); }.purple { color:var(--violet); }.ok { color:var(--green); }
+    .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    button, .button { border:0; border-radius:12px; padding:11px 16px; color:#08111f; background:var(--cyan);
+      font:700 14px inherit; cursor:pointer; transition:.2s transform,.2s filter; }
+    button:hover, .button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .button.secondary, button.secondary { color:var(--ink); background:var(--panel-2); border:1px solid var(--line); }
+    section { padding:42px 0; }
+    .section-head { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:20px; }
+    .section-head p { max-width:650px; margin:0; }
+    .flow { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:center; }
+    .step { min-height:112px; display:flex; flex-direction:column; justify-content:center; gap:4px; padding:14px;
+      background:var(--panel); border:1px solid var(--line); border-radius:16px; }
+    .step b { color:var(--cyan); font-size:13px; }.step small { color:var(--muted); line-height:1.35; }
+    .arrow { color:var(--violet); text-align:center; font-size:22px; }
+    .agent-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { padding:22px; }
+    .card ul { margin:12px 0 0; padding-left:22px; color:var(--muted); }
+    .lesson-toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+    input, select { width:100%; border:1px solid var(--line); border-radius:11px; padding:11px 13px;
+      color:var(--ink); background:#0a1728; font:inherit; outline:none; }
+    input:focus, select:focus, button:focus { outline:3px solid #6ee7f555; outline-offset:2px; }
+    .search { max-width:340px; }
+    .lessons { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .lesson { position:relative; overflow:hidden; }
+    .lesson::before { content:""; position:absolute; width:90px; height:90px; right:-25px; top:-25px;
+      border-radius:50%; background:#6ee7f510; }
+    .lesson-top { display:flex; justify-content:space-between; gap:12px; }
+    .number { color:var(--violet); font-weight:900; font-size:26px; }
+    .tag { color:var(--green); font-size:12px; border:1px solid #7ce7b455; padding:3px 8px; border-radius:20px; white-space:nowrap; }
+    .lesson p { margin:6px 0; }.lesson .exam { margin-top:13px; padding-top:12px; border-top:1px solid var(--line); color:#dce6f8; font-size:14px; }
+    .quiz { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; }
+    .question { margin:0 0 18px; padding:18px; border:1px solid var(--line); border-radius:16px; background:#0c192b; }
+    .question label { display:block; margin:9px 0; padding:9px 11px; border:1px solid #30455f; border-radius:9px; color:var(--muted); cursor:pointer; }
+    .question label:hover { border-color:var(--cyan); color:var(--ink); }
+    .question input { width:auto; margin-right:8px; accent-color:var(--cyan); }
+    .score { font-size:42px; line-height:1; color:var(--cyan); font-weight:900; }
+    .code-map { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .code-map code { display:block; margin-bottom:8px; color:var(--cyan); font-size:14px; }
+    footer { padding:40px 0 60px; color:var(--muted); border-top:1px solid var(--line); }
+    @media (max-width:850px) {
+      .hero, .agent-grid, .quiz { grid-template-columns:1fr; }
+      .hero-card { transform:none; }.flow { grid-template-columns:repeat(2,1fr); }
+      .arrow { display:none; }.lessons { grid-template-columns:1fr; }.code-map { grid-template-columns:1fr 1fr; }
+      nav { display:none; }
+    }
+    @media (max-width:520px) { .shell { width:min(100% - 22px,1180px); }.flow,.code-map { grid-template-columns:1fr; } h1 { font-size:48px; } }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top"><span class="mark">✦</span><span>CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</span></a>
+    <nav><a href="#agent">Agent</a><a href="#lessons">11 lessons</a><a href="#quiz">Quiz</a><a href="#code">Code map</a></nav>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">English-first · 中文輔助 · practical exam prep</div>
+        <h1>Build the mental model. Pass the exam.</h1>
+        <p>Understand how Claude applications work by following one concrete system:
+          a bounded API QA Testing Agent. <span class="cn">用一個完整案例，把 11 課串成一個可運行的心智模型。</span></p>
+        <div class="buttons"><a class="button" href="#agent">Learn the agent</a><a class="button secondary" href="#lessons">Explore all lessons</a></div>
+      </div>
+      <div class="hero-card">
+        <div class="terminal"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <pre><span class="purple">requirement</span> = <span class="accent">"Verify GET /users"</span>
+
+<span class="purple">Claude</span> proposes a TestCase
+<span class="purple">Pydantic</span> validates the shape
+<span class="purple">Guards</span> validate the boundary
+<span class="purple">Tool</span> executes one safe request
+<span class="ok">Report: 200 · PASS · redacted</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="agent">
+      <div class="section-head"><div><div class="eyebrow">Core concept / 核心原理</div><h2>How the agent runs</h2></div>
+        <p>It is not “Claude doing everything.” It is an application-controlled workflow where the model proposes and Python decides. <span class="cn">模型提出建議，程式負責驗證和執行。</span></p></div>
+      <div class="flow">
+        <div class="step"><b>01 · Input</b><small>Requirement text<br>需求描述</small></div><div class="arrow">→</div>
+        <div class="step"><b>02 · Generate</b><small>Claude proposes cases<br>產生測試案例</small></div><div class="arrow">→</div>
+        <div class="step"><b>03 · Validate</b><small>Pydantic + guards<br>結構與安全驗證</small></div><div class="arrow">→</div>
+        <div class="step"><b>04 · Execute</b><small>Allow-listed HTTP<br>安全執行請求</small></div>
+      </div>
+      <div class="agent-grid" style="margin-top:18px">
+        <article class="card"><h3>What Claude does</h3><ul><li>Turns natural language into structured test cases.</li><li>Explains failures and suggests a diagnosis.</li><li>Uses XML boundaries and explicit schemas.</li></ul><p class="cn">Claude 擅長理解語意與產生結構化建議，但不應直接擁有執行權。</p></article>
+        <article class="card"><h3>What Python controls</h3><ul><li>Allowed origin, path, method, and request budget.</li><li>Approval before state-changing operations.</li><li>Retries, redaction, reports, and checkpoints.</li></ul><p class="cn">Python 是真正的安全邊界：驗證、限制、批准後才執行。</p></article>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <div class="section-head"><div><div class="eyebrow">11-course map / 十一課地圖</div><h2>What you learned</h2></div>
+        <p>Search by topic or filter the lessons. Each card includes an exam angle. <span class="cn">每張卡都有考試重點。</span></p></div>
+      <div class="lesson-toolbar"><input id="search" class="search" placeholder="Search lessons, e.g. security, tokens..." aria-label="Search lessons"><select id="filter" aria-label="Filter lessons"><option value="all">All lessons</option><option value="architecture">Architecture</option><option value="safety">Safety</option><option value="api">API & tools</option><option value="evaluation">Evaluation</option></select></div>
+      <div id="lessonGrid" class="lessons"></div>
+    </section>
+
+    <section id="code">
+      <div class="section-head"><div><div class="eyebrow">Learn from the source / 對照程式碼</div><h2>Where the ideas live</h2></div>
+        <p>Open the matching file while studying the lesson. <span class="cn">看課程時同步看對應的原始碼。</span></p></div>
+      <div class="code-map">
+        <div class="card"><code>schemas.py</code><b>Lesson 7</b><p>Strict structured output, enums, Pydantic validation.</p></div>
+        <div class="card"><code>claude_client.py</code><b>Lessons 1, 3, 4</b><p>Messages API, model routing, token usage.</p></div>
+        <div class="card"><code>prompts.py</code><b>Lesson 7</b><p>XML boundaries, few-shot, safe instructions.</p></div>
+        <div class="card"><code>guards.py</code><b>Lesson 9</b><p>Prompt injection, secrets, SSRF boundaries.</p></div>
+        <div class="card"><code>tools.py</code><b>Lesson 8</b><p>Tool contract, trusted origin, bounded HTTP.</p></div>
+        <div class="card"><code>graph.py</code><b>Lessons 5, 6</b><p>Nodes, routing, retry limits, approval pause.</p></div>
+        <div class="card"><code>report.py</code><b>Lessons 4, 9</b><p>Usage summaries and redacted output.</p></div>
+        <div class="card"><code>tests/</code><b>Lessons 10, 11</b><p>Fixtures, regression checks, end-to-end proof.</p></div>
+        <div class="card"><code>api.py + cli.py</code><b>Lesson 6</b><p>Expose the workflow as usable interfaces.</p></div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-head"><div><div class="eyebrow">Exam checkpoint / 考試檢查點</div><h2>Test your reasoning</h2></div>
+        <p>Choose the best answer, then reveal your score. <span class="cn">先自己思考，再查看結果。</span></p></div>
+      <div class="quiz">
+        <form id="quizForm" class="card">
+          <div class="question"><b>1. What is the safest execution pattern for a Claude API QA agent?</b><p class="cn">哪一種執行方式最安全？</p>
+            <label><input type="radio" name="q1" value="a"> Let Claude construct and execute arbitrary URLs.</label>
+            <label><input type="radio" name="q1" value="b"> Let Python validate an allow-listed, structured case before executing HTTP.</label>
+            <label><input type="radio" name="q1" value="c"> Hide all tools and trust the system prompt.</label></div>
+          <div class="question"><b>2. When should a workflow pause?</b><p class="cn">什麼情況應該暫停流程？</p>
+            <label><input type="radio" name="q2" value="a"> Before every GET request.</label>
+            <label><input type="radio" name="q2" value="b"> When a state-changing request needs explicit human approval.</label>
+            <label><input type="radio" name="q2" value="c"> Only after a production incident.</label></div>
+          <div class="question"><b>3. What does a golden set mainly support?</b><p class="cn">Golden set 主要用來做什麼？</p>
+            <label><input type="radio" name="q3" value="a"> Regression and quality evaluation.</label>
+            <label><input type="radio" name="q3" value="b"> Increasing the context window.</label>
+            <label><input type="radio" name="q3" value="c"> Replacing all safety guards.</label></div>
+          <button type="submit">Check answers</button>
+        </form>
+        <aside class="card"><div class="eyebrow">Your checkpoint</div><div id="score" class="score">—</div><p id="feedback">Answer the three questions to see your result.</p><p class="cn">考試技巧：先找出選項中是否違反安全邊界、結構化輸出或可驗證性。</p><button id="reset" class="secondary" type="button">Reset quiz</button></aside>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell"><b>Anthropic Claude Certified Developer – Foundations (CCDV-F)</b><br><span>Exam Studio built around the Claude QA Testing Agent · English first, 中文輔助</span></div></footer>
+  <script>
+    const lessons = [
+      ["01","Claude API Mechanics","Messages, roles, streaming, tool use","api","Put system instructions in the system field; keep user data in messages.","System prompt 和 messages 的責任不同。"],
+      ["02","Files API & Batch Processing","Files, batches, async application patterns","api","Batching improves throughput, but does not remove the need for validation.","批次處理提升效率，但不能取代驗證。"],
+      ["03","Model Selection & Routing","Opus, Sonnet, Haiku tradeoffs","architecture","Choose models by task complexity, quality, latency, and cost.","依任務複雜度和成本選 model。"],
+      ["04","Token Optimization","Caching, batching, context trimming","architecture","Track input/output usage and remove context that does not help the task.","管理 token 就是管理成本和上下文品質。"],
+      ["05","Agent Architecture","Loops, retries, subagents, orchestration","architecture","Every loop needs a bound; retries should respond to failure categories.","所有 loop 都必須有上限。"],
+      ["06","Workflows vs Agents","LangGraph, approval, multi-agent design","architecture","Use deterministic workflow edges when policy and safety must be predictable.","需要可預測政策時，workflow 通常優於自由 agent。"],
+      ["07","Prompt Engineering","XML, few-shot, structured output","api","Clear boundaries plus schema validation outperform vague formatting instructions.","XML 邊界和 schema 一起使用更可靠。"],
+      ["08","Tools & MCP","Tool contracts, schemas, server boundaries","api","Tools should expose narrow, typed capabilities rather than arbitrary power.","工具應該窄、清楚、有型別。"],
+      ["09","Security & Guardrails","Injection, SSRF, secrets, least privilege","safety","Prompts are not security boundaries; enforce policy in application code.","Prompt 不是安全邊界，程式才是。"],
+      ["10","Eval & Debugging","Golden sets, observability, regression testing","evaluation","Measure behavior with repeatable fixtures and inspect the complete interaction chain.","用可重複 fixture 做 regression。"],
+      ["11","Full Exam Simulation","Timing, review, exam strategy","evaluation","Read the question constraint first, eliminate unsafe or non-deterministic options.","先找題目的限制，再排除不安全選項。"]
+    ];
+    const grid = document.getElementById("lessonGrid");
+    const render = () => {
+      const q = document.getElementById("search").value.toLowerCase();
+      const f = document.getElementById("filter").value;
+      grid.innerHTML = lessons.filter(x => (f === "all" || x[3] === f) && x.join(" ").toLowerCase().includes(q)).map(x => `
+        <article class="card lesson"><div class="lesson-top"><span class="number">${x[0]}</span><span class="tag">${x[3]}</span></div>
+        <h3>${x[0] === "04" ? `<a href="cache.html">${x[1]} ↗</a>` : x[1]}</h3><p>${x[2]}</p><div class="exam"><b>Exam angle:</b> ${x[4]}<br><span class="cn">${x[5]}</span>${x[0] === "04" ? `<br><a class="button secondary" href="cache.html" style="display:inline-block;margin-top:10px;padding:7px 10px;font-size:12px">Open full caching lesson</a>` : ""}</div></article>`).join("");
+    };
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("filter").addEventListener("change", render);
+    render();
+    document.getElementById("quizForm").addEventListener("submit", e => {
+      e.preventDefault(); const data = new FormData(e.target);
+      const score = ["q1","q2","q3"].filter((q,i) => data.get(q) === ["b","b","a"][i]).length;
+      document.getElementById("score").textContent = `${score}/3`;
+      document.getElementById("feedback").textContent = score === 3 ? "Strong reasoning. Keep practicing explanations." : "Review Lessons 6, 8, and 9, then try again.";
+      localStorage.setItem("ccdv-score", score);
+    });
+    document.getElementById("reset").addEventListener("click", () => { document.getElementById("quizForm").reset(); document.getElementById("score").textContent = "—"; document.getElementById("feedback").textContent = "Answer the three questions to see your result."; localStorage.removeItem("ccdv-score"); });
+    const saved = localStorage.getItem("ccdv-score"); if (saved) { document.getElementById("score").textContent = `${saved}/3`; document.getElementById("feedback").textContent = "Saved from your previous visit."; }
+  </script>
+</body>
+</html>

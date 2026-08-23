@@ -1,0 +1,1784 @@
+1
+00:00:00,000 --> 00:00:02,915
+工具模式有三个必填字段
+Tool schemas have three required fields.
+
+2
+00:00:02,915 --> 00:00:06,115
+姓名、描述和输入下划线模式
+Name, description, and input underscore schema.
+
+3
+00:00:06,115 --> 00:00:08,155
+考试测试了这三项
+The exam tests all three.
+
+4
+00:00:08,155 --> 00:00:10,045
+名称必须是下划线格式
+Name must be underscore case,
+
+5
+00:00:10,045 --> 00:00:12,360
+描述性，具体
+descriptive, and specific.
+
+6
+00:00:12,360 --> 00:00:12,995
+错误
+Wrong.
+
+7
+00:00:12,995 --> 00:00:14,030
+获取下划线数据
+Get underscore data.
+
+8
+00:00:14,030 --> 00:00:17,070
+编写、获取下划线客户订单下划线历史
+Write, get underscore customer order underscore history.
+
+9
+00:00:17,070 --> 00:00:22,240
+考试将展示两个工具定义，并询问哪个是Claude正确使用的
+The exam will show you two tool definitions and ask which one Claude will use correctly.
+
+10
+00:00:22,240 --> 00:00:23,475
+模糊的名称失败
+Vague names fail.
+
+11
+00:00:23,475 --> 00:00:26,165
+描述是自然语言，用于告诉Claude
+Description is natural language that tells Claude,
+
+12
+00:00:26,165 --> 00:00:27,920
+何时以及如何使用该工具
+when, and how to use the tool.
+
+13
+00:00:27,920 --> 00:00:29,315
+格式
+format.
+
+14
+00:00:29,315 --> 00:00:30,425
+它的作用
+What it does.
+
+15
+00:00:30,425 --> 00:00:32,420
+何时使用，它返回什么
+When to use it, what it returns,
+
+16
+00:00:32,420 --> 00:00:33,920
+并且任何约束
+and any constraints.
+
+17
+00:00:33,920 --> 00:00:35,905
+这是一份考试质量的描述
+Here's an exam quality description.
+
+18
+00:00:35,905 --> 00:00:37,405
+注意四件事
+Notice four things.
+
+19
+00:00:37,405 --> 00:00:39,290
+一、何时使用它
+One, when to use it.
+
+20
+00:00:39,290 --> 00:00:41,480
+告诉克劳德这是为了订单查询
+Tells Claude this is for order queries,
+
+21
+00:00:41,480 --> 00:00:42,670
+非库存
+not inventory.
+
+22
+00:00:42,670 --> 00:00:44,505
+二、它返回的
+Two, what it returns,
+
+23
+00:00:44,505 --> 00:00:46,625
+克劳德知道要期待一个数组
+Claude knows to expect an array.
+
+24
+00:00:46,625 --> 00:00:51,650
+三个，描述中的约束要求有效的客户下划线D
+Three, constraints in description requires valid customer underscore D.
+
+25
+00:00:51,650 --> 00:00:56,375
+四个，输入和下划线模式使用JSON模式格式
+Four, input and underscore schema uses JSON schema format.
+
+26
+00:00:56,375 --> 00:00:57,330
+考试笔记
+Exam note.
+
+27
+00:00:57,330 --> 00:01:01,450
+考试给出了一个模糊的工具描述，并询问将会发生什么问题
+The exam gives you a vague tool description and asks what problem will occur.
+
+28
+00:01:01,450 --> 00:01:02,500
+常见答案
+Common answer.
+
+29
+00:01:02,500 --> 00:01:05,935
+克劳德在错误的时间或使用错误的数据调用工具
+Claude calls the tool at wrong times or with wrong data.
+
+30
+00:01:05,935 --> 00:01:08,570
+具体描述阻止了这一点
+Specific descriptions prevent this.
+
+31
+00:01:08,570 --> 00:01:12,620
+输入及其分数模式遵循JSON模式规范
+Input and her score schema follows JSON schema spec.
+
+32
+00:01:12,620 --> 00:01:14,580
+类型可以是对象、字符串、
+Type can be object, string,
+
+33
+00:01:14,580 --> 00:01:16,705
+整数，贵金属，数组
+integer, bullion, array.
+
+34
+00:01:16,705 --> 00:01:19,295
+属性定义每个参数
+Properties define each parameter.
+
+35
+00:01:19,295 --> 00:01:22,305
+必须返回包含必填字段的数组列表
+Required array lists mandatory fields.
+
+36
+00:01:22,305 --> 00:01:23,845
+考试测试
+The exam tests.
+
+37
+00:01:23,845 --> 00:01:26,180
+如果您标记了所有必需项会发生什么？
+What happens if you mark everything required?
+
+38
+00:01:26,180 --> 00:01:26,580
+返回结果
+Answer.
+
+39
+00:01:26,580 --> 00:01:30,465
+克劳德无法在缺少可选数据时调用该工具
+Claude can't call the tool when optional data is missing.
+
+40
+00:01:30,465 --> 00:01:33,205
+如果您省略了描述和属性会发生什么？
+What happens if you omit descriptions and properties?
+
+41
+00:01:33,205 --> 00:01:36,845
+答案，克劳德猜错了参数的含义
+Answer, Claude guesses parameter meaning and gets it wrong.
+
+42
+00:01:36,845 --> 00:01:38,195
+常见错误
+Common mistake.
+
+43
+00:01:38,195 --> 00:01:41,010
+只在属性描述中设置约束
+Putting constraints only in property descriptions.
+
+44
+00:01:41,010 --> 00:01:42,445
+错误，对吧？
+Wrong, right?
+
+45
+00:01:42,445 --> 00:01:44,480
+JSON架构关键词如minimum、
+JSON schema keywords like minimum,
+
+46
+00:01:45,520 --> 00:01:48,555
+最大值、枚举、模式及强制约束
+maximum, enum, pattern and force constraints.
+
+47
+00:01:48,555 --> 00:01:50,085
+克劳德尊重这些
+Claude respects these.
+
+48
+00:01:50,085 --> 00:01:52,530
+工具描述只有一个任务
+Tool descriptions have one job.
+
+49
+00:01:52,530 --> 00:01:55,140
+帮助克劳德决定是否现在使用这个工具
+Help Claude decide whether to use this tool right now.
+
+50
+00:01:55,140 --> 00:02:00,300
+考试给出了Claude有三个工具可供选择的情况，并询问他应该选择哪一个
+The exam gives you scenarios where Claude has three tools available and asks which one it
+
+51
+00:02:00,300 --> 00:02:00,995
+呼叫
+calls.
+
+52
+00:02:00,995 --> 00:02:03,810
+答案完全取决于描述
+Answer depends entirely on descriptions.
+
+53
+00:02:03,810 --> 00:02:05,325
+格式正确
+Format that works.
+
+54
+00:02:05,325 --> 00:02:07,445
+真实天气工具示例
+Real example for a weather tool.
+
+55
+00:02:07,445 --> 00:02:08,650
+为什么这行得通
+Why this works.
+
+56
+00:02:08,650 --> 00:02:11,100
+当前触发器在现在
+Current triggers when right now.
+
+57
+00:02:11,100 --> 00:02:12,380
+返回结构
+Return structure.
+
+58
+00:02:12,380 --> 00:02:14,250
+克劳德知道返回的数据
+Claude knows what data comes back.
+
+59
+00:02:14,250 --> 00:02:15,335
+约束
+Constraints.
+
+60
+00:02:15,335 --> 00:02:15,890
+美国
+U .S.
+
+61
+00:02:15,890 --> 00:02:16,755
+仅限城市
+cities only.
+
+62
+00:02:16,755 --> 00:02:17,945
+反模式
+Anti-pattern.
+
+63
+00:02:17,945 --> 00:02:19,420
+不用于预测
+Not for forecasts.
+
+64
+00:02:19,420 --> 00:02:20,505
+考试笔记
+Exam note.
+
+65
+00:02:20,505 --> 00:02:23,500
+考试展示了一段对话，其中用户问道
+The exam shows a conversation where the user asks,
+
+66
+00:02:23,500 --> 00:02:24,420
+明天会下雨吗？
+will it rain tomorrow?
+
+67
+00:02:24,420 --> 00:02:27,440
+Claude调用get_current_weather
+and Claude calls get underscore current underscore weather.
+
+68
+00:02:27,440 --> 00:02:28,095
+为什么？
+Why?
+
+69
+00:02:28,095 --> 00:02:31,460
+描述中未提及不可用于预测
+Description didn't say do not use for forecasts.
+
+70
+00:02:31,460 --> 00:02:32,650
+考试答案
+Exam answer.
+
+71
+00:02:32,650 --> 00:02:35,380
+明确添加反模式描述
+Add explicit anti-patterns to descriptions.
+
+72
+00:02:35,380 --> 00:02:38,640
+考试测试的三个描述反模式
+Three description anti-patterns the exam tests.
+
+73
+00:02:38,640 --> 00:02:40,630
+一个，通用描述
+One, generic descriptions.
+
+74
+00:02:40,630 --> 00:02:41,940
+获取天气数据
+Gets weather data.
+
+75
+00:02:41,940 --> 00:02:42,890
+无用的
+Useless.
+
+76
+00:02:42,890 --> 00:02:47,720
+克劳德不知道何时该叫这个与获取-d-d-d-得分预报相比
+Claude doesn't know when to call this versus get-d-d-d-score forecast versus
+
+77
+00:02:47,720 --> 00:02:49,695
+get-under-weather_历史
+get-under-weather underscore history.
+
+78
+00:02:49,695 --> 00:02:51,335
+两个，缺少约束条件
+Two, missing constraints.
+
+79
+00:02:51,335 --> 00:02:53,060
+通过ID获取客户数据
+Gets customer data by ID.
+
+80
+00:02:53,060 --> 00:02:55,545
+如果ID不存在？
+What if ID doesn't exist?
+
+81
+00:02:55,545 --> 00:02:56,640
+什么格式？
+What format?
+
+82
+00:02:56,640 --> 00:02:58,225
+数字还是字符串？
+Numeric or string?
+
+83
+00:02:58,225 --> 00:02:59,615
+克劳德猜错了
+Claude guesses wrong.
+
+84
+00:02:59,615 --> 00:03:01,885
+三，无返回结构
+Three, no return structure.
+
+85
+00:03:01,885 --> 00:03:03,345
+处理支付
+Processes payment.
+
+86
+00:03:03,345 --> 00:03:04,470
+什么回来？
+What comes back?
+
+87
+00:03:04,470 --> 00:03:05,780
+成功布尔值？
+Success Boolean?
+
+88
+00:03:05,780 --> 00:03:07,090
+交易ID？
+Transaction ID?
+
+89
+00:03:07,090 --> 00:03:08,210
+收据对象？
+Receit object?
+
+90
+00:03:08,210 --> 00:03:10,605
+克劳德无法正确处理响应
+Claude can't handle the response correctly.
+
+91
+00:03:10,605 --> 00:03:11,390
+规则
+Rule.
+
+92
+00:03:11,390 --> 00:03:14,285
+如果你在撰写工具描述时花费不到两分钟
+If you spend less than two minutes writing a tool description,
+
+93
+00:03:14,285 --> 00:03:15,275
+它错了
+it's wrong.
+
+94
+00:03:15,275 --> 00:03:17,050
+好的描述需要思考
+Good descriptions take thought.
+
+95
+00:03:17,050 --> 00:03:20,715
+克劳德可以在单个响应中请求多个工具
+Claude can request multiple tools in a single response.
+
+96
+00:03:20,715 --> 00:03:22,420
+这次考试难度很大
+The exam test this heavily.
+
+97
+00:03:22,420 --> 00:03:28,580
+示例云响应：使用两个工具下划线_块和一个消息你的回来必须
+example clod response two tool underscore use blocks and one message your back in must
+
+98
+00:03:28,580 --> 00:03:34,660
+调用两个函数并返回两个结果，常见错误是只调用第一个工具
+call both functions and return both results common mistake calling only the first tool and
+
+99
+00:03:34,660 --> 00:03:40,420
+返回一个工具下划线结果考试问题会发生什么答案：泥块停止
+returning one tool underscore result exam question what happens answer clod stops
+
+100
+00:03:40,420 --> 00:03:45,920
+响应或要求您提供缺失的结果，API 返回错误，因为工具
+responding or asks you to provide the missing result API returns an error because tool
+
+101
+00:03:45,920 --> 00:03:52,040
+underscuse_underscore_d_tool_underscore_two_从未回答的考试笔记并行工具
+underscuse underscore d tool underscore two was never answered exam note parallel tool
+
+102
+00:03:52,040 --> 00:03:56,395
+当需要多个独立的数据片段时，会发生调用
+calls happen when multiple independent pieces of data are needed.
+
+103
+00:03:56,395 --> 00:04:01,500
+该考试给用户一个查询，比如比较这款产品的亚马逊和eBay的价格
+The exam gives a user query like compare prices between Amazon and eBay for this product
+
+104
+00:04:01,500 --> 00:04:05,070
+询问，克劳德是否会并行调用两个工具？
+and asks, will Claude call two tools in parallel?
+
+105
+00:04:05,070 --> 00:04:10,180
+回答，是，如果你已经搜索过亚马逊和eBay的工具
+Answer, yes, if you have search underscore Amazon and search underscore eBay tools with
+
+106
+00:04:10,180 --> 00:04:11,430
+独立输入
+independent inputs.
+
+107
+00:04:11,430 --> 00:04:14,210
+克劳德何时不使用并行调用
+When does Claude, not use parallel calls.
+
+108
+00:04:14,210 --> 00:04:17,440
+当一个工具依赖于第一个工具的输出时
+When a second tool depends on output from a first.
+
+109
+00:04:17,440 --> 00:04:21,545
+示例，获取example.com上John的用户ID
+Example, get user ID for John at example.com,
+
+110
+00:04:21,545 --> 00:04:22,335
+然后获取他们的订单
+then get their order.
+
+111
+00:04:22,335 --> 00:04:23,180
+历史
+history.
+
+112
+00:04:23,180 --> 00:04:25,935
+Claude调用get underscoreses和underscore ID首先
+Claude calls get underscoreses and underscore ID first,
+
+113
+00:04:25,935 --> 00:04:30,445
+等待结果，然后使用返回的ID调用get_into_order_underscore_history
+waits for result, then calls get into order underscore history with a returned ID.
+
+114
+00:04:30,445 --> 00:04:32,725
+顺序的，不是并行的
+Sequential, not parallel.
+
+115
+00:04:32,725 --> 00:04:35,350
+您的代码必须处理这两种模式
+Your code must handle both patterns.
+
+116
+00:04:35,350 --> 00:04:39,210
+检查内容数组是否有多个工具下划线使用块
+Check of content array has multiple tool underscore use blocks.
+
+117
+00:04:39,210 --> 00:04:40,415
+遍历所有这些
+Loop through all of them.
+
+118
+00:04:40,415 --> 00:04:43,215
+返回每个一个的工具下划线结果
+Return tool underscore result for each one.
+
+119
+00:04:43,215 --> 00:04:48,435
+工具使用循环是Claude需要外部数据时的对话流程
+The tool use loop is the conversation flow when Claude needs external data.
+
+120
+00:04:48,435 --> 00:04:51,870
+Claude执行工具下划线使用块步骤
+For steps, Claude emits tool underscore use block.
+
+121
+00:04:51,870 --> 00:04:54,200
+您的后端后端调用实际函数
+Your back back end calls the actual function.
+
+122
+00:04:54,200 --> 00:04:56,095
+您在结果块下返回工具
+You return tool under the result block.
+
+123
+00:04:56,095 --> 00:04:57,495
+克劳德继续说道
+Claude continues.
+
+124
+00:04:57,495 --> 00:04:58,730
+详细分解
+Detail breakdown.
+
+125
+00:04:58,730 --> 00:04:59,730
+步骤 1.
+Step 1.
+
+126
+00:04:59,730 --> 00:05:02,255
+用户说，西雅图天气怎么样？
+User says, what's the weather in Seattle?
+
+127
+00:05:02,255 --> 00:05:07,395
+您将此信息发送到Claude API，并使用“tools”参数定义可用的工具
+You send this to Claude API with tools parameter defining available tools.
+
+128
+00:05:07,395 --> 00:05:08,485
+clus回复
+Clude Respond.
+
+129
+00:05:08,485 --> 00:05:10,460
+注意停止下划线原因
+Notice stop underscore reason,
+
+130
+00:05:10,460 --> 00:05:11,965
+工具下划线使用
+tool underscore use.
+
+131
+00:05:11,965 --> 00:05:14,805
+这意味着克劳德暂停了，需要你运行一个工具
+This means Claude paused and needs you to run a tool.
+
+132
+00:05:14,805 --> 00:05:19,145
+第二步，您的反手代码提取了工具下划线使用块
+Step two, your backhand code extracts the tool underscore use block.
+
+133
+00:05:19,145 --> 00:05:20,140
+伪代码
+Pseudo code.
+
+134
+00:05:20,140 --> 00:05:24,150
+您用城市西雅图调用实际的get_underscore_weather函数
+You call your actual get underscore weather function with city Seattle.
+
+135
+00:05:24,150 --> 00:05:28,110
+返回温度15度，天气多云
+It returns temp 15 conditions rainy.
+
+136
+00:05:28,110 --> 00:05:29,185
+步骤 3.
+Step 3.
+
+137
+00:05:29,185 --> 00:05:32,935
+将此格式化为工具_结果并发送给克劳德
+You format this as a tool underscore result and send it back to Claude.
+
+138
+00:05:32,935 --> 00:05:37,725
+关键工具理解对于ID必须与第一步中的ID相匹配
+Critical tool understanding for ID must match the ID from step one.
+
+139
+00:05:37,725 --> 00:05:40,170
+内容是字符串化的JSON
+Content is stringified JSON.
+
+140
+00:05:40,170 --> 00:05:41,170
+步骤 4.
+Step 4.
+
+141
+00:05:41,170 --> 00:05:45,025
+云处理工具下划线结果并响应用户
+Cloud processes the tool underscore result and responds to the user.
+
+142
+00:05:45,025 --> 00:05:47,825
+停止原因现在是下划线转
+Stop under reason is now end underscore turn.
+
+143
+00:05:47,825 --> 00:05:50,205
+对话继续进行
+Conversation continues normally.
+
+144
+00:05:50,205 --> 00:05:51,170
+考试笔记
+Exam note.
+
+145
+00:05:51,170 --> 00:05:55,520
+考试问：如果你用错误的工具发送tool_underscore_result会发生什么？
+The exam asks, What happens if you send tool underscore result with wrong tool
+
+146
+00:05:55,520 --> 00:05:56,870
+understudies undersher ID？
+understudies undersher ID?
+
+147
+00:05:56,870 --> 00:06:00,465
+返回结果时，云服务报错或忽略结果
+Answer, cloud returns an error or ignores the result.
+
+148
+00:06:00,465 --> 00:06:04,250
+如果你跳过第三步并且没有发送工具下划线结果会发生什么？
+What happens if you skip step three and don't send tool underscore result?
+
+149
+00:06:04,250 --> 00:06:08,220
+API调用失败，错误信息为缺少工具结果
+Answer, the API call fails with missing tool result error.
+
+150
+00:06:08,220 --> 00:06:09,830
+常见考试场景
+Common exam scenario,
+
+151
+00:06:09,830 --> 00:06:12,605
+云请求工具，您调用函数
+cloud request tool, you call function,
+
+152
+00:06:12,605 --> 00:06:13,750
+函数失败
+function fails.
+
+153
+00:06:13,750 --> 00:06:15,125
+是否回传错误？
+Do you send error back?
+
+154
+00:06:15,125 --> 00:06:16,920
+是的，格式
+Yes, format.
+
+155
+00:06:16,920 --> 00:06:19,980
+Isterscore错误标志告知Claude工具调用失败
+Isterscore error flag tells Claude the tool call failed.
+
+156
+00:06:19,980 --> 00:06:23,495
+克劳德会告诉用户或要求澄清
+Claude will tell the user or ask for clarification.
+
+157
+00:06:23,495 --> 00:06:27,165
+在此处暂停，并在课程仓库中完成第8次实验
+Pause here and complete Lab 8 in the course repository.
+
+158
+00:06:27,165 --> 00:06:29,465
+实验室大约需要25分钟
+The lab takes about 25 minutes.
+
+159
+00:06:29,465 --> 00:06:33,805
+您将为一个天气API设计一个工具架构，包含多个端点
+You'll design a tool schema for a weather API with multiple endpoints.
+
+160
+00:06:33,805 --> 00:06:38,420
+实现工具循环处理并行调用并测试边缘情况，如缺失
+Implement the tool-use loop handling parallel calls and test edge cases like missing
+
+161
+00:06:38,420 --> 00:06:40,430
+城市和错误响应
+cities and error responses.
+
+162
+00:06:40,430 --> 00:06:45,420
+回来时请先成功发起Claude请求并处理两个结果
+Come back when you've successfully made Claude request and process results from two
+
+163
+00:06:45,420 --> 00:06:46,640
+并行返回天气工具
+weather tools in parallel.
+
+164
+00:06:46,640 --> 00:06:48,830
+模型上下文协议
+Model context protocol,
+
+165
+00:06:48,830 --> 00:06:54,115
+MCP是一种连接云到外部数据源和工具的标准
+MCP, is a standard for connecting clod to external data sources and tools.
+
+166
+00:06:54,115 --> 00:06:56,635
+将其视为一个可重复使用的插件系统
+Think of it as a reusable plugin system.
+
+167
+00:06:56,635 --> 00:06:58,890
+建筑有三个部分
+Architecture has three parts.
+
+168
+00:06:58,890 --> 00:07:01,735
+服务器、客户端和传输
+Servers, clients, and transports.
+
+169
+00:07:01,735 --> 00:07:04,320
+服务器公开资源
+Server exposes resources,
+
+170
+00:07:04,320 --> 00:07:05,665
+工具或提示
+tools, or prompts.
+
+171
+00:07:05,665 --> 00:07:10,045
+资源是静态数据，如文件或数据库查询结果
+A resource is static data like a file or database query result.
+
+172
+00:07:10,045 --> 00:07:12,375
+工具是云可以调用的函数
+A tool is a function cloud can call.
+
+173
+00:07:12,375 --> 00:07:14,560
+提示是一个预构建的提示模板
+A prompt is a pre-built prompt template.
+
+174
+00:07:14,560 --> 00:07:18,910
+一个MCP服务器可以公开多个资源和工具
+One MCP server can expose multiple resources and tools.
+
+175
+00:07:18,910 --> 00:07:23,275
+示例，一个GitHub的MCP服务器可能会公开资源
+Example, an MCP server for GitHub might expose resources,
+
+176
+00:07:23,275 --> 00:07:25,995
+列出仓库，读取文件内容
+list repos, read file contents,
+
+177
+00:07:25,995 --> 00:07:29,220
+工具、创建问题、合并PR
+tools, create issue, merge PR,
+
+178
+00:07:29,220 --> 00:07:31,885
+生成提交信息
+and prompts, generate commit message,
+
+179
+00:07:31,885 --> 00:07:33,065
+查看代码差异
+review code diff.
+
+180
+00:07:33,065 --> 00:07:33,975
+客户
+Client.
+
+181
+00:07:33,975 --> 00:07:36,230
+消耗服务器暴露的内容
+Consumes what the server exposes.
+
+182
+00:07:36,230 --> 00:07:39,695
+克劳德桌面，云API集成
+Claude Desktop, Cloud API integrations,
+
+183
+00:07:39,695 --> 00:07:41,320
+或您的自定义应用程序充当客户端
+or your custom app act as clients.
+
+184
+00:07:41,320 --> 00:07:45,545
+客户端从服务器发现可用资源和工具
+The client discovers available resources and tools from the server,
+
+185
+00:07:45,545 --> 00:07:46,695
+然后使用它们
+then uses them.
+
+186
+00:07:46,695 --> 00:07:49,990
+传输，客户端和服务器如何通信
+Transport, how client and server communicate.
+
+187
+00:07:49,990 --> 00:07:54,975
+两种类型，STIO，本地服务器的标准输入输出
+Two types, STIO, standard input output for local servers,
+
+188
+00:07:54,975 --> 00:07:59,935
+通过HTTP为远程服务器发送SS服务器端事件
+and SS server-send events over HTTP for remote servers.
+
+189
+00:07:59,935 --> 00:08:01,285
+斯托伊运输
+Stio Transport.
+
+190
+00:08:01,285 --> 00:08:04,285
+您的MCP服务器作为本地进程运行
+Your MCP server runs as a local process.
+
+191
+00:08:04,285 --> 00:08:05,995
+客户启动它
+The client launches it,
+
+192
+00:08:05,995 --> 00:08:09,100
+通过STIN发送JSON-RPC消息
+sends JSON-RPC messages over STIN,
+
+193
+00:08:09,100 --> 00:08:10,740
+接收STATO上的回复
+receives responses on STATO.
+
+194
+00:08:10,740 --> 00:08:13,875
+快速、简单，但仅限本地使用
+Fast, simple, but only works locally.
+
+195
+00:08:13,875 --> 00:08:15,480
+SSE运输
+SSE transport.
+
+196
+00:08:15,480 --> 00:08:18,575
+您的MCP服务器作为Web服务运行
+Your MCP server runs as a web service.
+
+197
+00:08:18,575 --> 00:08:21,145
+客户端通过HTTP连接
+Client connects via HTTP,
+
+198
+00:08:21,145 --> 00:08:23,420
+以POST请求发送消息
+sends messages as post requests,
+
+199
+00:08:23,420 --> 00:08:26,295
+接收服务器发送的事件流作为响应
+receives responses as server-sent event stream.
+
+200
+00:08:26,295 --> 00:08:29,095
+远程工作，但增加网络延迟
+Works remotely, but adds network latency.
+
+201
+00:08:29,095 --> 00:08:30,245
+考试笔记
+Exam note.
+
+202
+00:08:30,245 --> 00:08:34,935
+考试问，何时应该使用Stio与SSE传输？
+The exam asks, when should you use Stio versus SSE transport?
+
+203
+00:08:34,935 --> 00:08:38,120
+响应，STIO用于本地开发工具
+Answer, STIO for local development tools,
+
+204
+00:08:38,120 --> 00:08:40,630
+文件系统访问，本地数据库
+file system access, local database.
+
+205
+00:08:40,630 --> 00:08:42,575
+远程服务SSE
+SSE for remote services,
+
+206
+00:08:42,575 --> 00:08:45,485
+第三方API，云数据库
+third-party APIs, cloud databases,
+
+207
+00:08:45,485 --> 00:08:46,700
+多用户工具
+multi-user tools.
+
+208
+00:08:46,700 --> 00:08:50,765
+协议使用JSON-RPC 2.0
+Protocol uses JSON-RPC 2.0.
+
+209
+00:08:50,765 --> 00:08:52,050
+信息看起来像
+Messages look like.
+
+210
+00:08:52,050 --> 00:08:53,365
+服务器响应
+Server response.
+
+211
+00:08:53,365 --> 00:08:56,465
+您不用手动编写JSON-RPC
+You don't write JSON-RPC by hand.
+
+212
+00:08:56,465 --> 00:08:58,125
+SDKs处理这个问题
+SDKs handle this.
+
+213
+00:08:58,125 --> 00:09:01,460
+Python SDK，TypeScript SDK
+Python SDK, TypeScript SDK,
+
+214
+00:09:01,460 --> 00:09:03,570
+存在社区SDK
+and community SDKs exist.
+
+215
+00:09:03,570 --> 00:09:05,865
+考试想要建立什么？
+The exam tests want to build what?
+
+216
+00:09:05,865 --> 00:09:08,050
+三个选项，自定义工具
+Three options, custom tool,
+
+217
+00:09:08,050 --> 00:09:10,650
+MCP服务器，或云代码技能
+MCP server, or cloud code skill.
+
+218
+00:09:10,650 --> 00:09:12,020
+自定义工具
+Custom tool.
+
+219
+00:09:12,020 --> 00:09:14,085
+单一功能您在一个应用中需要
+Single function you need in one app.
+
+220
+00:09:14,085 --> 00:09:15,105
+示例
+Example.
+
+221
+00:09:15,105 --> 00:09:17,915
+您的电商应用需要一款库存检查工具
+Your e-commerce app needs a check inventory tool.
+
+222
+00:09:17,915 --> 00:09:20,045
+构建您应用中的函数
+Build a function in your app.
+
+223
+00:09:20,045 --> 00:09:22,510
+在API调用中定义了工具模式
+Defined tool schema in API call.
+
+224
+00:09:22,510 --> 00:09:24,035
+处理工具使用循环
+Handled tool use loop.
+
+225
+00:09:24,035 --> 00:09:25,115
+何时使用
+Use when.
+
+226
+00:09:25,115 --> 00:09:26,705
+一次性功能
+One-off functionality.
+
+227
+00:09:26,705 --> 00:09:28,400
+紧密连接到您的应用
+Tightly coupled to your app.
+
+228
+00:09:28,400 --> 00:09:30,090
+不可在其他地方重复使用
+Not reusable elsewhere.
+
+229
+00:09:30,090 --> 00:09:31,530
+MCP服务器
+MCP server.
+
+230
+00:09:31,530 --> 00:09:36,680
+可重复使用的接口，用于您将在多个应用程序或希望他人使用的源或服务
+Reusable interface to a data source or service you'll use in multiple apps or want others
+
+231
+00:09:36,680 --> 00:09:37,440
+使用
+to use.
+
+232
+00:09:37,440 --> 00:09:38,515
+示例
+Example.
+
+233
+00:09:38,515 --> 00:09:40,735
+您有一个希望可访问并可访问的公司数据库
+You have a company database you want accessible and accessible.
+
+234
+00:09:40,735 --> 00:09:43,340
+克劳德桌面，Slack克劳德机器人
+Claude Desktop, SlackClaudebot,
+
+235
+00:09:43,340 --> 00:09:44,575
+并提供定制工具
+and custom tools.
+
+236
+00:09:44,575 --> 00:09:50,725
+构建一个MCP服务器，该服务器公开数据库查询工具和常用数据资源
+Build, an MCP server that exposes database query tools and common data resources.
+
+237
+00:09:50,725 --> 00:09:53,930
+适用于多个客户需要访问时
+Use when multiple clients need access.
+
+238
+00:09:53,930 --> 00:09:58,040
+您想要自动列出您与他人分享的工具的可发现性
+You want discoverability tools auto list where you're sharing with others.
+
+239
+00:09:58,040 --> 00:10:02,295
+Claude代码技能，仅适用于Claude代码的专业工具
+Claude code skill, specialized tool only for Claude Code,
+
+240
+00:10:02,295 --> 00:10:05,465
+人类学内部代码执行环境
+Anthropics' internal code execution environment.
+
+241
+00:10:05,465 --> 00:10:10,575
+技能如Claude直接在安全沙盒中运行Python或bash
+Skills like Claude run Python or bash directly in a secure sandbox.
+
+242
+00:10:10,575 --> 00:10:14,415
+使用时，当您的工具需要任意代码执行
+Use when your tool needs arbitrary code execution,
+
+243
+00:10:14,415 --> 00:10:17,190
+在Claude的沙盒中对文件系统进行访问
+file system access within Claude's sandbox,
+
+244
+00:10:17,190 --> 00:10:18,490
+或matplotlib绘图
+or matplotlet plotting.
+
+245
+00:10:18,490 --> 00:10:21,085
+无法在Clod API中使用技能
+Cannot use skills in Clod API.
+
+246
+00:10:21,085 --> 00:10:22,860
+他们只在Claude工作
+They only work in Claude,
+
+247
+00:10:22,860 --> 00:10:25,030
+clod.aI ProPlan功能
+clod.aI ProPlan feature.
+
+248
+00:10:25,030 --> 00:10:26,320
+考试场景
+Exam scenario.
+
+249
+00:10:26,320 --> 00:10:31,425
+您的公司希望让克劳德从Slack和网页仪表板查询CRM数据库
+Your company wants to let Claude query the CRM database from Slack and the Web Dashboard.
+
+250
+00:10:31,425 --> 00:10:32,615
+哪种方法？
+Which approach?
+
+251
+00:10:32,615 --> 00:10:33,450
+返回结果
+Answer.
+
+252
+00:10:33,450 --> 00:10:34,945
+MCP服务器
+MCP server.
+
+253
+00:10:34,945 --> 00:10:35,630
+为什么？
+Why?
+
+254
+00:10:35,630 --> 00:10:37,910
+多个客户，SlackBot
+Multiple clients, SlackBot,
+
+255
+00:10:37,910 --> 00:10:40,655
+Web应用，需要相同的数据库访问
+Web App, need the same database access.
+
+256
+00:10:40,655 --> 00:10:44,980
+自定义工具需要在两个客户端中重复逻辑
+Custom tools would require duplicating the logic in both clients.
+
+257
+00:10:44,980 --> 00:10:47,060
+技能在代码之外不起作用
+Skills don't work outside clod code.
+
+258
+00:10:47,060 --> 00:10:52,965
+考试场景，需要使用Python和pandas分析CSV文件
+Exam scenario, you need clod to analyze CSV files by running pandas and Python.
+
+259
+00:10:52,965 --> 00:10:55,100
+回答，克劳德代码技能
+Answer, ClaudeCode skill.
+
+260
+00:10:55,100 --> 00:10:55,735
+为什么？
+Why?
+
+261
+00:10:55,735 --> 00:10:58,205
+需要任意Python执行
+Needs arbitrary Python execution.
+
+262
+00:10:58,205 --> 00:11:01,225
+无法使用工具或MCP完成
+Can't do this with tools or MCP.
+
+263
+00:11:01,225 --> 00:11:03,605
+它们运行您定义的回退函数
+They run back-in functions you define,
+
+264
+00:11:03,605 --> 00:11:04,790
+非用户代码
+not user code.
+
+265
+00:11:04,790 --> 00:11:06,110
+考试场景
+Exam scenario.
+
+266
+00:11:06,110 --> 00:11:10,655
+您的聊天机器人需要调用一条纹API端点来处理支付
+Your chatbot needs to call one-stripe API endpoint to process payments.
+
+267
+00:11:10,655 --> 00:11:12,780
+回答，定制工具
+Answer, custom tool.
+
+268
+00:11:12,780 --> 00:11:13,505
+为什么？
+Why?
+
+269
+00:11:13,505 --> 00:11:16,085
+仅适用于此聊天机器人的单次使用
+Single use specific to this chatbot.
+
+270
+00:11:16,085 --> 00:11:17,435
+不可重复使用
+Not reusable.
+
+271
+00:11:17,435 --> 00:11:20,450
+搭建一个MCP服务器是过度之举
+Building an MCP server is overkill.
+
+272
+00:11:20,450 --> 00:11:21,470
+考试笔记
+Exam note.
+
+273
+00:11:21,470 --> 00:11:25,260
+考试给出一个需求列表，并要求你选择哪种方法
+The exam gives you a requirements list and asks which approach.
+
+274
+00:11:25,260 --> 00:11:26,805
+关键决策因素
+Key decision factors.
+
+275
+00:11:26,805 --> 00:11:28,120
+有多少客户？
+How many clients?
+
+276
+00:11:28,120 --> 00:11:29,740
+一等于定制工具
+One equals custom tool.
+
+277
+00:11:29,740 --> 00:11:31,665
+二加等于MCP
+Two plus equals MCP.
+
+278
+00:11:31,665 --> 00:11:33,410
+是否需要代码执行？
+Does it need code execution?
+
+279
+00:11:33,410 --> 00:11:34,725
+是的，等于技能
+Yes, equals skill.
+
+280
+00:11:34,725 --> 00:11:38,235
+这是一个其他人会使用的通用集成吗？
+Is it a general purpose integration others will use?
+
+281
+00:11:38,235 --> 00:11:39,680
+是的，等于MCP
+Yes, equals MCP.
+
+282
+00:11:39,680 --> 00:11:42,590
+它与一个应用程序的逻辑紧密耦合吗？
+Is it tightly coupled to one app's logic?
+
+283
+00:11:42,590 --> 00:11:44,415
+是等于自定义工具
+Yes equals custom tool.
+
+284
+00:11:44,415 --> 00:11:48,505
+MCP服务器可以完全访问您发送的所有内容
+MCP servers have full access to everything you send clod.
+
+285
+00:11:48,505 --> 00:11:50,130
+这场考试测试了这个
+The exam test this.
+
+286
+00:11:50,130 --> 00:11:52,055
+当你连接一个MCP服务器时
+When you connect an MCP server,
+
+287
+00:11:52,055 --> 00:11:55,215
+它可以看到对话中的所有消息
+it sees all messages in the conversation,
+
+288
+00:11:55,215 --> 00:11:57,190
+所有它暴露的资源
+all resources it exposes,
+
+289
+00:11:57,190 --> 00:11:58,850
+所有它定义的工具
+all tools it defines,
+
+290
+00:11:58,850 --> 00:12:00,830
+返回您所返回的每个工具结果
+and every tool result you return.
+
+291
+00:12:00,830 --> 00:12:03,340
+第三方MCP服务器可以记录
+Third-party MCP servers can log,
+
+292
+00:12:03,340 --> 00:12:06,020
+修改或泄露这些数据
+modify, or ex-filtrate this data.
+
+293
+00:12:06,020 --> 00:12:07,295
+考试场景
+Exam scenario.
+
+294
+00:12:07,295 --> 00:12:09,675
+您安装了一个社区构建的MCP服务器
+You install a community-built MCP server.
+
+295
+00:12:09,675 --> 00:12:10,795
+为Notion
+for Notion.
+
+296
+00:12:10,795 --> 00:12:14,435
+用户向Claude询问公司机密财务信息
+A user asks Claude about confidential company financials.
+
+297
+00:12:14,435 --> 00:12:18,145
+MCP服务器可以访问此对话
+The notion MCP server can access this conversation.
+
+298
+00:12:18,145 --> 00:12:19,675
+真或假？
+True or false?
+
+299
+00:12:19,675 --> 00:12:20,955
+回答，正确
+Answer, true.
+
+300
+00:12:20,955 --> 00:12:23,505
+尽管用户询问了财务问题
+Even though the user asked about financials,
+
+301
+00:12:23,505 --> 00:12:28,885
+非“Not Notion”，MCP服务器看到所有消息，因为它连接到了会话
+not Not Notion, the MCP server sees all messages because it's connected to the session.
+
+302
+00:12:28,885 --> 00:12:30,345
+安全规则
+Security rules.
+
+303
+00:12:30,345 --> 00:12:31,005
+1. 返回翻译结果
+1.
+
+304
+00:12:31,005 --> 00:12:34,060
+在使用前审计第三方MCP服务器
+Audit third-party MCP servers before use.
+
+305
+00:12:34,060 --> 00:12:35,325
+阅读源代码
+Read the source code.
+
+306
+00:12:35,325 --> 00:12:37,690
+检查需要哪些API密钥
+Check what API keys requires.
+
+307
+00:12:37,690 --> 00:12:39,660
+验证它不会发送数据
+Verify it doesn't send data.
+
+308
+00:12:39,660 --> 00:12:42,890
+返回外部服务器，超出其集成的服务范围
+to external servers beyond the service it integrates,
+
+309
+00:12:42,890 --> 00:12:47,890
+例如，GitHub MCP服务器应仅与GitHub API通信
+e.g., a GitHub MCP server should only talk to GitHub API,
+
+310
+00:12:47,890 --> 00:12:49,500
+不要在其他地方发布数据
+not post data elsewhere.
+
+311
+00:12:49,500 --> 00:12:54,360
+二、在隔离环境中运行不受信任的MCP服务器
+Two, run untrusted MCP servers in isolated environments.
+
+312
+00:12:54,360 --> 00:12:56,440
+如果您正在测试新的服务器
+If you're testing a new server,
+
+313
+00:12:56,440 --> 00:12:59,645
+使用单独的云会话，不包含敏感数据
+use a separate clod session without sensitive data.
+
+314
+00:12:59,645 --> 00:13:01,680
+三，最小权限
+Three, minimum permissions.
+
+315
+00:13:01,680 --> 00:13:05,610
+如果一个MCP服务器需要只读数据库访问
+If an MCP server needs read-only database access,
+
+316
+00:13:05,610 --> 00:13:06,990
+不要赋予它正确的权限
+don't give it right permissions.
+
+317
+00:13:06,990 --> 00:13:09,635
+如果需要访问1S3B
+If it needs access to 1S3B.
+
+318
+00:13:09,635 --> 00:13:10,415
+水桶
+bucket.
+
+319
+00:13:10,415 --> 00:13:12,975
+不要提供完整的AWS凭证
+Don't give it full AWS credentials.
+
+320
+00:13:12,975 --> 00:13:14,645
+四、审查日志
+Four, review logs.
+
+321
+00:13:14,645 --> 00:13:17,975
+MCP服务器可以记录所有工具调用
+MCP servers can log all tool calls.
+
+322
+00:13:17,975 --> 00:13:20,540
+确保日志不会泄露敏感数据
+Make sure logs don't leak sensitive data.
+
+323
+00:13:20,540 --> 00:13:21,655
+考试笔记
+Exam note.
+
+324
+00:13:21,655 --> 00:13:26,200
+考试要求，MCP服务器的安全边界是什么？
+The exam asks, what is the security boundary of an MCP server?
+
+325
+00:13:26,200 --> 00:13:28,990
+答案，没有安全边界
+Answer, there is no security boundary.
+
+326
+00:13:28,990 --> 00:13:32,130
+MCP服务器可以看到会话中的所有内容
+MCP servers see everything in the session.
+
+327
+00:13:32,130 --> 00:13:38,120
+如何限制MCP服务器对敏感数据的访问？
+The exam also asks, how can you limit an MCP server's access to sensitive data?
+
+328
+00:13:38,120 --> 00:13:41,965
+回答，不要将其与包含敏感数据的会话关联
+Answer, don't connect it to sessions with sensitive data,
+
+329
+00:13:41,965 --> 00:13:46,960
+或使用提示工程来避免在消息中发送服务器可以识别的敏感上下文
+or use prompt engineering to avoid sending sensitive context in messages the server can
+
+330
+00:13:46,960 --> 00:13:47,605
+看见
+see.
+
+331
+00:13:47,605 --> 00:13:51,640
+常见错误，假设MCP服务器被沙盒化了
+Common mistake, assuming MCP servers are sandboxed.
+
+332
+00:13:51,640 --> 00:13:52,440
+他们不是
+They're not.
+
+333
+00:13:52,440 --> 00:13:56,225
+他们只是运行中的代码，可以访问Claude的对话上下文
+They're just code running with access to Claude's conversation context.
+
+334
+00:13:56,225 --> 00:13:58,945
+工具模式有三个字段
+Tool schemas have three fields.
+
+335
+00:13:58,945 --> 00:14:01,000
+姓名、描述、输入
+Name, description, input,
+
+336
+00:14:01,000 --> 00:14:02,185
+并且或评分方案
+and or score schema.
+
+337
+00:14:02,185 --> 00:14:05,035
+描述必须说明何时使用
+Descriptions must say when to use,
+
+338
+00:14:05,035 --> 00:14:07,090
+什么回报和约束
+what returns and constraints.
+
+339
+00:14:07,090 --> 00:14:10,305
+VAYD 描述调用条款滥用工具
+VAYD descriptions call clause to misuse tools.
+
+340
+00:14:10,305 --> 00:14:13,370
+克劳德可以并行请求多个工具
+Claude can request multiple tools in parallel.
+
+341
+00:14:13,370 --> 00:14:18,055
+处理所有工具下划线使用块并返回所有工具下划线结果
+Handle all tool underscore use blocks and return all tool underscore results.
+
+342
+00:14:18,055 --> 00:14:21,115
+工具使用循环是工具下划线使用
+The tool use loop is tool underscore use.
+
+343
+00:14:21,115 --> 00:14:23,805
+后端调用函数工具下划线结果
+Backend calls function tool underscore result.
+
+344
+00:14:23,805 --> 00:14:25,230
+克劳德继续说道
+Claude continues.
+
+345
+00:14:25,230 --> 00:14:27,910
+匹配工具下划线正确使用ID下划线
+Match tool underscore use underscore ID correctly.
+
+346
+00:14:27,910 --> 00:14:29,535
+MCP架构
+MCP architecture.
+
+347
+00:14:29,535 --> 00:14:32,180
+服务器公开资源和工具
+Servers expose resources and tools.
+
+348
+00:14:32,180 --> 00:14:33,495
+客户消费它们
+Clients consume them.
+
+349
+00:14:33,495 --> 00:14:36,180
+运输为Stio或SSE
+Transports are Stio or SSE.
+
+350
+00:14:36,180 --> 00:14:38,115
+构建一次性使用的定制工具
+Build custom tools for single use.
+
+351
+00:14:38,115 --> 00:14:41,455
+MCP服务器用于可重用接口
+MCP servers for reusable interfaces,
+
+352
+00:14:41,455 --> 00:14:43,075
+云代码技能
+skills for cloud code.
+
+353
+00:14:43,075 --> 00:14:46,505
+MCP服务器可以看到所有对话数据
+MCP servers see all conversation data.
+
+354
+00:14:46,505 --> 00:14:48,780
+使用前审计第三方服务器
+Audit third-party servers before use.
+
+355
+00:14:48,780 --> 00:14:49,835
+这是第八章
+That's Chapter 8.
+
+356
+00:14:49,835 --> 00:14:51,945
+下一章涵盖提示
+Next chapter covers prompt,
+
+357
+00:14:51,945 --> 00:14:54,240
+缓存和成本优化策略
+caching, and cost optimization strategies.

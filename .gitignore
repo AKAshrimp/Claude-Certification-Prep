@@ -1,0 +1,26 @@
+# Local secrets and environment files
+.env
+project/.env
+*.key
+*.pem
+
+# Python environments and generated metadata
+.venv/
+project/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+project/*.egg-info/
+
+# Test and runtime artifacts
+.pytest_cache/
+project/.pytest_cache/
+runtime/
+project/.qa_agent_runs/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

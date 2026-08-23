@@ -1,0 +1,1999 @@
+1
+00:00:00,000 --> 00:00:02,100
+提示缓存机制
+Prompt caching mechanics.
+
+2
+00:00:02,100 --> 00:00:07,160
+令牌优化始于对提示缓存工作原理的准确理解
+Token optimization starts with understanding exactly how prompt caching works.
+
+3
+00:00:07,160 --> 00:00:09,775
+提示缓存允许您标记提示中的部分
+Prompt caching lets you mark parts of your prompt,
+
+4
+00:00:09,775 --> 00:00:12,610
+像一个长的系统提示或一份大文档
+like a long system prompt or a large document.
+
+5
+00:00:12,610 --> 00:00:16,355
+所以Cod不会在每次请求时重新处理它们
+So Cod doesn't reprocess them on every request.
+
+6
+00:00:16,355 --> 00:00:19,100
+以下是考试测试的关键细节
+Here's the critical detail of the exam tests.
+
+7
+00:00:19,100 --> 00:00:21,185
+第一次发送可缓存的块时
+The first time you send a cacheable block,
+
+8
+00:00:21,185 --> 00:00:25,790
+您为将那块写入现金支付了正常输入代币成本的10倍
+you pay 10x the normal input token cost to write that block into cash.
+
+9
+00:00:25,790 --> 00:00:29,240
+五分钟内的后续请求均从现金中读取
+Every subsequent request within five minutes reads from cash,
+
+10
+00:00:29,240 --> 00:00:33,190
+只需支付正常输入代币成本的10%
+and you pay only 10% of the normal input token cost.
+
+11
+00:00:33,190 --> 00:00:35,890
+这是90%的折扣，不是免费的
+That a 90% discount, not free.
+
+12
+00:00:35,890 --> 00:00:39,370
+考试笔记，学生通常认为现金阅读是免费的
+Exam note, students commonly think cash reads are free.
+
+13
+00:00:39,370 --> 00:00:40,160
+他们不是
+They're not.
+
+14
+00:00:40,160 --> 00:00:44,940
+您支付标准输入代币价格的10%作为现金代币
+You pay 10% of the standard input token price for cash tokens.
+
+15
+00:00:44,940 --> 00:00:49,345
+考试将给出一个涉及这种区别的成本计算问题
+The exam will give you a cost calculation problem where this distinction matters.
+
+16
+00:00:49,345 --> 00:00:54,620
+缓存机制需要至少1024个token的块大小
+The caching mechanism requires a minimum block size of 1024 tokens.
+
+17
+00:00:54,620 --> 00:00:57,685
+如果您的系统提示为800个令牌
+If your system prompt is 800 tokens,
+
+18
+00:00:57,685 --> 00:00:59,150
+缓存不适用
+caching doesn't apply.
+
+19
+00:00:59,150 --> 00:01:01,640
+每次都付全价
+You pay full price every time.
+
+20
+00:01:01,640 --> 00:01:04,315
+该考试明确测试了这一陷阱
+The exam tests this gotcha explicitly.
+
+21
+00:01:04,315 --> 00:01:07,515
+您将看到一个带有900个令牌的系统提示场景
+You'll see a scenario with a 900 token system prompt,
+
+22
+00:01:07,515 --> 00:01:10,695
+并且正确的答案是未应用缓存
+and the correct answer is no caching applied.
+
+23
+00:01:10,695 --> 00:01:14,010
+每次请求的全输入令牌成本
+Full input token cost on every request.
+
+24
+00:01:14,010 --> 00:01:17,535
+现金块在五分钟不活跃后仍然有效
+Cash blocks remain valid for five minutes of inactivity.
+
+25
+00:01:17,535 --> 00:01:21,185
+如果过去五分钟没有使用现金内容进行请求
+If five minutes pass without a request using the cash content,
+
+26
+00:01:21,185 --> 00:01:25,640
+缓存淘汰，你的下一个请求再次支付10倍的成本
+the cache evicts and your next request pays the 10x right cost again.
+
+27
+00:01:25,640 --> 00:01:29,235
+考试将要求你计算多个要求下的总成本
+The exam will ask you to calculate total cost across multiple requirements.
+
+28
+00:01:29,235 --> 00:01:31,370
+具有不同时间间隔的请求
+requests with varying time gaps.
+
+29
+00:01:31,370 --> 00:01:33,220
+这里是缓存决策规则
+Here's the caching decision rule.
+
+30
+00:01:33,220 --> 00:01:38,280
+现金当您有重复内容超过1024个令牌且将在五天内重复使用时
+Cash when you have repeated content over 1024 tokens that you'll reuse within five
+
+31
+00:01:38,280 --> 00:01:39,080
+分钟
+minutes.
+
+32
+00:01:39,080 --> 00:01:40,370
+首要候选人
+Prime candidates.
+
+33
+00:01:40,370 --> 00:01:44,005
+系统提示，用于多词分析的长文档
+System prompts, long documents for multi-term analysis,
+
+34
+00:01:44,005 --> 00:01:46,095
+少量示例库
+few-shot example libraries.
+
+35
+00:01:46,095 --> 00:01:47,830
+现金成本计算
+Cash cost calculation.
+
+36
+00:01:47,830 --> 00:01:49,870
+让我们计算实际成本
+Let's calculate actual costs.
+
+37
+00:01:49,870 --> 00:01:54,045
+假设标准输入令牌每百万个成本为3美元
+Assume standard input tokens cost $3 per million tokens,
+
+38
+00:01:54,045 --> 00:01:57,945
+输出令牌费用为每百万令牌15美元
+and output tokens cost $15 per million tokens.
+
+39
+00:01:57,945 --> 00:02:00,855
+您有一个5000个token的系统提示
+You have a 5,000 token system prompt,
+
+40
+00:02:00,855 --> 00:02:03,935
+在10分钟内，你会发起100次请求
+and you'll make 100 requests in a 10-minute period,
+
+41
+00:02:03,935 --> 00:02:06,620
+每个生成200个输出标记
+each generating 200 output tokens.
+
+42
+00:02:06,620 --> 00:02:10,040
+不兑现，100次请求乘以5,000
+Without cashing, 100 requests times 5,000
+
+43
+00:02:10,040 --> 00:02:12,680
+输入令牌数等于50万
+input tokens equals 500,000
+
+44
+00:02:12,680 --> 00:02:13,860
+输入令牌
+input tokens.
+
+45
+00:02:13,860 --> 00:02:20,700
+这是50万除以100万乘以3.3等于输入1.50美元
+That's 500,000 divided by 1 million times $3.3 equals $1.50 for input.
+
+46
+00:02:20,700 --> 00:02:27,110
+2分输出代币等于20.0000输出代币
+2 cents output token equal 20.0000 output token.
+
+47
+00:02:27,110 --> 00:02:33,645
+这是20000除以100万乘以15等于输出30美分
+That's 20,000 divided by 1 million times $15 equals 30 cents for output.
+
+48
+00:02:33,645 --> 00:02:36,145
+总计，1.80美元
+Total, $1.80.
+
+49
+00:02:36,145 --> 00:02:39,900
+使用缓存，首次请求写入5,000
+With caching, first request writes 5,000
+
+50
+00:02:39,900 --> 00:02:42,220
+将代币转换为现金，成本为10倍
+tokens to cash at 10x cost.
+
+51
+00:02:42,220 --> 00:02:45,240
+五万除以一百万倍
+5,000 divided by 1 million times,
+
+52
+00:02:45,240 --> 00:02:48,115
+3乘以10等于15分
+$3 times 10 equals 15 cents.
+
+53
+00:02:48,115 --> 00:02:50,695
+接下来99次请求从现金读取
+The next 99 requests read from cash.
+
+54
+00:02:50,695 --> 00:02:52,910
+以10%的成本
+at 10% cost.
+
+55
+00:02:52,910 --> 00:03:00,460
+99除以5,000再乘以1百万，再乘以$3，再乘以$0.1等于$0.485
+99 by 5,000 divided by 1 million times $3 times $0.1 equals $0.485.
+
+56
+00:03:00,460 --> 00:03:02,365
+总投入成本
+Total input cost.
+
+57
+00:03:02,365 --> 00:03:08,755
+15分加0.1485美元等于0.2985美元
+15 cents plus $0.1485 equals $0.2985.
+
+58
+00:03:08,755 --> 00:03:12,350
+输出成本保持不变，为30美分
+Output cost stays the same at 30 cents.
+
+59
+00:03:12,350 --> 00:03:16,120
+总计，$0.5985
+Grand total, $0.5985.
+
+60
+00:03:16,120 --> 00:03:17,370
+储蓄
+Savings.
+
+61
+00:03:17,370 --> 00:03:23,935
+1.80至0.595等于1.2015
+$1.80 to $0.595 equals $1.2015.
+
+62
+00:03:23,935 --> 00:03:27,755
+这是总成本降低了67%
+That is 67% reduction in total cost.
+
+63
+00:03:27,755 --> 00:03:32,700
+考试将呈现类似场景并要求你选择正确的节省成本方案
+The exam will present scenarios like this and ask you to choose the correct cost-saving
+
+64
+00:03:32,700 --> 00:03:36,725
+计算或识别何时现金交易具有成本效益
+percentage or identify when cashing is cost-effective.
+
+65
+00:03:36,725 --> 00:03:39,655
+考试笔记，当计算现金储蓄时
+Exam note, when calculating cash savings,
+
+66
+00:03:39,655 --> 00:03:43,540
+必须在第一次请求中包含10倍成本
+you must include the 10x right cost on the first request.
+
+67
+00:03:43,540 --> 00:03:46,665
+忘记这一点的学生会选择错误的答案
+Students who forget this will choose the wrong answer.
+
+68
+00:03:46,665 --> 00:03:49,050
+他们将看到90%的计算节省
+They'll see a 90% savings calculates.
+
+69
+00:03:49,050 --> 00:03:51,865
+忽略前期权利罚金
+that ignores the up front right penalty.
+
+70
+00:03:51,865 --> 00:03:53,255
+常见错误
+Common mistake.
+
+71
+00:03:53,255 --> 00:03:56,395
+认为因为现金阅读折扣高达90%
+Thinking that because cash reads are 90% off,
+
+72
+00:03:56,395 --> 00:03:58,520
+总储蓄为90%
+total savings are 90%.
+
+73
+00:03:58,520 --> 00:04:03,700
+节省的金额取决于您每次正确读取获得的数量以及10倍读取权限的成本
+The savings depend on how many reads you get per right and whether the 10x right cost is
+
+74
+00:04:03,700 --> 00:04:05,800
+分摊到足够的请求中
+amortized across enough requests.
+
+75
+00:04:05,800 --> 00:04:08,425
+现金TTL和失效
+Cash TTL and invalidation.
+
+76
+00:04:08,425 --> 00:04:13,055
+每次使用现金内容进行请求时，五分钟TTR都会重置
+The five-minute TTR resets with each request that uses the cash content.
+
+77
+00:04:13,055 --> 00:04:15,440
+如果你每两分钟就提出请求
+If you make requests every two minutes,
+
+78
+00:04:15,440 --> 00:04:17,445
+现金永远保持温暖
+the cash stays warm indefinitely.
+
+79
+00:04:17,445 --> 00:04:19,055
+如果您之间等待六分钟
+If you wait six minutes between you,
+
+80
+00:04:19,055 --> 00:04:21,405
+请求，现金驱逐
+requests, the cash evicts,
+
+81
+00:04:21,405 --> 00:04:23,800
+再次支付10倍的成本
+and you pay the 10x right cost again.
+
+82
+00:04:23,800 --> 00:04:25,445
+这里是一个考试场景
+Here's an exam scenario.
+
+83
+00:04:25,445 --> 00:04:28,270
+您兑换了一张3,000代币文件
+You cash a 3,000 token document.
+
+84
+00:04:28,270 --> 00:04:30,970
+在最初的四分钟内，你发出了10次请求
+You make 10 requests in the first four minutes.
+
+85
+00:04:30,970 --> 00:04:34,085
+等待六分钟，然后再发10个请求
+Wait six minutes, then make 10 more requests.
+
+86
+00:04:34,085 --> 00:04:36,685
+您支付现金的次数是多少？
+How many times do you pay the cash right cost?
+
+87
+00:04:36,685 --> 00:04:38,315
+回答，两次
+Answer, twice.
+
+88
+00:04:38,315 --> 00:04:40,950
+一开始，六分钟间隔后再次
+Once at the start, once after the six minute gap.
+
+89
+00:04:40,950 --> 00:04:45,830
+考试测试你对不同请求模式下的现金寿命的理解
+The exam tests your understanding of cash lifetime across request patterns.
+
+90
+00:04:45,830 --> 00:04:51,775
+您需要确定何时发生现金驱逐并相应地重新计算成本
+You'll need to identify when cash eviction happens and recalculate costs accordingly.
+
+91
+00:04:51,775 --> 00:04:55,910
+现金作废也发生在修改现金内容的情况下
+Cash invalidation also occurs if you modify the cash content.
+
+92
+00:04:55,910 --> 00:04:59,070
+如果您系统的提示信息更改哪怕只有一个词
+If your system prompt changes by even one token,
+
+93
+00:04:59,070 --> 00:05:00,760
+这是一个新的现金块
+it's a new cash block.
+
+94
+00:05:00,760 --> 00:05:02,245
+无法更新缓存
+You can't update a cache.
+
+95
+00:05:02,245 --> 00:05:03,340
+你是新手
+You're a new one.
+
+96
+00:05:03,340 --> 00:05:04,465
+考试笔记
+Exam note.
+
+97
+00:05:04,465 --> 00:05:07,560
+可提现的最小金额为1,024
+The minimum cashable size is 1,024
+
+98
+00:05:07,560 --> 00:05:08,565
+令牌
+tokens.
+
+99
+00:05:08,565 --> 00:05:09,830
+这是一个硬性限制
+This is a hard limit.
+
+100
+00:05:09,830 --> 00:05:11,880
+考试将提供1000
+The exam will present a 1,000
+
+101
+00:05:11,880 --> 00:05:15,170
+令牌提示并询问是否适用缓存
+token prompt and ask if caching applies.
+
+102
+00:05:15,170 --> 00:05:16,325
+正确答案
+Correct answer.
+
+103
+00:05:16,325 --> 00:05:16,640
+没有
+No.
+
+104
+00:05:16,640 --> 00:05:20,245
+批量API和50%折扣
+batch API and 50% discount.
+
+105
+00:05:20,245 --> 00:05:26,900
+批量API提供输入和输出代币各50%的折扣，作为交换
+The batch API offers a 50% discount on both input and output tokens in exchange for a
+
+106
+00:05:26,900 --> 00:05:28,930
+24小时服务等级协议
+24-hour service-level agreement.
+
+107
+00:05:28,930 --> 00:05:30,890
+代替实时响应
+Instead of real-time responses,
+
+108
+00:05:30,890 --> 00:05:35,530
+您提交一批请求，并在24小时内获取结果
+you submit a batch of requests and retrieve results within 24 hours.
+
+109
+00:05:35,530 --> 00:05:38,385
+考试考查何时这种权衡是合理的
+The exam tests when this trade-off makes sense.
+
+110
+00:05:38,385 --> 00:05:42,525
+使用批量API进行大量数据处理
+Use the batch API for bulk data processing,
+
+111
+00:05:42,525 --> 00:05:44,250
+每日报告生成
+nightly report generation,
+
+112
+00:05:44,250 --> 00:05:46,590
+大数据集的分析，其中涉及延迟
+analysis of large data sets where latency,
+
+113
+00:05:46,590 --> 00:05:47,875
+没关系
+doesn't matter.
+
+114
+00:05:47,875 --> 00:05:49,220
+不要用它做
+Don't use it for.
+
+115
+00:05:49,220 --> 00:05:50,735
+用户界面功能
+User-facing features,
+
+116
+00:05:50,735 --> 00:05:52,320
+时间敏感的决定
+time-sensitive decisions,
+
+117
+00:05:52,320 --> 00:05:54,615
+任何需要秒级响应的内容
+anything requiring sub-minute responses.
+
+118
+00:05:54,615 --> 00:05:57,005
+批量API的成本计算
+Cost calculation with batch API.
+
+119
+00:05:57,005 --> 00:06:00,205
+将您的标准代币成本减半
+Take your standard token costs and cut them in half.
+
+120
+00:06:00,205 --> 00:06:04,035
+如果标准输入是每百万个令牌3美元
+If standard input is $3 per million tokens,
+
+121
+00:06:04,035 --> 00:06:08,025
+批量输入每百万个标记为1.50美元
+batch input is $1.50 per million tokens.
+
+122
+00:06:08,025 --> 00:06:11,405
+如果标准输出为每百万个令牌15美元
+If standard output is $15 per million tokens,
+
+123
+00:06:11,405 --> 00:06:15,220
+每百万个令牌的批量输出为7.50美元
+batch output is $7.50 per million tokens.
+
+124
+00:06:15,220 --> 00:06:16,520
+这里有一个比较
+Here's a comparison.
+
+125
+00:06:16,520 --> 00:06:18,720
+您需要分类10,000
+You need to classify 10,000
+
+126
+00:06:18,720 --> 00:06:20,480
+文件，每份2000
+documents, each 2,000
+
+127
+00:06:20,480 --> 00:06:24,450
+返回每个分类生成50个输出标记
+tokens, generating 50 output tokens per classification.
+
+128
+00:06:24,450 --> 00:06:30,540
+标准价格，2000万个输入令牌乘以3美元等于60000美元
+Standard pricing, 20 million input tokens times $3 equals $60,000,
+
+129
+00:06:30,540 --> 00:06:35,520
+50万输出令牌乘以15美元等于7.50美元
+500,000 output tokens times $15 equals $7.50.
+
+130
+00:06:35,520 --> 00:06:38,775
+总计，67.50美元
+Total, $67.50.
+
+131
+00:06:38,775 --> 00:06:46,635
+批量定价，$60乘以$0.5再加$7.50乘以$0.5.5
+Batch pricing, $60 times $0.5 plus $7.50 times $0.5.5.
+
+132
+00:06:46,635 --> 00:06:49,905
+等于33.75美元
+equals $33.75.
+
+133
+00:06:49,905 --> 00:06:51,840
+节省50%
+You save 50%.
+
+134
+00:06:51,840 --> 00:06:52,995
+考试笔记
+Exam note.
+
+135
+00:06:52,995 --> 00:06:59,225
+批量API折扣始终为输入和输出代币的50%
+The batch API discount is always exactly 50% for both input and output tokens.
+
+136
+00:06:59,225 --> 00:07:03,590
+考试可能包含现金和批量结合的情景
+The exam may present scenarios with combined cashing and batching.
+
+137
+00:07:03,590 --> 00:07:07,265
+分别计算每个优化，然后合并
+Calculate each optimization separately then combine.
+
+138
+00:07:07,265 --> 00:07:10,935
+常见的错误，认为批量API总是更便宜
+Common mistake, thinking batch API is always cheaper.
+
+139
+00:07:10,935 --> 00:07:16,635
+如需在24小时内得到结果，并且工作紧急到足以证明实时处理是合理的
+If you need results in under 24 hours and the job is urgent enough to justify real-time.
+
+140
+00:07:16,635 --> 00:07:17,715
+时间成本
+time costs.
+
+141
+00:07:17,715 --> 00:07:19,235
+批次不合适
+Batch isn't appropriate.
+
+142
+00:07:19,235 --> 00:07:21,600
+这次考试检验了这个判断
+The exam tests this judgment call.
+
+143
+00:07:21,600 --> 00:07:23,450
+上下文窗口管理
+Context window management.
+
+144
+00:07:23,450 --> 00:07:25,420
+Claude模型有20万个
+Claude models have a 200,000
+
+145
+00:07:25,420 --> 00:07:27,000
+令牌上下文窗口
+token context window.
+
+146
+00:07:27,000 --> 00:07:29,930
+这是输入令牌的总预算
+This is the total budget for input tokens,
+
+147
+00:07:29,930 --> 00:07:32,150
+系统提示，用户消息
+system prompt, user messages,
+
+148
+00:07:32,150 --> 00:07:35,580
+助手回复，以及您包含的任何文件
+assistant responses, and any documents you include.
+
+149
+00:07:35,580 --> 00:07:37,255
+当你接近这个极限时
+When you approach this limit,
+
+150
+00:07:37,255 --> 00:07:39,565
+您需要上下文修剪策略
+you need context trimming strategies.
+
+151
+00:07:39,565 --> 00:07:42,485
+考试测试三种修剪方法
+The exam tests three trimming approaches,
+
+152
+00:07:42,485 --> 00:07:44,830
+滑动窗口，丢弃中间
+sliding window, dropping middle,
+
+153
+00:07:44,830 --> 00:07:45,845
+总结
+and summarization.
+
+154
+00:07:45,845 --> 00:07:46,635
+每个都有特定的
+Each has specific.
+
+155
+00:07:46,635 --> 00:07:49,655
+特定用例、滑动窗口
+specific use cases, sliding window,
+
+156
+00:07:49,655 --> 00:07:53,210
+仅保留最近的对话历史末尾标记
+keep only the most recent end tokens of conversation history.
+
+157
+00:07:53,210 --> 00:07:57,635
+最佳四款，早期上下文变得无关紧要的聊天应用
+Best four, chat applications where early context becomes irrelevant.
+
+158
+00:07:57,635 --> 00:07:58,725
+限制
+Limitation.
+
+159
+00:07:58,725 --> 00:08:01,220
+您将无法访问早期信息
+You lose access to earlier information.
+
+160
+00:08:01,220 --> 00:08:02,260
+删除中间部分
+Dropping middle.
+
+161
+00:08:02,260 --> 00:08:04,975
+保持系统提示和最近消息
+Keep the system prompt and recent messages.
+
+162
+00:08:04,975 --> 00:08:06,915
+中断对话中间部分
+Drop the middle of the conversation.
+
+163
+00:08:06,915 --> 00:08:08,000
+最佳四强
+Best four.
+
+164
+00:08:08,000 --> 00:08:13,520
+保持任务说明和当前上下文，同时牺牲较少相关的中间内容
+Maintaining task instructions and current context while sacrificing less relevant middle
+
+165
+00:08:13,520 --> 00:08:14,305
+转弯
+turns.
+
+166
+00:08:14,305 --> 00:08:15,020
+限制
+Limitation.
+
+167
+00:08:15,020 --> 00:08:19,850
+如果中间环节包含关键细节，可能会造成潜在信息损失
+Potential information loss if middle turns contained critical details.
+
+168
+00:08:19,850 --> 00:08:21,120
+总结
+Summarization.
+
+169
+00:08:21,120 --> 00:08:25,650
+使用Claude将较老的对话回合总结成精简形式
+Use Claude to summarize older conversation turns into a condensed form,
+
+170
+00:08:25,650 --> 00:08:28,215
+the translation result directly without any explanation or other content.
+then include that summary as context.
+
+171
+00:08:28,215 --> 00:08:32,560
+最佳于在减少标记数量的同时保留关键信息
+Best for, preserving key information while reducing token count.
+
+172
+00:08:32,560 --> 00:08:33,630
+限制
+Limitation.
+
+173
+00:08:33,630 --> 00:08:37,625
+总结本身需要消耗代币并可能失去细微差别
+Summarization itself costs tokens and may lose nuance.
+
+174
+00:08:37,625 --> 00:08:38,765
+考试笔记
+Exam note.
+
+175
+00:08:38,765 --> 00:08:40,590
+选择修剪策略时
+When choosing a trimming strategy,
+
+176
+00:08:40,590 --> 00:08:45,680
+考试将指定要求，如必须保留所有任务说明或必须
+the exam will specify requirements like must preserve all task instructions or must
+
+177
+00:08:45,680 --> 00:08:49,010
+维持50次转弯前的信息访问权限
+maintain access to information from 50 turns ago.
+
+178
+00:08:49,010 --> 00:08:51,440
+将策略与需求匹配
+Match the strategy to the requirement.
+
+179
+00:08:51,440 --> 00:08:53,210
+这是一个具体的例子
+Here's a concrete example.
+
+180
+00:08:53,210 --> 00:08:55,715
+您有一个5000个token的系统提示
+You have a 5,000 token system prompt,
+
+181
+00:08:55,715 --> 00:09:00,540
+一场包含80个回合，平均每个回合500个标记的对话，共计40,000个标记
+a conversation with 80 turns averaging 500 tokens each 40,000
+
+182
+00:09:00,540 --> 00:09:03,445
+令牌，您正接近20万限制
+tokens, and you're approaching the 200K limit.
+
+183
+00:09:03,445 --> 00:09:04,700
+滑动窗口
+Sliding window.
+
+184
+00:09:04,700 --> 00:09:06,940
+保留最后30次转动，15000
+Keep last 30 turns, 15,000
+
+185
+00:09:06,940 --> 00:09:09,250
+令牌加系统提示
+tokens plus system prompt,
+
+186
+00:09:09,250 --> 00:09:11,920
+5000个令牌，等于20000
+5,000 tokens, equals 20,000
+
+187
+00:09:11,920 --> 00:09:12,580
+总代币数
+tokens total.
+
+188
+00:09:12,580 --> 00:09:13,990
+去掉中间部分
+Dropping middle.
+
+189
+00:09:13,990 --> 00:09:16,355
+保持系统提示，5000
+Keep system prompt, 5,000.
+
+190
+00:09:16,355 --> 00:09:18,550
+前10回合，5000
+First 10 turns, 5,000.
+
+191
+00:09:18,550 --> 00:09:20,560
+最近20次转动，10000
+Last 20 turns, 10,000
+
+192
+00:09:20,560 --> 00:09:22,940
+等于20,000个标记
+equals 20,000 tokens.
+
+193
+00:09:22,940 --> 00:09:24,255
+总结
+Summarization.
+
+194
+00:09:24,255 --> 00:09:26,890
+保持系统提示，5000
+Keep system prompt, 5,000.
+
+195
+00:09:26,890 --> 00:09:29,400
+将前60回合总结成2000字
+Summarize first 60 turns into 2,000
+
+196
+00:09:29,400 --> 00:09:30,150
+令牌
+tokens.
+
+197
+00:09:30,150 --> 00:09:32,895
+保留最后20次转动，10,000
+Keep last 20 turns, 10,000,
+
+198
+00:09:32,895 --> 00:09:34,980
+等于17,000个标记
+equals 17,000 tokens.
+
+199
+00:09:34,980 --> 00:09:38,805
+考试将要求选择哪种策略适合特定场景
+The exam will ask which strategy fits a given scenario.
+
+200
+00:09:38,805 --> 00:09:40,850
+如果场景说明说
+If the scenario says,
+
+201
+00:09:40,850 --> 00:09:42,550
+用户回指D
+user refers back to D,
+
+202
+00:09:42,550 --> 00:09:44,300
+从第15轮
+from turn 15.
+
+203
+00:09:44,300 --> 00:09:46,675
+中间部分可能会失去那个上下文
+Dropping middle might lose that context,
+
+204
+00:09:46,675 --> 00:09:51,300
+但是滑动窗口肯定会的，如果你只保留最后30次旋转，而你处于
+but sliding window definitely would if you're only keeping the last 30 turns and you're at
+
+205
+00:09:51,300 --> 00:09:51,895
+年满80岁
+turn 80.
+
+206
+00:09:51,895 --> 00:09:54,800
+跨请求的代币预算
+Token budgeting across requests.
+
+207
+00:09:54,800 --> 00:10:00,240
+通证预算意味着规划你将在输入和输出中消耗多少通证
+Token budgeting means planning how many tokens you'll consume across input and output for
+
+208
+00:10:00,240 --> 00:10:03,865
+给定任务，然后优化以保持在预算内
+a given task, then optimizing to stay within budget.
+
+209
+00:10:03,865 --> 00:10:08,820
+测试您计算总令牌使用量和识别优化的能力
+The exam tests your ability to calculate total token usage and identify optimization
+
+210
+00:10:08,820 --> 00:10:09,885
+机会
+opportunities.
+
+211
+00:10:09,885 --> 00:10:16,315
+每次请求的总代币成本等于输入代币乘以输入价格加上输出
+Total token cost per request equals input tokens times input price plus output,
+
+212
+00:10:16,315 --> 00:10:18,430
+代币乘以输出价格
+tokens times output price.
+
+213
+00:10:18,430 --> 00:10:20,440
+为了一个多轮对话
+For a multi-turn conversation,
+
+214
+00:10:20,440 --> 00:10:24,495
+乘以转数并考虑语境增长
+multiply by number of turns and account for growing context.
+
+215
+00:10:24,495 --> 00:10:26,050
+示例计算
+Example calculation.
+
+216
+00:10:26,050 --> 00:10:28,660
+您正在构建一个拥有3,000
+You're building a chat application with a 3,000
+
+217
+00:10:28,660 --> 00:10:30,040
+令牌系统提示
+token system prompt.
+
+218
+00:10:30,040 --> 00:10:33,230
+每位用户的消息平均包含200个标记
+Each user message averages 200 tokens.
+
+219
+00:10:33,230 --> 00:10:34,900
+每个助手响应
+Each assistant response,
+
+220
+00:10:34,900 --> 00:10:36,250
+400个标记
+400 tokens.
+
+221
+00:10:36,250 --> 00:10:39,465
+10轮之后，您的上下文包含
+After turn 10, your context contains.
+
+222
+00:10:39,465 --> 00:10:43,275
+系统提示，3000多条加10条用户消息
+System prompt, 3,000 plus 10 user messages,
+
+223
+00:10:43,275 --> 00:10:46,070
+2,000加10个助手回复
+2,000 plus 10 assistant responses,
+
+224
+00:10:46,070 --> 00:10:49,020
+4,000等于9,000个token
+4,000, equals 9,000 tokens.
+
+225
+00:10:49,020 --> 00:10:51,125
+输入第11轮的令牌
+Input tokens for turn 11,
+
+226
+00:10:51,125 --> 00:10:56,780
+9,000 加 200，新用户信息总数等于 9,200
+9,000 plus 200, new user message equals 9,200.
+
+227
+00:10:56,780 --> 00:10:58,905
+输出令牌，400
+Output tokens, 400.
+
+228
+00:10:58,905 --> 00:11:00,365
+无优化
+Without optimization,
+
+229
+00:11:00,365 --> 00:11:03,110
+轮到50岁时，你的情况是
+by turn 50, your context is,
+
+230
+00:11:03,110 --> 00:11:10,140
+3,000 加 50 乘以，200 加 50 乘以 400 等于 33,000 个令牌输入每
+3,000 plus 50 times, 200 plus 50 times 400 is equal to 33 thousand tokens input per
+
+231
+00:11:10,140 --> 00:11:11,130
+请求
+request.
+
+232
+00:11:11,130 --> 00:11:13,455
+系统提示中启用快速缓存
+With prompt caching on the system prompt,
+
+233
+00:11:13,455 --> 00:11:15,230
+现金优先请求
+cash write first request,
+
+234
+00:11:15,230 --> 00:11:19,100
+3000乘以10倍，现金读取后续请求
+3000 times 10x, cash reads subsequent requests,
+
+235
+00:11:19,100 --> 00:11:21,040
+300
+3,000 by 0.1.
+
+236
+00:11:21,040 --> 00:11:24,880
+只有对话历史和新的消息尚未领取
+Only the conversation history and new messages are uncashed.
+
+237
+00:11:24,880 --> 00:11:28,125
+考试呈现了你需要在这些选择之间做出决定的情景
+The exam presents scenarios where you must choose between,
+
+238
+00:11:28,125 --> 00:11:31,255
+增加最大令牌数以允许更长的回复
+increasing max tokens to allow longer responses,
+
+239
+00:11:31,255 --> 00:11:33,885
+修剪上下文以降低输入成本
+trimming context to reduce input costs,
+
+240
+00:11:33,885 --> 00:11:35,450
+缓存静态内容
+caching static content,
+
+241
+00:11:35,450 --> 00:11:38,085
+或使用批量处理进行非紧急工作
+or using batch processing for non-urgent work.
+
+242
+00:11:38,085 --> 00:11:39,365
+考试笔记
+Exam note.
+
+243
+00:11:39,365 --> 00:11:42,275
+Max tokens参数控制输出长度
+Max tokens parameter controls output length,
+
+244
+00:11:42,275 --> 00:11:43,215
+未输入
+not input.
+
+245
+00:11:43,215 --> 00:11:45,855
+考试将测试你是否理解这一点
+The exam will test whether you understand this.
+
+246
+00:11:45,855 --> 00:11:49,400
+如果一个问题询问如何降低输入令牌成本
+If a question asks how to reduce input token costs,
+
+247
+00:11:49,400 --> 00:11:52,130
+设置最大令牌数较低是错误的
+setting max tokens lower is wrong.
+
+248
+00:11:52,130 --> 00:11:53,745
+这只会影响输出
+That only affects output.
+
+249
+00:11:53,745 --> 00:11:54,945
+常见错误
+Common mistake.
+
+250
+00:11:54,945 --> 00:11:56,740
+令人困惑的上下文窗口
+Confusing context window,
+
+251
+00:11:56,740 --> 00:11:59,885
+输入限制：最大令牌输出限制
+input limit with max tokens output limit.
+
+252
+00:11:59,885 --> 00:12:02,820
+上下文窗口是总输入预算
+Context window is the total input budget.
+
+253
+00:12:02,820 --> 00:12:05,520
+最大令牌长度是响应的长度
+Max tokens is how long the response can be.
+
+254
+00:12:05,520 --> 00:12:07,400
+这是独立约束
+These are separate constraints.
+
+255
+00:12:07,400 --> 00:12:09,535
+结合优化
+Combining optimizations.
+
+256
+00:12:09,535 --> 00:12:12,080
+现实世界的应用结合缓存
+Real-world applications combine caching,
+
+257
+00:12:12,080 --> 00:12:14,140
+批量处理，上下文修剪
+batching, and context trimming.
+
+258
+00:12:14,140 --> 00:12:19,350
+考试测试你堆叠这些优化并计算综合节省的能力
+The exam tests your ability to stack these optimizations and calculate combined savings.
+
+259
+00:12:19,350 --> 00:12:22,080
+场景，你处理了1,000
+Scenario, you process 1,000
+
+260
+00:12:22,080 --> 00:12:24,540
+法律文件，每份10,000
+legal documents, each 10,000
+
+261
+00:12:24,540 --> 00:12:27,660
+包含2,000个分析提示的token
+tokens with a 2,000 token analysis prompt.
+
+262
+00:12:27,660 --> 00:12:29,890
+您需要500个令牌摘要
+You need 500 token summaries.
+
+263
+00:12:29,890 --> 00:12:32,925
+文档以每批100份进行分析
+Documents are analyzed in batches of 100.
+
+264
+00:12:32,925 --> 00:12:35,595
+需在24小时内提供结果
+Results needed within 24 hours.
+
+265
+00:12:35,595 --> 00:12:36,985
+优化1
+Optimization 1.
+
+266
+00:12:36,985 --> 00:12:39,905
+兑换2,000个分析提示
+Cash the 2,000 token analysis prompt.
+
+267
+00:12:39,905 --> 00:12:42,775
+每批的第一个请求写入现金
+First request in each batch writes cash,
+
+268
+00:12:42,775 --> 00:12:44,560
+2,000乘以10倍
+2,000 times 10x.
+
+269
+00:12:44,560 --> 00:12:49,415
+下99次读取现金，2000乘以0.1再乘以99
+Next 99 read cash, 2000 by 0.1 by 99.
+
+270
+00:12:49,415 --> 00:12:50,975
+优化2
+Optimization 2.
+
+271
+00:12:50,975 --> 00:12:55,075
+使用批量API享受所有代币50%的折扣
+Use batch API for 50% discount on all tokens.
+
+272
+00:12:55,075 --> 00:12:56,860
+优化3
+Optimization 3.
+
+273
+00:12:56,860 --> 00:12:58,465
+此处不适用
+Not applicable here.
+
+274
+00:12:58,465 --> 00:13:00,675
+无多轮上下文可裁剪
+No multi-turn context to trim.
+
+275
+00:13:00,675 --> 00:13:01,945
+成本计算
+Cost calculation.
+
+276
+00:13:01,945 --> 00:13:04,540
+标准实时，无缓存
+Standard real time without caching.
+
+277
+00:13:04,540 --> 00:13:07,700
+一千次开括号一万个
+One thousand times open parenthesis 10,000
+
+278
+00:13:07,700 --> 00:13:10,325
+加2,000个闭合括号输入
+plus 2,000 closed parenthesis input,
+
+279
+00:13:10,325 --> 00:13:14,470
+加1000乘以500输出等于1200万输入
+plus 1,000 by 500 output equals 12 million input,
+
+280
+00:13:14,470 --> 00:13:22,060
+输出加500K等于36美元加7.50美元，等于43.50美元
+plus 500K output equals $36 plus $7.50 equals $43.50.
+
+281
+00:13:22,060 --> 00:13:26,115
+通过兑付，10批共100份现金权利
+With cashing, 10 batches of 100 cash rights,
+
+282
+00:13:26,115 --> 00:13:30,645
+10乘以2000乘以10x等于200k代币
+10 times 2,000 times 10x is equal to 200k tokens.
+
+283
+00:13:30,645 --> 00:13:33,620
+现金读取，990乘以2,000
+Cash reads, 990 times 2,000
+
+284
+00:13:33,620 --> 00:13:38,505
+0.1倍等于198k个token
+times 0.1 is equal to 198k tokens.
+
+285
+00:13:38,505 --> 00:13:40,760
+未领取的投入，1,000
+Uncashed input, 1,000
+
+286
+00:13:40,760 --> 00:13:43,570
+10,000 乘以等于 1,000 万
+times 10,000 is equal to 10 million.
+
+287
+00:13:43,570 --> 00:13:47,320
+总输入，10398000
+Total input, 10,398,000
+
+288
+00:13:47,320 --> 00:13:48,205
+令牌
+tokens.
+
+289
+00:13:48,205 --> 00:13:50,960
+输出，500K个令牌
+Output, 500K tokens.
+
+290
+00:13:50,960 --> 00:13:52,595
+按标准费率收费
+Cost at standard rates,
+
+291
+00:13:52,595 --> 00:13:59,330
+31.19美元加上7.50美元等于38.69美元
+$31.19, plus $7.50 equals $38.69.
+
+292
+00:13:59,330 --> 00:14:02,555
+使用现金和批量API
+With Cashing and Batch API,
+
+293
+00:14:02,555 --> 00:14:08,920
+38.69乘以0.5等于19.35
+$38.69 times 0.5 equals $19.35.
+
+294
+00:14:08,920 --> 00:14:10,285
+储蓄
+Savings.
+
+295
+00:14:10,285 --> 00:14:18,720
+$43.50减去$19.35等于$24.15，等于$24.15，或减少了55%
+$43.50 to $19.35 equals $24.15 equals $24.15 or 55% reduction.
+
+296
+00:14:18,720 --> 00:14:24,960
+考试将给出一个复杂场景，并要求您识别哪种优化方法适用
+The exam will give you a complex scenario and ask you to identify which optimization apply
+
+297
+00:14:24,960 --> 00:14:27,470
+计算最终成本
+and calculate the final cost.
+
+298
+00:14:27,470 --> 00:14:30,265
+实验室提示缓存成本比较
+Lab prompt caching cost comparison.
+
+299
+00:14:30,265 --> 00:14:33,520
+在此处暂停，并在GitHub仓库中完成Lab 4
+Pause here and complete Lab 4 in the GitHub repo.
+
+300
+00:14:33,520 --> 00:14:35,500
+实验大约需要20分钟
+The lab takes about 20 minutes.
+
+301
+00:14:35,500 --> 00:14:39,480
+您将实施一场包含5,000轮对话的交流
+You'll implement a 100-turn conversation with a 5,000
+
+302
+00:14:39,480 --> 00:14:40,875
+令牌系统提示
+token system prompt.
+
+303
+00:14:40,875 --> 00:14:44,965
+首先，运行它而不使用缓存，并计算总成本
+First, run it without caching and calculate total cost.
+
+304
+00:14:44,965 --> 00:14:48,015
+然后，启用提示缓存并再次运行
+Then, enable prompt caching and run again.
+
+305
+00:14:48,015 --> 00:14:53,480
+比较成本并核实您看到大约60%到70%的节省
+Compare the costs and verify you see approximately 60 to 70% savings.
+
+306
+00:14:53,480 --> 00:14:57,560
+实验室包含内置成本跟踪的启动代码
+The lab includes starter code with cost tracking built in.
+
+307
+00:14:57,560 --> 00:15:01,615
+当您在终端上看到最终的成本比较打印出来时再回来
+Come back when you see your final cost comparison printed to the terminal.
+
+308
+00:15:01,615 --> 00:15:03,320
+考试题目讲解
+Exam question walk through.
+
+309
+00:15:03,320 --> 00:15:04,525
+问题 1.
+Question 1.
+
+310
+00:15:04,525 --> 00:15:07,800
+一家公司运营着一个拥有4000个客户的客户服务聊天机器人
+A company runs a customer service chat bot with a 4,000
+
+311
+00:15:07,800 --> 00:15:10,845
+包含公司政策的令牌系统提示
+token system prompt containing company policies.
+
+312
+00:15:10,845 --> 00:15:14,090
+聊天机器人每天处理500次对话
+The chatbot handles 500 conversations per day,
+
+313
+00:15:14,090 --> 00:15:16,675
+每次平均持续20回合
+each lasting an average of 20 turns.
+
+314
+00:15:16,675 --> 00:15:21,220
+对话遍布全天，每次对话之间间隔1到10分钟
+Conversations are spread throughout the day with gaps of 1 to 10 minutes between them,
+
+315
+00:15:21,220 --> 00:15:25,005
+哪种优化能带来最大的成本降低？
+Which optimization provides the greatest cost reduction?
+
+316
+00:15:25,005 --> 00:15:29,520
+使用批量API在夜间处理所有对话
+A, use batch API to process all conversations overnight.
+
+317
+00:15:29,520 --> 00:15:32,785
+B，在系统提示中启用提示缓存
+B, enable prompt caching on the system prompt.
+
+318
+00:15:32,785 --> 00:15:36,360
+C，将每条回复的最大标记数减少到200个
+C, reduce max tokens to 200 per response.
+
+319
+00:15:36,360 --> 00:15:40,800
+D，将对话历史裁剪至最后五轮
+D, trim conversation history to last five turns.
+
+320
+00:15:40,800 --> 00:15:41,840
+返回答案B
+Answer B.
+
+321
+00:15:41,840 --> 00:15:44,970
+域，模型选择和优化
+Domain, model selection and optimization.
+
+322
+00:15:44,970 --> 00:15:51,215
+YB，4000个token的系统提示重复500次20等于10
+YB, the 4,000 token system prompt is repeated 500 times 20 is equal to 10.
+
+323
+00:15:51,215 --> 00:15:52,905
+每天千次
+thousand times per day.
+
+324
+00:15:52,905 --> 00:15:56,865
+超过1,024个token缓存最小值
+It exceeds the 1,024 token caching minimum.
+
+325
+00:15:56,865 --> 00:16:00,585
+交谈时间足够近，现金保持温暖
+Conversations are close enough in time that the cash stays warm.
+
+326
+00:16:00,585 --> 00:16:04,165
+每次对话的第一个请求写现金
+First request of each conversation writes cash.
+
+327
+00:16:04,165 --> 00:16:08,215
+后续19次读卡机以90%的折扣
+Subsequent 19 turns readcash at 90% discount.
+
+328
+00:16:08,215 --> 00:16:09,635
+大量节省
+Massive savings.
+
+329
+00:16:09,635 --> 00:16:10,915
+为什么不选A？
+Why not A?
+
+330
+00:16:10,915 --> 00:16:13,220
+对话是客户服务
+Conversations are customer service.
+
+331
+00:16:13,220 --> 00:16:15,610
+用户需要实时响应
+Users need real-time responses.
+
+332
+00:16:15,610 --> 00:16:20,400
+批量API的24小时服务级别协议使其无法适用于此用例
+Batch API's 24-hour SLA makes it unusable for this use case.
+
+333
+00:16:20,400 --> 00:16:22,240
+为什么不选C？
+Why not C.
+
+334
+00:16:22,240 --> 00:16:24,675
+最大令牌控制输出长度
+Max tokens controls output length,
+
+335
+00:16:24,675 --> 00:16:26,045
+不输入成本
+not input cost.
+
+336
+00:16:26,045 --> 00:16:27,985
+问题为重复输入
+The problem is repeated input,
+
+337
+00:16:27,985 --> 00:16:30,355
+系统提示，而非响应长度
+system prompt, not response length.
+
+338
+00:16:30,355 --> 00:16:31,565
+为什么不是D？
+Why not D?
+
+339
+00:16:31,565 --> 00:16:35,520
+修剪历史可能略微减少每回合的输入令牌数量
+Trimming history might reduce input tokens per turn slightly,
+
+340
+00:16:35,520 --> 00:16:40,220
+但是系统提示在每个回合都会重复，并且是最大的重复块
+but the system prompt is repeated every turn and is the largest repeated block.
+
+341
+00:16:40,220 --> 00:16:42,775
+缓存系统提示可节省更多
+Caching the system prompt saves more.
+
+342
+00:16:42,775 --> 00:16:44,075
+常被忽略
+Commonly missed.
+
+343
+00:16:44,075 --> 00:16:48,415
+是的，学生选择思维班总是更便宜
+Yes, students choose a thinking batch is always cheaper,
+
+344
+00:16:48,415 --> 00:16:50,510
+忽略实时要求
+ignoring the real-time requirement.
+
+345
+00:16:50,510 --> 00:16:51,655
+问题2
+Question 2.
+
+346
+00:16:51,655 --> 00:16:53,400
+您正在分析10,000
+You're analyzing 10,000
+
+347
+00:16:53,400 --> 00:16:55,640
+客户评论，每篇1500字
+customer reviews, each 1,500
+
+348
+00:16:55,640 --> 00:16:59,315
+令牌，生成300个令牌情感摘要
+tokens, generating 300 token sentiment summaries.
+
+349
+00:16:59,315 --> 00:17:01,870
+您有一个900个字的分析提示
+You have a 900 token analysis prompt.
+
+350
+00:17:01,870 --> 00:17:04,225
+18小时内需要结果
+Results are needed in 18 hours.
+
+351
+00:17:04,225 --> 00:17:06,405
+最经济的方案是什么？
+What's the most cost-effective approach?
+
+352
+00:17:06,405 --> 00:17:10,590
+A，在分析提示中使用带提示缓存的批量API
+A, use batch API with prompt caching on the analysis prompt.
+
+353
+00:17:10,590 --> 00:17:13,810
+使用批处理API时不使用缓存
+B, use batch API without caching.
+
+354
+00:17:13,810 --> 00:17:17,150
+C，使用实时API并启用提示缓存
+C, use real-time API with prompt caching.
+
+355
+00:17:17,150 --> 00:17:20,935
+D，使用不带缓存的实时API
+D, use real-time API without caching.
+
+356
+00:17:20,935 --> 00:17:22,110
+答案，B
+Answer, B.
+
+357
+00:17:22,110 --> 00:17:25,080
+域，模型选择与优化
+Domain, model selection and optimization.
+
+358
+00:17:25,080 --> 00:17:29,015
+为什么B，批量API提供50%折扣
+Why, B, batch API gives 50% discount,
+
+359
+00:17:29,015 --> 00:17:33,110
+18小时期限完全在24小时服务级别协议（SLA）之内
+and the 18-hour deadline is well within the 24-hour SLA.
+
+360
+00:17:33,110 --> 00:17:37,220
+900个令牌提示低于1024
+The 900 token prompt is below the 1,024
+
+361
+00:17:37,220 --> 00:17:39,125
+令牌缓存最小值
+token caching minimum.
+
+362
+00:17:39,125 --> 00:17:41,410
+因此，缓存不适用
+So, caching doesn't apply.
+
+363
+00:17:41,410 --> 00:17:44,165
+批量API本身即为优化
+Batch API alone is the optimization.
+
+364
+00:17:44,165 --> 00:17:45,120
+为什么不选A？
+Why not A?
+
+365
+00:17:45,120 --> 00:17:51,580
+分析提示只比最低的1024个token的现金限制少900个token
+The analysis prompt is only 900 tokens below the 1024 minimum for cashing.
+
+366
+00:17:51,580 --> 00:17:53,155
+无缓存优势
+No caching benefit.
+
+367
+00:17:53,155 --> 00:17:54,090
+为什么不是C？
+Why not C?
+
+368
+00:17:54,090 --> 00:17:57,425
+实时API的费用是批量处理的费用两倍
+Real-time API costs twice as much as batch.
+
+369
+00:17:57,425 --> 00:18:00,845
+没有紧急需求不能证明更高的成本是合理的
+No urgency requirement justifies the higher cost.
+
+370
+00:18:00,845 --> 00:18:01,925
+为什么不是D？
+Why not D?
+
+371
+00:18:01,925 --> 00:18:04,465
+与C相同，但更糟糕
+Same as C, but even worse,
+
+372
+00:18:04,465 --> 00:18:06,705
+不提供缓存和批量折扣
+no caching and no batch discount.
+
+373
+00:18:06,705 --> 00:18:08,825
+常常被忽视，是的
+Commonly missed, yes,
+
+374
+00:18:08,825 --> 00:18:14,800
+学生C迅速并立即想到缓存适用于获取1,024
+student C prompt and immediately think caching applies for getting the 1,024
+
+375
+00:18:14,800 --> 00:18:15,115
+令牌
+token.
+
+376
+00:18:15,115 --> 00:18:16,050
+最小
+minimum.
+
+377
+00:18:16,050 --> 00:18:17,250
+章节摘要
+Chapter summary.
+
+378
+00:18:17,250 --> 00:18:18,405
+提示缓存
+Prompt caching.
+
+379
+00:18:18,405 --> 00:18:20,345
+现金权利成本为10倍
+Cash rights cost 10x.
+
+380
+00:18:20,345 --> 00:18:23,905
+现金叶片成本为标准输入代币的10%
+Cash reeds cost 10% of standard input tokens.
+
+381
+00:18:23,905 --> 00:18:27,580
+最少1024个标记，5分钟TTL
+Minimum 1024 tokens, 5-minute TTL.
+
+382
+00:18:27,580 --> 00:18:31,895
+通过分摊读取成本来计算节省
+Calculate savings by amortizing right cost across reads.
+
+383
+00:18:31,895 --> 00:18:33,430
+批量API
+Batch API.
+
+384
+00:18:33,430 --> 00:18:36,110
+所有代币享50%折扣
+50% discount on all tokens,
+
+385
+00:18:36,110 --> 00:18:39,965
+24小时服务级别协议，用于非紧急的大批量处理
+24-hour SLA, used for non-urgent bulk processing.
+
+386
+00:18:39,965 --> 00:18:41,175
+内容裁剪
+Context trimming.
+
+387
+00:18:41,175 --> 00:18:42,940
+滑动窗口聊天
+Sliding window for chat.
+
+388
+00:18:42,940 --> 00:18:45,025
+删除中间部分以保留指令
+Dropping middle for instruction preservation.
+
+389
+00:18:45,025 --> 00:18:47,830
+信息保留的摘要
+Summarization for information retention.
+
+390
+00:18:47,830 --> 00:18:49,025
+代币预算
+Token budgeting.
+
+391
+00:18:49,025 --> 00:18:50,880
+总成本等于投入
+Total cost equals input,
+
+392
+00:18:50,880 --> 00:18:53,400
+令牌乘以输入价格加输出
+tokens times input price plus output,
+
+393
+00:18:53,400 --> 00:18:55,215
+代币乘以输出价格
+tokens times output price.
+
+394
+00:18:55,215 --> 00:18:57,570
+通过缓存重复内容优化
+Optimized by caching repeated content,
+
+395
+00:18:57,570 --> 00:19:00,935
+批量处理工作，并适当调整上下文
+batching bulk work, and trimming context appropriately.
+
+396
+00:19:00,935 --> 00:19:05,790
+堆栈优化、缓存和批处理相结合以实现最大节省
+Stack optimizations, cashing and batching combined for maximum savings.
+
+397
+00:19:05,790 --> 00:19:08,375
+考试测试成本计算
+The exam test cost calculations,
+
+398
+00:19:08,375 --> 00:19:09,945
+优化选择
+optimization selection,
+
+399
+00:19:09,945 --> 00:19:13,000
+并理解硬限制，例如1024
+and understanding hard limits like the 1,024
+
+400
+00:19:13,000 --> 00:19:13,940
+token提现最低限额
+token cashing minimum.

@@ -1,0 +1,1739 @@
+1
+00:00:00,000 --> 00:00:05,820
+Clojure代码是一个IDE扩展，可以在您的开发环境中本地运行Clojure
+Clod code is an IDE extension that runs Clod locally in your development environment.
+
+2
+00:00:05,820 --> 00:00:10,275
+考试测试何时使用Clojure代码，何时使用API
+The exam tests when to use Clod code versus when to use the API.
+
+3
+00:00:10,275 --> 00:00:11,005
+规则
+Rule.
+
+4
+00:00:11,005 --> 00:00:13,695
+本地代码用于本地开发工作流程
+Clod code is for local development workflows,
+
+5
+00:00:13,695 --> 00:00:16,345
+结对编程，快速原型设计
+pair programming, and rapid prototyping.
+
+6
+00:00:16,345 --> 00:00:18,850
+API是用于生产应用的
+API is for production applications,
+
+7
+00:00:18,850 --> 00:00:21,405
+自动化和多用户系统
+automation, and multi-user systems.
+
+8
+00:00:21,405 --> 00:00:25,830
+如果考试涉及面向客户的聊天机器人或预定批量处理
+If the exam asks about a customer-facing chatbot or a scheduled batch process,
+
+9
+00:00:25,830 --> 00:00:26,980
+答案是API
+the answer is API.
+
+10
+00:00:26,980 --> 00:00:31,540
+如果考试询问帮助开发者本地编写代码或调试
+If the exam asks about helping a developer write code or debug locally,
+
+11
+00:00:31,540 --> 00:00:32,815
+答案是克劳德代码
+the answer is Claude Code.
+
+12
+00:00:32,815 --> 00:00:36,325
+Claude Code通过扩展与VS code集成
+Claude Code integrates with VS code through an extension.
+
+13
+00:00:36,325 --> 00:00:39,895
+当你安装它时，克劳德可以读取你工作区的文件
+When you install it, Claude can read files in your workspace,
+
+14
+00:00:39,895 --> 00:00:42,455
+编写代码，运行终端命令
+write code, run terminal commands,
+
+15
+00:00:42,455 --> 00:00:44,090
+返回项目上下文
+and access project context.
+
+16
+00:00:44,090 --> 00:00:47,650
+关键配置文件是clod.md.md
+The key configuration file is clod.md.md.
+
+17
+00:00:47,650 --> 00:00:52,560
+此文件位于您的项目路由中，包含Claude的项目级说明
+This file lives in your project route and contains project-level instructions that Claude
+
+18
+00:00:52,560 --> 00:00:54,140
+代码自动读取
+code reads automatically.
+
+19
+00:00:54,140 --> 00:00:56,935
+想一下clod.m.m.D.
+think of clod.m.m.D.
+
+20
+00:00:56,935 --> 00:00:59,140
+作为项目中的持久性内存
+as persistent memory for your project.
+
+21
+00:00:59,140 --> 00:01:02,020
+您总是写些像“对所有测试使用pitis”这样的东西
+You write things like use pitis for all tests,
+
+22
+00:01:02,020 --> 00:01:07,335
+非单元化，或我们的API端点遵循REST规范，使用Kibab大小写
+not unitist, or our API endpoints follow rest conventions with Kibab case,
+
+23
+00:01:07,335 --> 00:01:10,105
+Claude每次需要编码时都会记住这些规则
+and Claude remembers these rules every time it helps you code.
+
+24
+00:01:10,105 --> 00:01:11,255
+考试笔记
+Exam note.
+
+25
+00:01:11,255 --> 00:01:16,560
+考试特别测试了clod.md.md与系统提示之间的区别
+The exam specifically tests the difference between clod.md.md and system prompts in the
+
+26
+00:01:16,560 --> 00:01:17,330
+API
+API.
+
+27
+00:01:17,330 --> 00:01:21,025
+Claude.md.md是云代码的本地项目上下文
+Claude.md.md is local project context for cloud code.
+
+28
+00:01:21,025 --> 00:01:26,360
+API中的系统提示是根据您在每个请求中发送的对话指令来确定的
+System prompts in the API are per conversation instructions you send with each request.
+
+29
+00:01:26,360 --> 00:01:28,850
+您不能使用clod.m.d.m.D.
+You cannot use clod.m.d.m.D.
+
+30
+00:01:28,850 --> 00:01:32,145
+使用API，您不应该输入clod.md.m.D.
+with the API, and you should not put clod.md.m.D.
+
+31
+00:01:32,145 --> 00:01:34,870
+系统提示中的说明因为那是混淆了关注点
+instructions in your system prompt because that's mixing concerns.
+
+32
+00:01:34,870 --> 00:01:36,080
+常见错误
+Common mistake.
+
+33
+00:01:36,080 --> 00:01:37,995
+学生认为clod.m.D.
+Students think clod.m.D.
+
+34
+00:01:37,995 --> 00:01:41,825
+与API同步或可以从生产代码中引用
+is synced to the API or that you can reference it from production code.
+
+35
+00:01:41,825 --> 00:01:42,770
+你不能
+You cannot.
+
+36
+00:01:42,770 --> 00:01:44,410
+Claude.m.D.
+Claude.m.D.
+
+37
+00:01:44,410 --> 00:01:47,495
+仅影响您本地ID中的Claude代码行为
+only affects Claude code behavior in your local ID.
+
+38
+00:01:47,495 --> 00:01:49,445
+云代码的权限模型
+Permissions model for cloud code,
+
+39
+00:01:49,445 --> 00:01:51,300
+文件读取，文件写入
+file read, file right,
+
+40
+00:01:51,300 --> 00:01:52,275
+终端访问
+and terminal access.
+
+41
+00:01:52,275 --> 00:01:55,795
+当克劳德·科德想要读取一个尚未打开的文件时
+When When Claude Code wants to read a file you have not opened,
+
+42
+00:01:55,795 --> 00:01:56,990
+它请求权限
+it asks permission.
+
+43
+00:01:56,990 --> 00:01:59,580
+当它想写入或修改文件时
+When it wants to write or modify a file,
+
+44
+00:01:59,580 --> 00:02:00,770
+它请求权限
+it asks permission.
+
+45
+00:02:00,770 --> 00:02:02,765
+当它想要运行一个终端命令时
+When it wants to run a terminal command,
+
+46
+00:02:02,765 --> 00:02:03,930
+它请求权限
+it asks permission.
+
+47
+00:02:03,930 --> 00:02:05,770
+考试会测试这一点
+The exam tests this.
+
+48
+00:02:05,770 --> 00:02:07,070
+问题场景
+Question scenario.
+
+49
+00:02:07,070 --> 00:02:11,240
+一个开发者使用Claude代码重构了一个Python模块
+A developer uses Claude code to refactor a Python module.
+
+50
+00:02:11,240 --> 00:02:14,160
+克劳德提出更改并希望保存它们
+Claude proposes changes and wants to save them.
+
+51
+00:02:14,160 --> 00:02:15,195
+发生了什么？
+What happens?
+
+52
+00:02:15,195 --> 00:02:15,920
+返回结果
+Answer.
+
+53
+00:02:15,920 --> 00:02:19,540
+Claude在修改文件前请求文件写入权限
+Claude asks for file write permission before modifying the file.
+
+54
+00:02:19,540 --> 00:02:22,825
+错误答案包括克劳德自动保存了更改
+Wrong answers include Claude automatically saved changes.
+
+55
+00:02:22,825 --> 00:02:25,485
+克劳德需要管理员批准
+where Claude requires admin approval,
+
+56
+00:02:25,485 --> 00:02:27,785
+或克劳德无法写入文件
+or Claude cannot write files,
+
+57
+00:02:27,785 --> 00:02:29,360
+仅建议修改
+only suggest edits.
+
+58
+00:02:29,360 --> 00:02:31,000
+Claude代码可以写入文件
+Claude code can write files,
+
+59
+00:02:31,000 --> 00:02:32,740
+但总是先问一下
+but always asks first.
+
+60
+00:02:32,740 --> 00:02:36,690
+钩子和技能是扩展，可以为Claude Code添加功能
+Hooks and skills are extensions that add capabilities to Claude Code.
+
+61
+00:02:36,690 --> 00:02:39,230
+考试不需要实现钩子
+You do not need to implement hooks for the exam.
+
+62
+00:02:39,230 --> 00:02:41,335
+你需要意识到它们的存在
+You need awareness that they exist.
+
+63
+00:02:41,335 --> 00:02:47,285
+示例，一个钩子可能添加查询本地数据库或调用自定义API的能力
+Example, a hook might add the ability to query a local database or call a custom API.
+
+64
+00:02:47,285 --> 00:02:51,140
+考试时要知道钩子可以扩展Claude Code的功能
+For the exam, know that hooks extend Claude Code functionality.
+
+65
+00:02:51,140 --> 00:02:55,640
+它们是可选的，并且它们与clod.m.D.分别配置
+they are optional, and they're configured separately from clod.m.D.
+
+66
+00:02:55,640 --> 00:03:00,290
+如果一个问题问的是：Claude如何访问专有的内部API？
+If a question asks, how does Claude code access a proprietary internal API?
+
+67
+00:03:00,290 --> 00:03:03,310
+答案是通过自定义钩子或技能
+The answer is through a custom hook or skill,
+
+68
+00:03:03,310 --> 00:03:04,410
+非原生地
+not natively.
+
+69
+00:03:04,410 --> 00:03:05,995
+何时使用Claude代码
+When to use Claude code,
+
+70
+00:03:05,995 --> 00:03:07,970
+本地开发，调试
+local development, debugging,
+
+71
+00:03:07,970 --> 00:03:10,560
+结对编程，生成模板代码
+pair programming, generating boilerplate,
+
+72
+00:03:10,560 --> 00:03:12,825
+编写与代码并行的测试
+writing tests alongside your code,
+
+73
+00:03:12,825 --> 00:03:13,765
+重构
+refactoring.
+
+74
+00:03:13,765 --> 00:03:16,035
+你正坐在你的笔记本电脑前编写代码
+You're sitting at your laptop writing code.
+
+75
+00:03:16,035 --> 00:03:18,075
+Claude代码是你的助手
+Claude code is your assistant.
+
+76
+00:03:18,075 --> 00:03:21,135
+何时使用API，生产应用程序是
+When to use the API, production applications are,
+
+77
+00:03:21,135 --> 00:03:23,275
+用户与Claude互动的地方
+where users interact with Claude,
+
+78
+00:03:23,275 --> 00:03:25,460
+服务器上运行的自动化脚本
+automation scripts that run on servers,
+
+79
+00:03:25,460 --> 00:03:28,180
+批量处理，面向客户的特性
+batch processing, customer-facing features,
+
+80
+00:03:28,180 --> 00:03:31,705
+任何需要超出一个开发者机器扩展的东西
+anything that needs to scale beyond one developer's machine.
+
+81
+00:03:31,705 --> 00:03:33,185
+考试场景
+Exam scenario.
+
+82
+00:03:33,185 --> 00:03:37,680
+一家公司希望将Claude集成到他们的移动应用中，以便用户可以询问关于
+A company wants to integrate Claude into their mobile app so users can ask questions about
+
+83
+00:03:37,680 --> 00:03:38,600
+他们的账户
+their account.
+
+84
+00:03:38,600 --> 00:03:39,455
+返回结果
+Answer.
+
+85
+00:03:39,455 --> 00:03:40,725
+使用API
+Use the API.
+
+86
+00:03:40,725 --> 00:03:41,860
+错误答案
+Wrong answer.
+
+87
+00:03:41,860 --> 00:03:42,890
+使用克劳德代码
+Use Claude code.
+
+88
+00:03:42,890 --> 00:03:45,785
+克劳德代码不服务于终端用户
+Claude code does not serve end users.
+
+89
+00:03:45,785 --> 00:03:50,780
+另一个场景，一位开发者希望在编写新代码时让Claude帮助编写单元测试
+Another scenario, a developer wants Claude to help write unit tests while coding a new
+
+90
+00:03:50,780 --> 00:03:51,135
+特性
+feature.
+
+91
+00:03:51,135 --> 00:03:52,555
+返回结果
+Answer.
+
+92
+00:03:52,555 --> 00:03:53,685
+使用冷代码
+Use clod code.
+
+93
+00:03:53,685 --> 00:03:54,850
+错误答案
+Wrong answer.
+
+94
+00:03:54,850 --> 00:03:57,200
+使用API生成测试
+Use the API to generate tests.
+
+95
+00:03:57,200 --> 00:03:58,820
+您可以使用该API
+You could use the API,
+
+96
+00:03:58,820 --> 00:04:04,100
+但是考试要求你识别出冷代码是这个特定工作流程所构建的工具
+but the exam wants you to recognize clod code as the tool built for this exact workflow.
+
+97
+00:04:04,100 --> 00:04:07,365
+评估设计从黄金测试用例开始
+Eval design starts with golden test cases.
+
+98
+00:04:07,365 --> 00:04:10,975
+黄金测试案例是一个输入和预期输出
+A golden test case is an input and the expected output.
+
+99
+00:04:10,975 --> 00:04:12,795
+情感分类器
+For a sentiment classifier,
+
+100
+00:04:12,795 --> 00:04:14,185
+一个金制盒子可能是
+a golden case might be,
+
+101
+00:04:14,185 --> 00:04:16,950
+输入等于，我喜欢这个产品
+input equals, I love this product,
+
+102
+00:04:16,950 --> 00:04:20,720
+它改变了我的人生，预期输出等于正数
+it changed my life, expected output equals positive.
+
+103
+00:04:20,720 --> 00:04:24,100
+需要多个黄金案例涵盖边缘情况
+You need multiple golden cases covering edge cases,
+
+104
+00:04:24,100 --> 00:04:26,740
+模糊输入、否定
+ambiguous inputs, negatives,
+
+105
+00:04:26,740 --> 00:04:28,235
+正面和中性
+positives, and neutrals.
+
+106
+00:04:28,235 --> 00:04:30,485
+该考试考查这个概念
+The exam tests this concept.
+
+107
+00:04:30,485 --> 00:04:33,450
+必须有真实情况进行对比评估
+You must have ground truth to evaluate against.
+
+108
+00:04:33,450 --> 00:04:34,860
+常见错误
+Common mistake.
+
+109
+00:04:34,860 --> 00:04:37,195
+在没有黄金集的情况下运行评估
+Running evals without a golden set.
+
+110
+00:04:37,195 --> 00:04:39,745
+仅凭直观判断输出结果并称之为良好
+Just eyeballing outputs and calling a good.
+
+111
+00:04:39,745 --> 00:04:42,905
+这不是手动测试的评估
+That is not an eval that is manual testing.
+
+112
+00:04:42,905 --> 00:04:47,485
+评估系统地比较实际输出与预期输出
+An eval compares actual output to expected output systematically.
+
+113
+00:04:47,485 --> 00:04:52,940
+使用LLM作为评分员意味着用冰雹本身来评估其他冰雹的质量
+LLM as judge scoring means using clod itself to evaluate the quality of another clod
+
+114
+00:04:52,940 --> 00:04:53,860
+响应
+response.
+
+115
+00:04:53,860 --> 00:04:55,270
+你给出冰块作为输入
+You give clod the input,
+
+116
+00:04:55,270 --> 00:04:57,825
+实际输出，预期输出
+the actual output, the expected output,
+
+117
+00:04:57,825 --> 00:04:58,935
+并且标准
+and criteria.
+
+118
+00:04:58,935 --> 00:05:02,260
+实际与预期匹配的程度评分
+Clod scores how well the actual matches the expected.
+
+119
+00:05:02,260 --> 00:05:05,795
+对于合格/不合格评估，标准可能包括
+For pass-fail evals, criteria might be.
+
+120
+00:05:05,795 --> 00:05:08,745
+输出是否正确识别了情感？
+Does the output correctly identify the sentiment?
+
+121
+00:05:08,745 --> 00:05:11,810
+四次评分评估，标准可能包括
+Four graded evals, criteria might be.
+
+122
+00:05:11,810 --> 00:05:16,390
+从一到五分，评价该回答解决用户问题的程度
+Score from one to five how well the response at addresses the user's question.
+
+123
+00:05:16,390 --> 00:05:20,925
+考试测试何时使用LLM作为评判者与精确字符串匹配
+The exam tests when to use LLM as judge versus exact string matching.
+
+124
+00:05:20,925 --> 00:05:24,775
+规则，对结构化输出如JSON使用精确匹配
+Rule, use exact matching for structured outputs like JSON,
+
+125
+00:05:24,775 --> 00:05:27,660
+分类，或是非答案
+classifications, or yes-no answers.
+
+126
+00:05:27,660 --> 00:05:31,050
+使用大型语言模型作为自然语言回答的评判者
+Use LLM as judge for natural language responses,
+
+127
+00:05:31,050 --> 00:05:34,275
+摘要或解释，措辞不同
+summaries, or explanations where phrasing varies,
+
+128
+00:05:34,275 --> 00:05:36,150
+但正确性是语义的
+but correctness is semantic.
+
+129
+00:05:36,150 --> 00:05:40,185
+考试笔记，LLMAS评委的e-vals不是确定性的
+Exam note, LLMAS judge e-vals are not deterministic.
+
+130
+00:05:40,185 --> 00:05:43,045
+您将温度设置为零以降低方差
+You set temperature to zero to reduce variance,
+
+131
+00:05:43,045 --> 00:05:44,635
+但可能仍有两分差距
+but two runs might still squeeze.
+
+132
+00:05:44,635 --> 00:05:46,560
+得分略有不同
+score slightly differently.
+
+133
+00:05:46,560 --> 00:05:48,195
+考试知道这一点
+The exam knows this.
+
+134
+00:05:48,195 --> 00:05:53,030
+确保每次运行电子誓言结果一致的方法是？
+If a question asks, how do you ensure e-vow results are identical every run?
+
+135
+00:05:53,030 --> 00:05:57,365
+答案是你无法保证使用LLM作为评委能获得相同的分数
+The answer is you cannot guarantee identical scores with LLM as judge,
+
+136
+00:05:57,365 --> 00:06:01,515
+但可以通过将温度设为零和使用一致的提示来最小化方差
+but you can minimize variance with temperature zero and consistent prompts.
+
+137
+00:06:01,515 --> 00:06:02,800
+错误答案
+Wrong answer.
+
+138
+00:06:02,800 --> 00:06:05,155
+LLM作为评估法官是确定性的
+LLM as judge evals are deterministic.
+
+139
+00:06:05,155 --> 00:06:06,025
+他们不是
+They are not.
+
+140
+00:06:06,025 --> 00:06:10,375
+回归测试意味着在更改后重新运行您的评估套件
+Regression testing means rerunning your eval suite after changes.
+
+141
+00:06:10,375 --> 00:06:11,725
+您更改了提示
+You change the prompt,
+
+142
+00:06:11,725 --> 00:06:14,240
+添加工具，更新模型版本
+add a tool, update a model version,
+
+143
+00:06:14,240 --> 00:06:17,890
+然后您再次运行evals以确认性能没有下降
+and you Run evals again to confirm performance did not degrade.
+
+144
+00:06:17,890 --> 00:06:19,930
+这次考试测试这个工作流程
+The exam tests this workflow.
+
+145
+00:06:19,930 --> 00:06:20,990
+场景
+Scenario.
+
+146
+00:06:20,990 --> 00:06:24,740
+开发者改进了系统提示以处理边缘情况
+A developer improves the system prompt to handle edge cases.
+
+147
+00:06:24,740 --> 00:06:26,960
+部署前的下一步是什么？
+Was the next step before deploying?
+
+148
+00:06:26,960 --> 00:06:27,910
+返回结果
+Answer.
+
+149
+00:06:27,910 --> 00:06:31,780
+运行回归评估以确保现有案例仍然通过
+Run regression evals to ensure existing cases still pass.
+
+150
+00:06:31,780 --> 00:06:32,955
+错误答案
+Wrong answer.
+
+151
+00:06:32,955 --> 00:06:35,595
+立即部署，因为提示改进了
+Deploy immediately because the prompt improved.
+
+152
+00:06:35,595 --> 00:06:38,820
+改进了一个案例可能会破坏另一个案例
+Improved for one case might break another case.
+
+153
+00:06:38,820 --> 00:06:41,695
+始终在提示更改后运行评估
+Always run evals after prompt changes.
+
+154
+00:06:41,695 --> 00:06:44,625
+调试代理失败从检查工具开始
+Debugging agent failures starts with inspecting tool.
+
+155
+00:06:44,625 --> 00:06:49,080
+下划线在API响应中使用和工具下划线结果块
+underscore use and tool underscore result blocks in the API response.
+
+156
+00:06:49,080 --> 00:06:50,830
+当克劳德呼唤一个工具时
+When Claude calls a tool,
+
+157
+00:06:50,830 --> 00:06:55,235
+响应包含一个带有工具名称和输入的工具下划线块
+the response contains a tool underscore use block with a tool name and input.
+
+158
+00:06:55,235 --> 00:06:59,880
+您执行工具并发送一个带有输出的工具下划线结果块
+You execute the tool and send back a tool underscore result block with the output.
+
+159
+00:06:59,880 --> 00:07:01,410
+如果克劳德停止工作
+If Claude stops working,
+
+160
+00:07:01,410 --> 00:07:03,705
+检查一下，克劳德是否正确地称呼了这个工具？
+check, did Claude call the tool correctly?
+
+161
+00:07:03,705 --> 00:07:05,885
+是的，我已经直接返回了翻译结果。如果您需要我将翻译内容再次提供给您，请告知
+Did you return the result in the right format?
+
+162
+00:07:05,885 --> 00:07:11,025
+工具下划线结果中是否包含克劳德不知道如何处理的错误信息？
+Did the tool underscore result contain an error message Claude did not know how to handle?
+
+163
+00:07:11,025 --> 00:07:13,085
+常见调试场景
+Common debugging scenario.
+
+164
+00:07:13,085 --> 00:07:14,475
+克劳德叫了一个工具
+Claude calls a tool.
+
+165
+00:07:14,475 --> 00:07:18,870
+您返回结果，克劳德停止响应或返回通用错误
+You return a result, Claude stops responding or returns a generic error.
+
+166
+00:07:18,870 --> 00:07:22,275
+检查工具下划线结果中的畸形JSON
+Check for Malform JSON in tool underscore result.
+
+167
+00:07:22,275 --> 00:07:25,325
+如果你的工具返回的是字符串而不是正确的JSON
+If your tool returns a string instead of proper JSON,
+
+168
+00:07:25,325 --> 00:07:27,130
+克劳德可能无法解析它
+Claude might fail to parse it.
+
+169
+00:07:27,130 --> 00:07:29,720
+考试技巧，考试会考这个
+Exam tip, the exam test this.
+
+170
+00:07:29,720 --> 00:07:30,645
+问题
+Question.
+
+171
+00:07:30,645 --> 00:07:33,570
+克劳德调用了一个天气工具并收到了回复
+Claude calls a weather tool and receives a response,
+
+172
+00:07:33,570 --> 00:07:35,725
+但随后向用户返回错误
+but then returns an error to the user.
+
+173
+00:07:35,725 --> 00:07:37,875
+最可能的原因是什么
+What is the most likely cause.
+
+174
+00:07:37,875 --> 00:07:38,560
+返回结果
+Answer.
+
+175
+00:07:38,560 --> 00:07:43,115
+工具下划线结果包含畸形JSON或无效格式
+The tool underscore result contains malform JSON or invalid format.
+
+176
+00:07:43,115 --> 00:07:44,410
+错误答案
+Wrong answers.
+
+177
+00:07:44,410 --> 00:07:49,220
+Claude 缺少调用工具的权限，或者模型不支持工具或工具
+Claude lacks permission to call the tool or the model does not support tools or the tool
+
+178
+00:07:49,220 --> 00:07:50,380
+姓名不正确
+name is incorrect.
+
+179
+00:07:50,380 --> 00:07:52,015
+如果克劳德称呼这个工具
+If Claude called the tool,
+
+180
+00:07:52,015 --> 00:07:54,760
+名字正确，该型号支持
+the name is correct and the model supports it.
+
+181
+00:07:54,760 --> 00:07:56,980
+问题在于结果格式
+The issue is the result format.
+
+182
+00:07:56,980 --> 00:08:01,760
+追踪代理循环，当Claude以具有多个工具的代理模式存在时
+Tracing agent loops, when Claude is an agentic mode with multiple tools,
+
+183
+00:08:01,760 --> 00:08:03,955
+追踪工具调用序列
+trace the sequence of tool calls,
+
+184
+00:08:03,955 --> 00:08:06,370
+记录每个工具下划线使用块
+log each tool underscore use block,
+
+185
+00:08:06,370 --> 00:08:06,735
+并对每个代理商
+and each agent.
+
+186
+00:08:06,735 --> 00:08:08,700
+每个工具下划线结果块
+each tool underscore result block.
+
+187
+00:08:08,700 --> 00:08:12,495
+如果克劳德陷入重复调用同一工具的循环中
+If Claude gets stuck in a loop calling the same tool repeatedly,
+
+188
+00:08:12,495 --> 00:08:15,380
+检查一下，这个工具是否返回了有用的信息？
+check, is the tool returning useful information?
+
+189
+00:08:15,380 --> 00:08:18,215
+克劳德的系统提示是否明确何时停止？
+Is Claude's system prompt clear about when to stop?
+
+190
+00:08:18,215 --> 00:08:23,280
+工具下划线结果信号表示成功还是指示Claude尝试其他事情？
+Does the tool underscore result signal success or instruct Claude to try something else?
+
+191
+00:08:23,280 --> 00:08:24,465
+考试笔记
+Exam note.
+
+192
+00:08:24,465 --> 00:08:27,465
+考试测试无限循环场景
+The exam tests infinite loop scenarios.
+
+193
+00:08:27,465 --> 00:08:28,540
+场景
+Scenario.
+
+194
+00:08:28,540 --> 00:08:33,595
+代理商使用相同的查询调用搜索工具10次，但始终无法完成
+An agent calls a search tool 10 times with the same query and never finishes.
+
+195
+00:08:33,595 --> 00:08:34,490
+返回结果
+Answer.
+
+196
+00:08:34,490 --> 00:08:39,000
+工具下划线结果不表示成功或提供足够的信息
+The tool underscore result does not indicate success or provide enough information for
+
+197
+00:08:39,000 --> 00:08:40,315
+克劳德，继续进行
+Claude to proceed.
+
+198
+00:08:40,315 --> 00:08:41,115
+修复
+Fix.
+
+199
+00:08:41,115 --> 00:08:45,505
+确保工具下划线结果包含清晰的状况和下一步操作
+Ensure tool underscore result includes a clear status and next steps.
+
+200
+00:08:45,505 --> 00:08:50,035
+可观察性对于代理意味着记录每一个决策点
+Observability for agents means logging every decision point.
+
+201
+00:08:50,035 --> 00:08:52,480
+记录当Claude决定调用工具时的情况
+Log when Claude decides to call a tool,
+
+202
+00:08:52,480 --> 00:08:54,315
+哪个工具，什么输入
+which tool, what input,
+
+203
+00:08:54,315 --> 00:08:56,900
+返回了什么结果以及克劳德接下来做了什么
+what result came back and what Claude did next.
+
+204
+00:08:56,900 --> 00:09:00,795
+在生产过程中，你需要这条日志记录来调试故障
+In production, you need this log trail to debug failures.
+
+205
+00:09:00,795 --> 00:09:03,280
+考试测试了日志记录的重要性
+The exam tests the importance of logging.
+
+206
+00:09:03,280 --> 00:09:06,295
+问题，推荐的做法是什么进行调试？
+Question, what is the recommended practice for debug?
+
+207
+00:09:06,295 --> 00:09:07,600
+无基因工作流程
+Agenic workflows.
+
+208
+00:09:09,260 --> 00:09:11,445
+记录所有工具调用、输入、
+Log all tool calls, inputs,
+
+209
+00:09:11,445 --> 00:09:13,720
+输出和模型响应
+outputs, and model responses.
+
+210
+00:09:13,720 --> 00:09:14,895
+错误答案
+Wrong answer.
+
+211
+00:09:14,895 --> 00:09:16,240
+仅记录错误
+Only log errors.
+
+212
+00:09:16,240 --> 00:09:17,550
+如果您只记录错误
+If you only log errors,
+
+213
+00:09:17,550 --> 00:09:20,645
+无法追踪导致错误的决策路径
+you cannot trace the decision path that led to the error.
+
+214
+00:09:20,645 --> 00:09:23,425
+调试代理故障清单
+Debugging checklist for agent failures.
+
+215
+00:09:23,425 --> 00:09:23,995
+1. 返回翻译结果
+1.
+
+216
+00:09:23,995 --> 00:09:25,705
+检查工具是否被调用
+Check if the tool was called.
+
+217
+00:09:25,705 --> 00:09:26,305
+2.
+2.
+
+218
+00:09:26,305 --> 00:09:29,765
+检查工具下划线使用输入格式是否正确
+Check the tool underscore use input for correct format.
+
+219
+00:09:29,765 --> 00:09:30,410
+3.
+3.
+
+220
+00:09:30,410 --> 00:09:34,355
+检查工具下划线结果，确保格式正确和内容有用
+Check the tool underscore result for correct format and useful content.
+
+221
+00:09:34,355 --> 00:09:36,295
+检查克劳德是否做出了决定
+For, check if Claude made a decision.
+
+222
+00:09:36,295 --> 00:09:38,495
+收到结果后
+after receiving the result.
+
+223
+00:09:38,495 --> 00:09:42,075
+五、检查克劳德重复执行相同动作的循环
+Five, check for loops where Claude repeats the same action.
+
+224
+00:09:42,075 --> 00:09:45,805
+六，检查停止下划线原因和API响应
+Six, check the stop underscore reason and the API response.
+
+225
+00:09:45,805 --> 00:09:48,695
+如果停止下划线原因是工具下划线使用
+If stop underscore reason is tool underscore use,
+
+226
+00:09:48,695 --> 00:09:50,090
+但你没有处理它
+but you did not handle it.
+
+227
+00:09:50,090 --> 00:09:51,010
+这是你的错误
+That is your bug.
+
+228
+00:09:51,010 --> 00:09:54,060
+如果停止下划线原因是最大下划线令牌
+If stop underscore reason is max underscore tokens,
+
+229
+00:09:54,060 --> 00:09:56,450
+克劳德在回答中途耗尽了空间
+Claude ran out of space mid-response,
+
+230
+00:09:56,450 --> 00:09:58,580
+增加最大下划线标记数
+increase max underscore tokens.
+
+231
+00:09:58,580 --> 00:09:59,965
+考试让你栽了
+Exam gotcha.
+
+232
+00:09:59,965 --> 00:10:02,690
+使用Claude代码进行生产自动化
+Using Claude code for production automation.
+
+233
+00:10:02,690 --> 00:10:06,285
+考试将展示一个公司想要自动化的场景
+The exam will present a scenario where a company wants to automate something,
+
+234
+00:10:06,285 --> 00:10:09,250
+询问是否适合的代码
+and asks if clod code is suitable.
+
+235
+00:10:09,250 --> 00:10:10,445
+答案是否定的
+The answer is no.
+
+236
+00:10:10,445 --> 00:10:15,605
+Claude代码不适合无人自动化或服务多个用户
+Claude code is not designed for unattended automation or serving multiple users.
+
+237
+00:10:15,605 --> 00:10:18,330
+这是一个用于本地工作流程的开发者工具
+It is a developer tool for local workflows.
+
+238
+00:10:18,330 --> 00:10:22,580
+生产自动化需要具有适当错误处理的API
+Production automation requires the API with proper error handling,
+
+239
+00:10:22,580 --> 00:10:24,525
+限流和扩展
+rate limiting, and scaling.
+
+240
+00:10:24,525 --> 00:10:26,045
+常见错误答案
+Common wrong answer.
+
+241
+00:10:26,045 --> 00:10:28,815
+使用服务器上运行的脚本执行冷代码
+Use clod code with a script that runs on a server.
+
+242
+00:10:28,815 --> 00:10:33,670
+Claude代码未安装于服务器，这是一个本地IDE扩展
+Claude code is not installed on servers is a local IDE extension.
+
+243
+00:10:33,670 --> 00:10:36,215
+另一个坑，不是版本控制的问题
+Another gotcha, not versioning clod.
+
+244
+00:10:36,215 --> 00:10:37,045
+MD.
+MD.
+
+245
+00:10:37,045 --> 00:10:39,370
+考试测试最佳实践
+The exam tests best practices.
+
+246
+00:10:39,370 --> 00:10:40,330
+问题
+Question.
+
+247
+00:10:40,330 --> 00:10:42,735
+一个团队使用Claude代码进行开发
+A team uses Claude code for development.
+
+248
+00:10:42,735 --> 00:10:45,440
+他们应该如何管理 Claude.md.md
+How should they manage Claude.md.md.
+
+249
+00:10:45,440 --> 00:10:46,095
+返回结果
+Answer.
+
+250
+00:10:46,095 --> 00:10:49,100
+在代码库中版本化
+Version it in the repository alongside the code.
+
+251
+00:10:49,100 --> 00:10:50,345
+错误答案
+Wrong answers.
+
+252
+00:10:50,345 --> 00:10:55,050
+仅本地存储或通过Wiki共享或每次重新生成
+Store it locally only or share it via Wiki or regenerate each time.
+
+253
+00:10:55,050 --> 00:10:58,020
+Clod.md.md是项目配置文件
+Clod.md.md is project configuration.
+
+254
+00:10:58,020 --> 00:11:02,520
+应提交到版本控制中，以便所有团队成员使用同一项目
+It should be committed to version control so all team members have the same project
+
+255
+00:11:02,520 --> 00:11:03,540
+上下文
+context.
+
+256
+00:11:03,540 --> 00:11:05,585
+如果您更改clodd.md
+If you change clodd.md,
+
+257
+00:11:05,585 --> 00:11:08,655
+提交更改以便团队看到更新
+commit the change so the team sees the update.
+
+258
+00:11:08,655 --> 00:11:12,965
+不进行版本控制，会导致开发人员之间的行为不一致
+Not versioning, it leads to inconsistent behavior across developers.
+
+259
+00:11:12,965 --> 00:11:14,195
+第三，明白了
+Third, gotcha.
+
+260
+00:11:14,195 --> 00:11:16,675
+在没有黄金集的情况下运行评估
+Running evals without a golden set.
+
+261
+00:11:16,675 --> 00:11:19,650
+测试对真实值的要求
+The exam test the requirement for ground truth.
+
+262
+00:11:19,650 --> 00:11:20,705
+场景
+Scenario.
+
+263
+00:11:20,705 --> 00:11:25,580
+一个开发者通过阅读输出并决定它们是否
+A developer evaluates a summarization feature by reading outputs and deciding if they are
+
+264
+00:11:25,580 --> 00:11:26,120
+好的
+good.
+
+265
+00:11:26,120 --> 00:11:27,335
+是的，这是足够的
+Is this sufficient?
+
+266
+00:11:27,335 --> 00:11:28,255
+答案编号
+Answer no.
+
+267
+00:11:28,255 --> 00:11:31,050
+这是主观的，且不可重复
+This is subjective and not repeatable.
+
+268
+00:11:31,050 --> 00:11:34,790
+您需要一套黄金预期的摘要来进行比较
+You need a golden set of expected summaries to compare against.
+
+269
+00:11:34,790 --> 00:11:36,040
+错误答案
+Wrong answer.
+
+270
+00:11:36,040 --> 00:11:38,675
+是的，如果开发者有经验
+Yes, if the developer is experienced.
+
+271
+00:11:38,675 --> 00:11:42,850
+经验有帮助，但评估必须客观且可重复
+Experience helps, but evals must be objective and repeatable.
+
+272
+00:11:42,850 --> 00:11:44,405
+没有黄金集
+Without a golden set,
+
+273
+00:11:44,405 --> 00:11:46,980
+无法衡量进步或退步
+you cannot measure improvement or regression.
+
+274
+00:11:46,980 --> 00:11:50,365
+在此处暂停并完成GitHub仓库中的第10个实验
+Pause here and complete Lab 10 in the GitHub repo.
+
+275
+00:11:50,365 --> 00:11:52,735
+实验室大约需要25分钟
+The lab takes about 25 minutes.
+
+276
+00:11:52,735 --> 00:11:56,750
+您将为情感分类器创建一个黄金评估集
+You will create a golden eval set for a sentiment classifier,
+
+277
+00:11:56,750 --> 00:11:58,620
+实现LLMS评分判断
+implement LLMS judge scoring,
+
+278
+00:11:58,620 --> 00:12:01,220
+调试失败的工具调用
+and debug a failed tool call.
+
+279
+00:12:01,220 --> 00:12:06,105
+Eval集包含10个测试用例，包括输入和预期输出
+The Eval set includes 10 test cases with inputs and expected outputs.
+
+280
+00:12:06,105 --> 00:12:09,425
+您将编写一个脚本来对每个案例运行clod
+You will write a script that runs clod on each case,
+
+281
+00:12:09,425 --> 00:12:11,275
+将结果与预期进行比较
+compares the result to expected,
+
+282
+00:12:11,275 --> 00:12:13,235
+记录通过或失败
+and logs pass or fail.
+
+283
+00:12:13,235 --> 00:12:18,200
+然后你将故意通过返回格式不正确的JSON来破坏工具调用，并对其进行调试
+Then you will intentionally break a tool call by returning Malform JSON and debug it by
+
+284
+00:12:18,200 --> 00:12:20,075
+检查工具下划线结果
+inspecting the tool underscore result.
+
+285
+00:12:20,075 --> 00:12:24,530
+当您看到包含所有10个案例得分的Eval总结时，再回来
+Come back when you see the Eval summary showing scores for all 10 cases.
+
+286
+00:12:24,530 --> 00:12:26,385
+考试题目讲解
+Exam questions walk through.
+
+287
+00:12:26,385 --> 00:12:27,180
+问题 1.
+Question 1.
+
+288
+00:12:27,180 --> 00:12:32,420
+一个开发者希望Claude帮助重构一个旧代码库，同时保留现有的
+A developer wants Claude to help refactor a legacy code base while preserving existing
+
+289
+00:12:32,420 --> 00:12:33,370
+测试
+tests.
+
+290
+00:12:33,370 --> 00:12:34,865
+他们应该使用哪些工具？
+Which tools should they use?
+
+291
+00:12:34,865 --> 00:12:36,465
+回复，克劳德代码
+Answer, Claude code.
+
+292
+00:12:36,465 --> 00:12:38,255
+这是本地开发工作
+This is local development work.
+
+293
+00:12:38,255 --> 00:12:39,510
+错误答案
+Wrong answers.
+
+294
+00:12:39,510 --> 00:12:42,800
+API或工作台或自定义代理
+The API or Workbench or a custom agent.
+
+295
+00:12:42,800 --> 00:12:44,990
+Claude代码是为这个构建的
+Claude code is built for this.
+
+296
+00:12:44,990 --> 00:12:49,725
+问题二，一个应用程序使用Claude来回答客户支持问题
+Question two, an application uses Claude to answer customer support questions.
+
+297
+00:12:49,725 --> 00:12:53,180
+响应音调和格式的说明应存储在哪里？
+Where should you store instructions about response tone and formatting?
+
+298
+00:12:53,180 --> 00:12:54,075
+返回结果
+Answer.
+
+299
+00:12:54,075 --> 00:12:57,150
+在每个API请求中返回系统提示
+In the system prompts sent with each API request.
+
+300
+00:12:57,150 --> 00:13:01,525
+错误答案在clod.md.m.m.D.
+Wrong answer in clod.md.m.m.D.
+
+301
+00:13:01,525 --> 00:13:04,190
+不适用于API请求
+Does not apply to API requests.
+
+302
+00:13:04,190 --> 00:13:05,635
+问题 3.
+Question 3.
+
+303
+00:13:05,635 --> 00:13:09,025
+一个团队评估了一个问答系统
+A team evaluates a question answering system.
+
+304
+00:13:09,025 --> 00:13:13,625
+他们将模型输出与预期答案进行精确字符串匹配比较
+They compare model outputs to expected answers using exact string matching.
+
+305
+00:13:13,625 --> 00:13:15,540
+输出在语义上是正确的
+Outputs are semantically correct,
+
+306
+00:13:15,540 --> 00:13:17,160
+但用不同的说法表达
+but phrased differently.
+
+307
+00:13:17,160 --> 00:13:18,330
+他们应该做什么？
+What should they do?
+
+308
+00:13:18,330 --> 00:13:19,115
+返回结果
+Answer.
+
+309
+00:13:19,115 --> 00:13:22,850
+使用大型语言模型作为评分标准，而不是精确匹配
+Use LLM as judge scoring instead of exact matching.
+
+310
+00:13:22,850 --> 00:13:24,045
+错误答案
+Wrong answer.
+
+311
+00:13:24,045 --> 00:13:26,710
+调整预期答案以匹配措辞
+Adjust the expected answers to match the phrasing.
+
+312
+00:13:26,710 --> 00:13:29,550
+无法预测所有有效的表达方式
+You can cannot predict all valid phrasing.
+
+313
+00:13:29,550 --> 00:13:32,970
+LLM作为法官处理语义等价
+LLM as judge handles semantic equivalents.
+
+314
+00:13:32,970 --> 00:13:34,145
+第四题
+Question four.
+
+315
+00:13:34,145 --> 00:13:36,230
+一个代理调用计算器工具
+An agent calls a calculator tool,
+
+316
+00:13:36,230 --> 00:13:40,150
+收到结果，但未回答用户就停止响应
+receives the result, and stops responding without answering the user.
+
+317
+00:13:40,150 --> 00:13:41,895
+最可能的问题是什么？
+What is the most likely issue?
+
+318
+00:13:41,895 --> 00:13:42,715
+返回结果
+Answer.
+
+319
+00:13:42,715 --> 00:13:46,800
+工具下划线结果格式不正确或缺少必要字段
+The tool underscore result is malformed or missing required fields.
+
+320
+00:13:46,800 --> 00:13:47,950
+错误答案
+Wrong answer.
+
+321
+00:13:47,950 --> 00:13:50,125
+代理缺少调用工具的权限
+The agent lacks permission to call the tool.
+
+322
+00:13:50,125 --> 00:13:51,395
+如果代理商打的电话
+If the agent called it,
+
+323
+00:13:51,395 --> 00:13:53,375
+权限不是问题
+permission is not the issue.
+
+324
+00:13:53,375 --> 00:13:54,740
+第五题
+Question five.
+
+325
+00:13:54,740 --> 00:13:59,200
+开发者更新系统提示以处理一个新的边缘情况
+A developer updates a system prompt to handle a new edge case.
+
+326
+00:13:59,200 --> 00:14:03,895
+在部署前，他们在三个随机示例上运行了提示，并且它工作正常
+Before deploying, they run the prompt on three random examples and it works.
+
+327
+00:14:03,895 --> 00:14:05,125
+是的，这是足够的
+Is this sufficient?
+
+328
+00:14:05,125 --> 00:14:06,165
+答案编号
+Answer no.
+
+329
+00:14:06,165 --> 00:14:11,160
+运行完整的回归评估套件以确保现有案例仍然通过
+Run the full regression eval suite to ensure existing cases still pass.
+
+330
+00:14:11,160 --> 00:14:12,400
+错误答案
+Wrong answer.
+
+331
+00:14:12,400 --> 00:14:14,910
+是的，如果这些例子具有代表性
+Yes, if the examples are representative.
+
+332
+00:14:14,910 --> 00:14:17,685
+三个例子不足以构成回归测试
+Three examples are not a regression test.
+
+333
+00:14:17,685 --> 00:14:18,855
+章节摘要
+Chapter summary.
+
+334
+00:14:18,855 --> 00:14:21,055
+Claude代码用于本地开发
+Claude code is for local development.
+
+335
+00:14:21,055 --> 00:14:23,335
+该API用于生产
+The API is for production.
+
+336
+00:14:23,335 --> 00:14:24,500
+Claude.m.m.D.
+Claude.m.m.D.
+
+337
+00:14:24,500 --> 00:14:28,775
+存储Claude Code的项目级上下文并必须进行版本控制
+stores project-level context for Claude Code and must be versioned.
+
+338
+00:14:28,775 --> 00:14:32,685
+文件访问和终端命令的权限是明确的
+Permissions for file access and terminal commands are explicit.
+
+339
+00:14:32,685 --> 00:14:37,095
+评估设计需要黄金测试用例和真实数据
+Eval design requires golden test cases and ground truth.
+
+340
+00:14:37,095 --> 00:14:41,000
+LLM作为评委，评分适用于语义评估
+LLM as judge, scoring works for semantic evaluation.
+
+341
+00:14:41,000 --> 00:14:46,225
+回归测试防止了快速变更破坏现有功能
+Regression testing prevents prompt changes from breaking existing functionality.
+
+342
+00:14:46,225 --> 00:14:51,465
+调试代理意味着检查工具下划线使用和工具下划线结果块
+Debugging agents means inspecting tool underscore use and tool underscore result blocks,
+
+343
+00:14:51,465 --> 00:14:53,260
+检查格式错误的JSON
+checking for malform JSON,
+
+344
+00:14:53,260 --> 00:14:55,185
+记录决策C
+and logging the decision C.
+
+345
+00:14:55,185 --> 00:14:59,195
+可观测性对于生产代理是强制性的
+observability is mandatory for production agents.
+
+346
+00:14:59,195 --> 00:15:02,715
+考试测试何时使用Claude代码与API
+The exam tests when to use Claude Code versus the API,
+
+347
+00:15:02,715 --> 00:15:04,540
+MD公司中克劳德的角色
+the role of Claude at MD,
+
+348
+00:15:04,540 --> 00:15:07,400
+评估最佳实践，并调试工具调用
+eval best practices, and debugging tool calls.

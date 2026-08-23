@@ -1,0 +1,1326 @@
+1
+00:00:00,000 --> 00:00:02,685
+代理商循环遵循四个阶段的周期
+Agent loops follow a four-phase cycle.
+
+2
+00:00:02,685 --> 00:00:05,040
+收集背景，制定行动计划
+Gather context, plan action,
+
+3
+00:00:05,040 --> 00:00:07,595
+执行工具，验证结果
+execute tool, verify outcome,
+
+4
+00:00:07,595 --> 00:00:08,580
+然后重复
+then repeat.
+
+5
+00:00:08,580 --> 00:00:13,620
+考试严重测试这种模式，因为它能区分真正的代理和简单的API
+The exam tests this pattern heavily because it distinguishes true agents from simple API
+
+6
+00:00:13,620 --> 00:00:14,485
+呼叫
+calls.
+
+7
+00:00:14,485 --> 00:00:17,165
+这里是一个Python中的基本代理循环
+Here's a basic agent loop in Python.
+
+8
+00:00:17,165 --> 00:00:19,385
+注意三个关键要素
+Notice three critical elements.
+
+9
+00:00:19,385 --> 00:00:23,420
+会话列表在循环迭代中保持状态
+The conversation list maintains state across loop iterations.
+
+10
+00:00:23,420 --> 00:00:29,560
+克劳德自主决定是否使用工具或完成并工具结果反馈
+Claude decides autonomously whether to use tools or finish and tool results feedback into
+
+11
+00:00:29,560 --> 00:00:30,715
+下一次迭代
+the next iteration.
+
+12
+00:00:30,715 --> 00:00:32,725
+考试测试了这三项
+The exam tests all three.
+
+13
+00:00:32,725 --> 00:00:33,945
+考试笔记
+Exam note.
+
+14
+00:00:33,945 --> 00:00:38,100
+问题将显示缺少验证阶段或没有对话的代码
+Questions will show code missing the verification phase or without the conversation
+
+15
+00:00:38,100 --> 00:00:39,430
+历史积累
+history accumulation.
+
+16
+00:00:39,430 --> 00:00:40,905
+这些答案是错误的
+Those are wrong answers.
+
+17
+00:00:40,905 --> 00:00:45,910
+循环必须包含所有四个阶段，并保持对话状态
+The loop must include all four phases and must maintain conversational state.
+
+18
+00:00:45,910 --> 00:00:48,535
+验证步骤是强制性的
+The verification step is mandatory.
+
+19
+00:00:48,535 --> 00:00:50,450
+在克劳德执行了一个工具之后
+After Claude executes a tool,
+
+20
+00:00:50,450 --> 00:00:53,810
+在进行下一步之前，你必须检查结果是否满足目标
+you must check if the result satisfies the goal before continuing.
+
+21
+00:00:53,810 --> 00:00:55,825
+以下是验证的样子
+Here's what verification looks like.
+
+22
+00:00:55,825 --> 00:00:57,020
+常见错误
+Common mistake.
+
+23
+00:00:57,020 --> 00:01:02,180
+学生跳过验证并假设工具执行总是成功
+Students skip verification and assume tool execution always succeeds.
+
+24
+00:01:02,180 --> 00:01:05,920
+考试将展示一个根据未经验证的工具结果采取行动的代理
+The exam will show an agent that acts on unverified tool results,
+
+25
+00:01:05,920 --> 00:01:07,860
+导致下游错误
+causing downstream errors.
+
+26
+00:01:07,860 --> 00:01:11,565
+在进行下一步操作之前，请务必核实
+Always verify before proceeding to the next action.
+
+27
+00:01:11,565 --> 00:01:14,925
+循环终止需要显式条件
+Loop termination requires explicit conditions.
+
+28
+00:01:14,925 --> 00:01:17,600
+代理人需要三个退出标准
+Agents need three exit criteria.
+
+29
+00:01:17,600 --> 00:01:18,660
+考试笔记
+Exam note.
+
+30
+00:01:18,660 --> 00:01:22,415
+一个问题将展示一个没有迭代限制的代理循环
+A question will present an agent loop without iteration limits.
+
+31
+00:01:22,415 --> 00:01:23,790
+那是一个错误的答案
+That's a wrong answer.
+
+32
+00:01:23,790 --> 00:01:30,165
+代理必须设置最大迭代次数，以防止无限循环和控制API费用
+Agents must have maximum iteration counts to prevent infinite loops and control API costs.
+
+33
+00:01:30,165 --> 00:01:32,095
+工作流程是确定性的
+Workflows are deterministic.
+
+34
+00:01:32,095 --> 00:01:33,500
+代理是自主的
+Agents are autonomous.
+
+35
+00:01:33,500 --> 00:01:35,745
+考试测试何时使用每个
+The exam tests when to use each.
+
+36
+00:01:35,745 --> 00:01:37,130
+使用工作流程时
+Use a workflow when.
+
+37
+00:01:37,130 --> 00:01:41,295
+步骤是预定义的，并且总是按照相同的顺序执行
+Steps are predefined and always execute in the same order.
+
+38
+00:01:41,295 --> 00:01:44,615
+执行过程中无需做出任何决定
+No decisions need to be made during execution.
+
+39
+00:01:44,615 --> 00:01:48,035
+您需要保证的一致性和可预测性
+You need guaranteed consistency and predictability.
+
+40
+00:01:48,035 --> 00:01:50,015
+成本控制至关重要
+Cost control is critical.
+
+41
+00:01:50,015 --> 00:01:51,330
+使用代理时
+Use an agent when.
+
+42
+00:01:51,330 --> 00:01:54,345
+解决方案路径取决于运行时信息
+The solution path depends on runtime information.
+
+43
+00:01:54,345 --> 00:01:55,735
+克劳德需要决定哪个
+Claude needs to decide which.
+
+44
+00:01:55,735 --> 00:01:58,005
+使用工具及时机
+tools to use and when.
+
+45
+00:01:58,005 --> 00:02:01,065
+该任务需要探索或研究
+The task requires exploration or research.
+
+46
+00:02:01,065 --> 00:02:04,395
+灵活性比可预测性更重要
+Flexibility matters more than predictability.
+
+47
+00:02:04,395 --> 00:02:05,950
+以下是一个工作流程示例
+Here's a workflow example.
+
+48
+00:02:05,950 --> 00:02:08,470
+以下是相同任务的代理
+Here's the same task as an agent.
+
+49
+00:02:08,470 --> 00:02:09,605
+考试笔记
+Exam note.
+
+50
+00:02:09,605 --> 00:02:14,190
+一个场景将描述一个带有固定步骤的任务，例如提取所有PDF文件
+A scenario will describe a task with fixed steps like extract all PDFs,
+
+51
+00:02:14,190 --> 00:02:16,650
+转换为文本，存储和数据库
+convert to text, store and database.
+
+52
+00:02:16,650 --> 00:02:18,690
+正确答案是工作流程
+The correct answer is workflow,
+
+53
+00:02:18,690 --> 00:02:19,610
+非代理
+not agent.
+
+54
+00:02:19,610 --> 00:02:25,720
+当过程是确定性的，代理会增加成本和复杂性而没有带来益处
+Agents add cost and complexity without benefit when the process is deterministic.
+
+55
+00:02:25,720 --> 00:02:27,825
+考试中成本比较很重要
+Cost comparison matters for the exam.
+
+56
+00:02:27,825 --> 00:02:33,580
+工作流程使用的令牌更少，因为每个步骤都是一个包含焦点提示的单个API调用
+Workflows use fewer tokens because each step is a single API call with a focus prompt.
+
+57
+00:02:33,580 --> 00:02:38,340
+代理使用更多令牌，因为它们维护对话历史和进行规划
+Agents use more tokens because they maintain conversation history and make planning
+
+58
+00:02:38,340 --> 00:02:39,370
+决策
+decisions.
+
+59
+00:02:39,370 --> 00:02:40,700
+经验法则
+Rule of thumb.
+
+60
+00:02:40,700 --> 00:02:44,035
+如果您可以将该过程绘制成无决策菱形的流程图
+If you can write the process as a flowchart with no decision diamonds,
+
+61
+00:02:44,035 --> 00:02:45,190
+使用工作流程
+use a workflow.
+
+62
+00:02:45,190 --> 00:02:49,355
+如果流程图中有依赖于内容或结果的决策点
+If the flowchart has decision points that depend on content or results,
+
+63
+00:02:49,355 --> 00:02:50,490
+使用代理人
+use an agent.
+
+64
+00:02:50,490 --> 00:02:51,460
+常见错误
+Common mistake.
+
+65
+00:02:51,460 --> 00:02:56,245
+使用代理来处理每个任务，因为它看起来更复杂
+Using an agent for every task because it seems more sophisticated.
+
+66
+00:02:56,245 --> 00:02:58,430
+考试对此进行惩罚
+The exam penalizes this.
+
+67
+00:02:58,430 --> 00:03:00,730
+选择最简单的可行方案
+Choose the simplest solution that works.
+
+68
+00:03:00,730 --> 00:03:02,125
+工作流程更便宜
+Workflows are cheaper,
+
+69
+00:03:02,125 --> 00:03:05,675
+更快，当步骤固定时更容易调试
+faster, and easier to debug when steps are fixed.
+
+70
+00:03:05,675 --> 00:03:10,460
+子代理商是独立的抓取实例，具有隔离的上下文窗口
+Sub-agents are separate clawed instances with isolated context windows.
+
+71
+00:03:10,460 --> 00:03:15,135
+使用它们当您需要并行执行或想要防止上下文污染时
+Use them when you need parallel execution or want to prevent context contamination.
+
+72
+00:03:15,135 --> 00:03:17,760
+这是一个拥有子代理的监督代理
+Here's a supervisor agent with sub-agents.
+
+73
+00:03:17,760 --> 00:03:20,700
+每个子代理都获得一个干净的消息数组
+Notice each sub-agent gets a clean message's array.
+
+74
+00:03:20,700 --> 00:03:23,250
+没有共享聊天记录
+No shared conversation history.
+
+75
+00:03:23,250 --> 00:03:26,215
+这种隔离防止了三个问题
+This isolation prevents three problems.
+
+76
+00:03:26,215 --> 00:03:27,715
+上下文污染
+Context contamination,
+
+77
+00:03:27,715 --> 00:03:30,415
+一处子代理的工作让另一处子代理感到困惑
+where one subagent's work confuses another,
+
+78
+00:03:30,415 --> 00:03:33,320
+令牌限制因历史累积而耗尽
+token limit exhaustion from accumulated history,
+
+79
+00:03:33,320 --> 00:03:37,445
+-problem
+
+无法确定哪个子代理引发了错误时的调试难度
+and debugging difficulty when you can't tell which subagent caused an error.
+
+80
+00:03:37,445 --> 00:03:38,520
+考试笔记
+Exam note.
+
+81
+00:03:38,520 --> 00:03:43,355
+一个问题将显示子代理之间的共享上下文，导致输出混乱
+A question will show shared context between subagents leading to confused outputs.
+
+82
+00:03:43,355 --> 00:03:45,075
+这是错误的结构
+That's the wrong architecture.
+
+83
+00:03:45,075 --> 00:03:47,900
+代理必须具有独立的环境
+Subagents must have isolated context.
+
+84
+00:03:47,900 --> 00:03:49,740
+错误隔离至关重要
+Error isolation is critical.
+
+85
+00:03:49,740 --> 00:03:51,715
+当子代理失败时
+When a sub-agent fails,
+
+86
+00:03:51,715 --> 00:03:54,090
+不应该导致整个系统崩溃
+it shouldn't crash the entire system.
+
+87
+00:03:54,090 --> 00:03:59,525
+主管可以重试失败的子代理或使用部分结果继续
+The supervisor can retry failed sub-agents or proceed with partial results.
+
+88
+00:03:59,525 --> 00:04:01,920
+这种韧性经得起考验
+This resilience is exam tested,
+
+89
+00:04:01,920 --> 00:04:07,820
+常见的错误，将整个主管的对话历史传递给每个子代理
+common mistake, passing the entire supervisor's conversation history to each sub-agent.
+
+90
+00:04:07,820 --> 00:04:11,470
+这违背了隔离和浪费代币的目的
+This defeats the purpose of isolation and waste tokens.
+
+91
+00:04:11,470 --> 00:04:16,825
+子代理商应仅接收他们为特定子任务所需的信息
+Sub-agents should receive only the information they need for their specific sub-task,
+
+92
+00:04:16,825 --> 00:04:19,735
+何时使用子代理与单个代理相比
+when to use sub-agents versus a single agent with a single agent.
+
+93
+00:04:19,735 --> 00:04:21,420
+多次工具调用
+multiple tool calls.
+
+94
+00:04:21,420 --> 00:04:27,400
+使用子代理，当子任务真正独立且需要并行运行时
+Use sub-agents when sub-tasks are truly independent and can run in parallel when you need
+
+95
+00:04:27,400 --> 00:04:29,875
+不同子任务对应不同的工具集
+different tool sets for different sub-tasks,
+
+96
+00:04:29,875 --> 00:04:35,115
+或者当子任务上下文足够大，以至于合并它们会超过上下文限制时
+or when sub-task context is large enough that combining them exceeds context limits.
+
+97
+00:04:35,115 --> 00:04:39,065
+使用单一代理当子任务相互依赖各自的结果时
+Use a single agent when sub-tas depend on each other's results,
+
+98
+00:04:39,065 --> 00:04:42,905
+当协调开销超过并行收益时
+when coordination overhead outweighs parallel benefits,
+
+99
+00:04:42,905 --> 00:04:46,695
+或者当整个任务都舒适地适合在一个上下文窗口中时
+or when the entire task fits comfortably in one context window.
+
+100
+00:04:46,695 --> 00:04:49,690
+考试中出现了三种编排模式
+Three orchestration patterns appear on the exam.
+
+101
+00:04:49,690 --> 00:04:52,130
+主管 工人，管道
+Supervisor worker, pipeline,
+
+102
+00:04:52,130 --> 00:04:53,495
+协作蜂群
+and collaborative swarm.
+
+103
+00:04:53,495 --> 00:04:55,225
+监督者-工作者模式
+Supervisor worker pattern.
+
+104
+00:04:55,225 --> 00:04:58,160
+一位主管代理负责规划和委派
+One supervisor agent plans and delegates.
+
+105
+00:04:58,160 --> 00:05:00,505
+多个工作代理执行
+Multiple worker agents execute.
+
+106
+00:05:00,505 --> 00:05:05,585
+使用此功能时，您有明确的层次结构，且一个代理需要完全可见性
+Use this when you have a clear hierarchy and one agent needs full visibility.
+
+107
+00:05:05,585 --> 00:05:06,895
+管道模式
+Pipeline pattern.
+
+108
+00:05:06,895 --> 00:05:08,750
+代理按顺序处理
+Agents process sequentially,
+
+109
+00:05:08,750 --> 00:05:10,110
+每个都增加价值
+each adding value.
+
+110
+00:05:10,110 --> 00:05:13,840
+使用此方法时，每个阶段都会为下一阶段转换数据
+Use this when each stage transforms data for the next stage.
+
+111
+00:05:13,840 --> 00:05:15,860
+协作蜂群模式
+Collaborative swarm pattern.
+
+112
+00:05:15,860 --> 00:05:18,860
+多个代理通过同伴通信协同工作
+Multiple agents work together with peer communication.
+
+113
+00:05:18,860 --> 00:05:24,105
+用于需要多个视角或专业领域的任务
+Use this for tasks requiring multiple perspectives or expertise domains.
+
+114
+00:05:24,105 --> 00:05:28,905
+考试笔记，一个场景将描述需要顺序处理的代理
+Exam note, a scenario will describe agents that need sequential processing,
+
+115
+00:05:28,905 --> 00:05:31,645
+但是答案选项显示主管员工
+but the answer choice shows supervisor worker.
+
+116
+00:05:31,645 --> 00:05:32,635
+那是不正确的
+That's wrong.
+
+117
+00:05:32,635 --> 00:05:35,510
+匹配模式到协调要求
+Match the pattern to the coordination requirement.
+
+118
+00:05:35,510 --> 00:05:39,330
+人工介入暂停代理执行以供批准
+Human in the loop pauses agent execution for approval.
+
+119
+00:05:39,330 --> 00:05:42,430
+高风险工具包括删除操作
+High-risk tools include delete operations,
+
+120
+00:05:42,430 --> 00:05:44,085
+金融交易
+financial transactions,
+
+121
+00:05:44,085 --> 00:05:45,645
+外部沟通
+external communications,
+
+122
+00:05:45,645 --> 00:05:46,800
+生产和部署
+and production deployments.
+
+123
+00:05:46,800 --> 00:05:51,915
+状态持久化使长时间运行的代理能够在崩溃中存活
+State persistence enables long-running agents to survive crashes.
+
+124
+00:05:51,915 --> 00:05:57,430
+考试笔记，一个问题将展示一个运行数小时而不进行检查点的代理
+Exam note, a question will present an agent that runs for hours without checkpointing.
+
+125
+00:05:57,430 --> 00:06:00,345
+如果崩溃，将丢失所有进度
+If it crashes, it loses all progress.
+
+126
+00:06:00,345 --> 00:06:01,800
+这是错误的设计
+That's the wrong design.
+
+127
+00:06:01,800 --> 00:06:04,585
+长运行代理必须检查点状态
+Long-running agents must checkpoint state.
+
+128
+00:06:04,585 --> 00:06:08,460
+在此处暂停并完成GitHub仓库中的第5个实验
+Pause here and complete Lab 5 in the GitHub repository.
+
+129
+00:06:08,460 --> 00:06:12,130
+您将构建一个研究代理循环，用于收集网络数据
+You'll build a research agent loop that gathers web data,
+
+130
+00:06:12,130 --> 00:06:14,130
+验证来源可信度
+verifies source credibility,
+
+131
+00:06:14,130 --> 00:06:16,795
+对发现进行验证并总结
+and summarizes findings with a verification step.
+
+132
+00:06:16,795 --> 00:06:19,580
+实验室大约需要25分钟
+The lab takes about 25 minutes.
+
+133
+00:06:19,580 --> 00:06:23,765
+回来，当你看到带有可信度分数的已验证摘要输出时
+Come back when you see the verified summary output with credibility scores.
+
+134
+00:06:23,765 --> 00:06:24,955
+问题一
+Question one.
+
+135
+00:06:24,955 --> 00:06:28,340
+一家公司需要一名代理处理客户支持工单
+A company needs an agent to process customer support tickets.
+
+136
+00:06:28,340 --> 00:06:31,015
+代理人必须提取票务详情
+The agent must extract ticket details,
+
+137
+00:06:31,015 --> 00:06:32,550
+搜索知识库
+search the knowledge base,
+
+138
+00:06:32,550 --> 00:06:35,930
+草拟回复，并在发送前获得经理批准
+draft a response, and get manager approval before sending.
+
+139
+00:06:35,930 --> 00:06:38,280
+门票将独立处理
+Tickets are processed independently.
+
+140
+00:06:38,280 --> 00:06:40,915
+哪种架构最合适？
+Which architecture is most appropriate?
+
+141
+00:06:40,915 --> 00:06:41,700
+A.
+A.
+
+142
+00:06:41,700 --> 00:06:44,620
+单剂型人机交互审批
+Single agent with human in the loop for approval.
+
+143
+00:06:44,620 --> 00:06:45,355
+B.
+B.
+
+144
+00:06:45,355 --> 00:06:46,795
+管道模式，四步
+Pipeline pattern with four.
+
+145
+00:06:46,795 --> 00:06:48,280
+序列智能体
+sequential agents.
+
+146
+00:06:48,280 --> 00:06:49,085
+C.
+C.
+
+147
+00:06:49,085 --> 00:06:51,470
+主管与审批代理
+Supervisor worker with approval agent.
+
+148
+00:06:51,470 --> 00:06:51,640
+D.
+D.
+
+149
+00:06:52,640 --> 00:06:55,615
+基于共识的协作蜂群
+Collaborative swarm with consensus-based approval.
+
+150
+00:06:55,615 --> 00:06:57,220
+回答，A
+Answer, A.
+
+151
+00:06:57,220 --> 00:06:58,360
+域名
+Domain.
+
+152
+00:06:58,360 --> 00:07:00,040
+代理和工作流程
+Agents and workflows.
+
+153
+00:07:00,040 --> 00:07:01,525
+编排模式
+Orchestration patterns.
+
+154
+00:07:01,525 --> 00:07:02,550
+Y.A.
+Y.A.
+
+155
+00:07:02,550 --> 00:07:05,535
+门票独立且遵循线性流程
+Tickets are independent and follow a linear flow.
+
+156
+00:07:05,535 --> 00:07:07,980
+提取、搜索、草拟
+Extract, search, draft,
+
+157
+00:07:07,980 --> 00:07:08,975
+批准，发送
+approve, send.
+
+158
+00:07:08,975 --> 00:07:12,760
+一个具有人工干预的单个代理可以高效地处理此事
+A single agent with human-in-the-loop handles this efficiently.
+
+159
+00:07:12,760 --> 00:07:18,420
+代理执行工具和序列，并在发送操作前暂停以获得批准
+The agent executes tools and sequence and pauses for approval before the send action.
+
+160
+00:07:18,420 --> 00:07:19,520
+为什么不选B？
+Why not B?
+
+161
+00:07:19,520 --> 00:07:23,830
+管道模式意味着每个阶段都使用独立的代理实例
+Pipeline pattern means separate agent instances for each stage,
+
+162
+00:07:23,830 --> 00:07:29,020
+这增加了复杂性而没有带来任何好处，因为所有阶段都共享相同的票据上下文
+which adds complexity without benefits since all stages share the same ticket context.
+
+163
+00:07:29,020 --> 00:07:30,975
+单一剂型更简单
+Single agent is simpler.
+
+164
+00:07:30,975 --> 00:07:32,115
+为什么不是C？
+Why not C?
+
+165
+00:07:32,115 --> 00:07:35,220
+监督工用于并行子任务
+Supervisor worker is for parallel sub-tasks.
+
+166
+00:07:35,220 --> 00:07:38,640
+这些步骤是顺序的，并且依赖于之前的结果
+These steps are sequential and dependent on previous results.
+
+167
+00:07:38,640 --> 00:07:39,705
+为什么不是D？
+Why not D?
+
+168
+00:07:39,705 --> 00:07:43,735
+协作蜂群适用于需要多角度的任务
+Collaborative Swarm is for tasks requiring multiple perspectives.
+
+169
+00:07:43,735 --> 00:07:45,230
+支持工单处理
+Support ticket handling.
+
+170
+00:07:45,230 --> 00:07:47,470
+直截了当的执行
+is straightforward execution,
+
+171
+00:07:47,470 --> 00:07:49,575
+非协作式问题解决
+not collaborative problem-solving.
+
+172
+00:07:49,575 --> 00:07:51,725
+常被忽视，是的
+Commonly missed, yes.
+
+173
+00:07:51,725 --> 00:07:56,190
+学生选择B，因为他们看到多个步骤并认为是流水线
+Students choose be because they see multiple steps and think pipeline.
+
+174
+00:07:56,190 --> 00:08:00,580
+考试测试你是否认识到连续步骤并不意味着
+The exam tests whether you recognize that sequential steps don't automatically mean
+
+175
+00:08:00,580 --> 00:08:01,920
+分离代理人
+separate agents.
+
+176
+00:08:01,920 --> 00:08:06,455
+问题二，一个代理循环处理金融交易
+Question two, an agent loop processes financial transactions.
+
+177
+00:08:06,455 --> 00:08:09,405
+执行转账下划线资金工具后
+After executing a transfer underscore funds tool,
+
+178
+00:08:09,405 --> 00:08:14,440
+代理立即进行下一笔交易，而无需检查转账
+the agent immediately proceeds to the next transaction without checking if the transfer
+
+179
+00:08:14,440 --> 00:08:15,100
+成功
+succeeded.
+
+180
+00:08:15,100 --> 00:08:16,970
+主要风险是什么？
+What is the primary risk?
+
+181
+00:08:16,970 --> 00:08:20,535
+A，重复调用导致的API成本增加
+A, increased API costs from redundant calls.
+
+182
+00:08:20,535 --> 00:08:21,295
+B.
+B.
+
+183
+00:08:21,295 --> 00:08:24,930
+上下文窗口从累积历史中溢出
+Context window overflow from accumulated history.
+
+184
+00:08:24,930 --> 00:08:25,775
+C.
+C.
+
+185
+00:08:25,775 --> 00:08:29,735
+对失败的交易进行操作导致数据不一致
+acting on failed transactions causing data inconsistency.
+
+186
+00:08:29,735 --> 00:08:30,665
+D.
+D.
+
+187
+00:08:30,665 --> 00:08:34,315
+违反速率限制，通过快速执行工具
+Violating rate limits by executing tools too quickly.
+
+188
+00:08:34,315 --> 00:08:35,370
+返回答案 C
+Answer C.
+
+189
+00:08:35,370 --> 00:08:36,350
+域名
+Domain.
+
+190
+00:08:36,350 --> 00:08:38,170
+代理和工作流程
+Agents and workflows.
+
+191
+00:08:38,170 --> 00:08:39,515
+代理循环模式
+Agent loop pattern.
+
+192
+00:08:39,515 --> 00:08:39,940
+Y.
+Y.
+
+193
+00:08:39,940 --> 00:08:40,305
+C.
+C.
+
+194
+00:08:40,305 --> 00:08:45,190
+跳过验证意味着代理假设所有工具执行都成功
+Skipping verification means the agent assumes all tool execution succeed.
+
+195
+00:08:45,190 --> 00:08:50,570
+如果转账下划线资金失败，由于余额不足或网络错误
+If transfer underscore funds fails due to insufficient balance or network error,
+
+196
+00:08:50,570 --> 00:08:53,555
+代理商继续进行，仿佛已经成功
+the agent continues as if it's succeeded,
+
+197
+00:08:53,555 --> 00:08:56,830
+导致状态错误和数据不一致
+leading to incorrect state and data inconsistency.
+
+198
+00:08:56,830 --> 00:09:00,535
+这是考试测试的验证阶段失败
+This is the verification phase failure of the exam tests.
+
+199
+00:09:00,535 --> 00:09:01,725
+为什么不选A？
+Why not A?
+
+200
+00:09:01,725 --> 00:09:04,840
+尽管缺少验证可能会导致稍后重试
+While missing verification might cause retries later,
+
+201
+00:09:04,840 --> 00:09:07,210
+主要风险是数据完整性
+the primary risk is data integrity,
+
+202
+00:09:07,210 --> 00:09:08,300
+无需费用
+not cost.
+
+203
+00:09:08,300 --> 00:09:09,325
+为什么不选B？
+Why not B?
+
+204
+00:09:09,325 --> 00:09:13,460
+上下文积累是一个与验证无关的独立问题
+Context accumulation is a separate issue unrelated to verification.
+
+205
+00:09:13,460 --> 00:09:15,190
+为什么不是D？
+Why not D?
+
+206
+00:09:15,190 --> 00:09:18,360
+速率限制与验证逻辑无关
+Rate limiting is independent of verification logic.
+
+207
+00:09:18,360 --> 00:09:19,605
+常见漏掉的？
+Commonly missed?
+
+208
+00:09:19,605 --> 00:09:20,545
+是的
+Yes.
+
+209
+00:09:20,545 --> 00:09:25,840
+学生更关注成本或速率限制等运营问题，而不是核心目的
+Students focus on operational issues like cost or rate limits rather than the core purpose
+
+210
+00:09:25,840 --> 00:09:30,715
+验证，确保工具执行达到目标后再继续
+of verification, ensuring tool execution met its goal before continuing.
+
+211
+00:09:30,715 --> 00:09:31,955
+问题三
+Question three.
+
+212
+00:09:31,955 --> 00:09:36,665
+一个研究代理使用三个子代理来分析不同来源
+A research agent uses three sub-agents to analyze different sources,
+
+213
+00:09:36,665 --> 00:09:38,875
+学术论文，新闻文章
+academic papers, news articles,
+
+214
+00:09:38,875 --> 00:09:39,705
+社交媒体
+and social media.
+
+215
+00:09:39,705 --> 00:09:43,440
+主管传递了整个对话历史
+The supervisor passes its entire conversation history.
+
+216
+00:09:43,440 --> 00:09:45,125
+向每位子代理
+to each sub-agent.
+
+217
+00:09:45,125 --> 00:09:47,000
+这会引发什么问题？
+What problem does this create?
+
+218
+00:09:47,000 --> 00:09:47,690
+A.
+A.
+
+219
+00:09:47,690 --> 00:09:50,435
+代理分支机构使现金信息变得无关紧要
+Sub-agents make cash irrelevant information,
+
+220
+00:09:50,435 --> 00:09:52,080
+降低精度
+reducing accuracy.
+
+221
+00:09:52,080 --> 00:09:52,850
+B.
+B.
+
+222
+00:09:52,850 --> 00:09:56,920
+由于共享状态，并行执行变得不可能
+Parallel execution becomes impossible due to shared state.
+
+223
+00:09:56,920 --> 00:09:57,750
+C.
+C.
+
+224
+00:09:57,750 --> 00:10:02,335
+语境污染，其中一个来源的分析影响另一个来源
+Context contamination where one source's analysis influences another.
+
+225
+00:10:02,335 --> 00:10:03,125
+D.
+D.
+
+226
+00:10:03,125 --> 00:10:07,225
+代币成本增至三倍，因为历史记录被发送至每个子代理
+Token cost triple because history is sent to each sub-agent.
+
+227
+00:10:07,225 --> 00:10:08,390
+返回答案 C
+Answer C.
+
+228
+00:10:08,390 --> 00:10:09,335
+域名
+Domain.
+
+229
+00:10:09,335 --> 00:10:11,200
+代理和工作流程
+Agents and workflows.
+
+230
+00:10:11,200 --> 00:10:12,400
+子代理隔离
+Sub-agent isolation.
+
+231
+00:10:12,400 --> 00:10:14,160
+为什么是C？
+Why C?
+
+232
+00:10:14,160 --> 00:10:19,410
+分享对话历史意味着每个子代理都能看到其他子代理的分析
+Sharing conversation history means each sub-agent sees the other sub-agents' analyses.
+
+233
+00:10:19,410 --> 00:10:24,980
+学术论文分析可能会影响社交媒体分析，反之亦然
+The academic paper analysis might bias the social media analysis or vice versa.
+
+234
+00:10:24,980 --> 00:10:30,290
+上下文隔离正是为了防止这种交叉污染而存在的
+Context isolation exists specifically to prevent this cross-contamination.
+
+235
+00:10:30,290 --> 00:10:34,105
+每个子代理应拥有独立的环境以避免偏见
+Each sub-agent should have independent context to avoid bias.
+
+236
+00:10:34,105 --> 00:10:35,120
+为什么不选A？
+Why not A?
+
+237
+00:10:35,120 --> 00:10:38,360
+而无关的背景信息会降低效率
+While irrelevant context reduces efficiency,
+
+238
+00:10:38,360 --> 00:10:42,190
+核心问题是子代理之间的交叉污染
+the core problem is cross-contamination between sub-agents.
+
+239
+00:10:42,190 --> 00:10:43,365
+B.
+B.
+
+240
+00:10:43,365 --> 00:10:46,445
+并行执行在技术上仍然是可能的
+Parallel execution is still technically possible,
+
+241
+00:10:46,445 --> 00:10:47,695
+刚刚被污染
+just contaminated.
+
+242
+00:10:47,695 --> 00:10:49,025
+为什么不是D？
+Why not D?
+
+243
+00:10:49,025 --> 00:10:50,760
+返回结果：代币成本是关注点
+Token costs are concern,
+
+244
+00:10:50,760 --> 00:10:54,285
+但次要问题是污染引起的准确性问题
+but secondary to the accuracy problem from contamination.
+
+245
+00:10:54,285 --> 00:10:56,440
+常被忽视，是的
+Commonly missed, yes.
+
+246
+00:10:56,440 --> 00:10:59,540
+学生选择D，因为成本是可感知的
+Students choose D because cost is tangible.
+
+247
+00:10:59,540 --> 00:11:04,200
+考试要求你认识到建筑原则是隔离
+The exam wants you to recognize that the architectural principle is isolation for
+
+248
+00:11:04,200 --> 00:11:06,865
+正确性，而不仅仅是效率
+correctness, not just efficiency.
+
+249
+00:11:06,865 --> 00:11:09,655
+代理循环有四个强制阶段
+Agent loops have four mandatory phases.
+
+250
+00:11:09,655 --> 00:11:11,815
+收集背景，制定行动计划
+Gather context, plan action,
+
+251
+00:11:11,815 --> 00:11:14,110
+执行工具，验证结果
+execute tool, verify outcome.
+
+252
+00:11:14,110 --> 00:11:17,635
+考试测试验证不可协商
+The exam tests that verification is non-negotiable.
+
+253
+00:11:17,635 --> 00:11:20,155
+工作流程使用确定性步骤
+Workflows use deterministic steps.
+
+254
+00:11:20,155 --> 00:11:22,835
+代理使用自主决策
+Agents use autonomous decision-making.
+
+255
+00:11:22,835 --> 00:11:25,465
+选择固定流程的工作流程
+Choose workflows for fixed processes,
+
+256
+00:11:25,465 --> 00:11:27,595
+动态探索的代理
+agents for dynamic exploration.
+
+257
+00:11:27,595 --> 00:11:31,580
+考试惩罚在流程足够的情况下使用代理
+The exam penalizes using agents when workflow suffice.
+
+258
+00:11:31,580 --> 00:11:37,580
+子代理需要上下文隔离以防止污染并实现独立错误
+Sub-agents require context isolation to prevent contamination and enable independent error
+
+259
+00:11:37,580 --> 00:11:37,960
+处理
+handling.
+
+260
+00:11:37,960 --> 00:11:41,665
+永不分享子代理之间的对话历史
+Never share conversation history between sub-agents.
+
+261
+00:11:41,665 --> 00:11:44,990
+编排模式匹配协调需求
+Orchestration patterns match coordination needs.
+
+262
+00:11:44,990 --> 00:11:47,160
+主管员工以建立层级关系
+Supervisor worker for hierarchy.
+
+263
+00:11:47,160 --> 00:11:49,330
+顺序转换的流程
+Pipeline for sequential transformation.
+
+264
+00:11:49,330 --> 00:11:52,550
+多角度问题协作蜂群
+Collaborative swarm for multi-perspective problems.
+
+265
+00:11:52,550 --> 00:11:57,140
+长时间运行的代理需要检查点和人工干预来进行高风险操作
+Long-running agents need checkpointing and human-in-the-loop for high-risk actions.

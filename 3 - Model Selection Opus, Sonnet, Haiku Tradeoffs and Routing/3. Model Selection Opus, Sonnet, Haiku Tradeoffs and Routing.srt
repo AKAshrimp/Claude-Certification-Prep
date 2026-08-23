@@ -1,0 +1,1934 @@
+1
+00:00:00,000 --> 00:00:02,385
+克劳德提供三个模型级别
+Claude offers three model tiers,
+
+2
+00:00:02,385 --> 00:00:04,565
+诗歌、十四行诗和俳句
+opus, sonnet, and haiku.
+
+3
+00:00:04,565 --> 00:00:09,040
+考试测试你根据特定场景选择正确模型的能力
+The exam tests your ability to choose the right model for a specific scenario based on
+
+4
+00:00:09,040 --> 00:00:11,130
+三个因素，质量
+three factors, quality,
+
+5
+00:00:11,130 --> 00:00:12,845
+延迟，和成本
+latency, and cost.
+
+6
+00:00:12,845 --> 00:00:15,510
+让我们从具体规格开始
+Let's start with the concrete specifications.
+
+7
+00:00:15,510 --> 00:00:18,000
+所有三种型号均支持20万
+All three models support 200,000
+
+8
+00:00:18,000 --> 00:00:19,840
+token上下文窗口
+token context windows.
+
+9
+00:00:19,840 --> 00:00:21,525
+这是考试关键
+That's exam critical.
+
+10
+00:00:21,525 --> 00:00:25,695
+学生经常认为俳句的语境限制较小
+Students frequently assume haiku has a smaller context limit.
+
+11
+00:00:25,695 --> 00:00:26,615
+它不
+It doesn't.
+
+12
+00:00:26,615 --> 00:00:29,995
+三个上下文窗口完全相同
+The context window is identical across all three.
+
+13
+00:00:29,995 --> 00:00:30,880
+层级
+tiers.
+
+14
+00:00:30,880 --> 00:00:33,160
+差异在于智能能力
+The differences are an intelligence capability,
+
+15
+00:00:33,160 --> 00:00:34,990
+速度和价格
+speed, and price.
+
+16
+00:00:34,990 --> 00:00:36,290
+这里是定位
+Here's the positioning.
+
+17
+00:00:36,290 --> 00:00:37,160
+作品
+Opus.
+
+18
+00:00:37,160 --> 00:00:39,715
+最高品质的复杂推理
+Highest quality for complex reasoning.
+
+19
+00:00:39,715 --> 00:00:41,380
+响应速度最慢
+Slowest response time.
+
+20
+00:00:41,380 --> 00:00:42,860
+每代词成本最高
+Highest cost per token.
+
+21
+00:00:42,860 --> 00:00:43,725
+十四行诗
+Sonnet.
+
+22
+00:00:43,725 --> 00:00:45,820
+平衡质量与速度
+Balance quality and speed.
+
+23
+00:00:45,820 --> 00:00:47,290
+中端成本
+Mid-tier cost.
+
+24
+00:00:47,290 --> 00:00:49,680
+最适用于生产应用
+Most popular for production applications.
+
+25
+00:00:49,680 --> 00:00:50,580
+俳句
+Haiku.
+
+26
+00:00:50,580 --> 00:00:52,115
+最快响应时间
+Fastest response time.
+
+27
+00:00:52,115 --> 00:00:53,325
+每token最便宜
+Cheapest per token.
+
+28
+00:00:53,325 --> 00:00:56,960
+复杂多步骤推理任务质量较低
+Lower quality on complex multi-step reasoning tasks.
+
+29
+00:00:56,960 --> 00:01:01,660
+理解这些层级存在的原因有助于您做出更好的选择决策
+Understanding why these tiers exist helps you make better selection decisions.
+
+30
+00:01:01,660 --> 00:01:07,540
+人类学设计了这一三层系统以匹配并非所有任务都需要
+Anthropic designed this three-tier system to match the reality that not all tasks require
+
+31
+00:01:07,540 --> 00:01:09,380
+相同水平的智力
+the same level of intelligence.
+
+32
+00:01:09,380 --> 00:01:14,880
+一个简单的提取任务不需要像分析竞争者那样深入的推理
+A simple extraction task doesn't need the same reasoning depth as analyzing competing
+
+33
+00:01:14,880 --> 00:01:16,160
+法律论点
+legal arguments.
+
+34
+00:01:16,160 --> 00:01:18,495
+通过提供差异化层级
+By offering differentiated tiers,
+
+35
+00:01:18,495 --> 00:01:22,540
+您可以在保持适当质量的同时优化应用程序的成本结构
+you can optimize your application's cost structure while maintaining appropriate quality
+
+36
+00:01:22,540 --> 00:01:24,645
+为每种类型的请求设置级别
+levels for each type of request.
+
+37
+00:01:24,645 --> 00:01:25,755
+考试笔记
+Exam note.
+
+38
+00:01:25,755 --> 00:01:30,200
+考试将提供一个具有特定要求的场景，例如实时客户聊天
+The exam will present a scenario with specific requirements like real-time customer chat
+
+39
+00:01:30,200 --> 00:01:32,290
+要求亚秒级响应
+requiring sub-second response,
+
+40
+00:01:32,290 --> 00:01:36,305
+或详尽的财务分析，其中准确性至关重要
+or detailed financial analysis where accuracy is paramount,
+
+41
+00:01:36,305 --> 00:01:39,965
+或按主题分类10万张支持工单
+or classify 100,000 support tickets by topic.
+
+42
+00:01:39,965 --> 00:01:42,170
+您必须选择正确的模型层级
+You must select the correct model tier.
+
+43
+00:01:42,170 --> 00:01:47,840
+错误答案包括使用Opus进行简单分类或使用俳句进行复杂
+Wrong answers include using opus for simple classification or using Haiku for complex
+
+44
+00:01:47,840 --> 00:01:48,570
+推理
+reasoning.
+
+45
+00:01:48,570 --> 00:01:50,915
+让我们看看实际性能特点
+Let's look at actual performance characteristics.
+
+46
+00:01:50,915 --> 00:01:56,220
+Haiku对典型提示的响应时间约为0.5到1秒
+Haiku responds in approximately 0.5 to 1 second for typical prompts.
+
+47
+00:01:56,220 --> 00:01:59,450
+Sonnet需要2到4秒
+Sonnet takes 2 to 4 seconds.
+
+48
+00:01:59,450 --> 00:02:03,760
+Opus处理复杂请求需要5到10秒或更长
+Opus takes 5 to 10 seconds or longer for complex requests.
+
+49
+00:02:03,760 --> 00:02:07,695
+这些数字在考试要求延迟需求时很重要
+These numbers matter when the exam asks about latency requirements.
+
+50
+00:02:07,695 --> 00:02:13,285
+如果场景是一个交互式聊天应用，用户期望立即得到回复
+If the scenario says interactive chat application where users expect immediate responses,
+
+51
+00:02:13,285 --> 00:02:15,965
+答案是俳句或十四行诗
+the answer is haiku or sonnet,
+
+52
+00:02:15,965 --> 00:02:16,760
+非作品
+not opus.
+
+53
+00:02:16,760 --> 00:02:21,550
+如果场景描述的是夜间批量处理法律文件
+If the scenario says overnight batch processing of legal documents,
+
+54
+00:02:21,550 --> 00:02:23,530
+延迟无关紧要
+latency doesn't matter,
+
+55
+00:02:23,530 --> 00:02:26,195
+所以您是优先考虑质量还是成本
+so you optimize for quality or cost instead.
+
+56
+00:02:26,195 --> 00:02:31,780
+关键洞见在于，延迟要求通常会先排除某些选项
+The key insight here is that latency requirements often eliminate certain options before
+
+57
+00:02:31,780 --> 00:02:34,230
+甚至都不考虑质量和成本
+you even consider quality or cost.
+
+58
+00:02:34,230 --> 00:02:39,035
+用户界面应用程序通常要求响应时间在两秒以内
+User-facing applications typically demand response times under two seconds.
+
+59
+00:02:39,035 --> 00:02:43,300
+这立即排除了在实时交互中使用作品
+This immediately rules out opus for real-time interactions,
+
+60
+00:02:43,300 --> 00:02:45,385
+无论质量效益如何
+regardless of quality benefits.
+
+61
+00:02:45,385 --> 00:02:50,880
+相反，运行整夜的批量处理工作流程可以容忍10秒的响应时间
+Conversely, batch processing workflows that run overnight can tolerate 10-second response
+
+62
+00:02:50,880 --> 00:02:53,115
+次数越多，意味着精度越好
+times if it means better accuracy.
+
+63
+00:02:53,115 --> 00:02:54,760
+are here is the cost relationship
+Here's the cost relationship.
+
+64
+00:02:54,760 --> 00:02:59,675
+俳句的价格大约比Opus便宜20倍，每百万个标记
+Haiku is approximately 20 times cheaper than Opus per million tokens.
+
+65
+00:02:59,675 --> 00:03:03,200
+十四行诗大约比Opus便宜五倍
+Sonnet is roughly five times cheaper than Opus.
+
+66
+00:03:03,200 --> 00:03:06,665
+考试测试你是否理解成本工程
+The exam tests whether you understand cost engineering.
+
+67
+00:03:06,665 --> 00:03:11,340
+使用更便宜的模型处理大部分请求，将昂贵的模型保留用于关键任务
+Using cheaper models for the bulk of requests and reserving expensive models for critical
+
+68
+00:03:11,340 --> 00:03:12,295
+任务
+tasks.
+
+69
+00:03:12,295 --> 00:03:14,170
+考虑一个实际例子
+Consider a practical example.
+
+70
+00:03:14,170 --> 00:03:16,240
+处理客户反馈表单
+Processing customer feedback forms.
+
+71
+00:03:16,240 --> 00:03:18,460
+如果您路由所有10,000
+If you route all 10,000
+
+72
+00:03:18,460 --> 00:03:22,840
+每日向Opus提交，每百万输入令牌15美元
+daily submissions to Opus at $15 per million input tokens,
+
+73
+00:03:22,840 --> 00:03:28,400
+您每天在某个任务上花费约150美元，其中80%的提交是简单的
+You spend approximately $150 daily on a task where 80% of submissions are simple
+
+74
+00:03:28,400 --> 00:03:29,640
+满意度评分
+satisfaction ratings.
+
+75
+00:03:29,640 --> 00:03:31,860
+通过路由那8000
+By routing those 8,000
+
+76
+00:03:31,860 --> 00:03:36,575
+简单表格转换为俳句，每百万个令牌25美分
+simple forms to Haiku at 25 cents per million tokens,
+
+77
+00:03:36,575 --> 00:03:39,540
+您将该部分降至2000美元
+you reduce that portion to $2,000,
+
+78
+00:03:39,540 --> 00:03:43,060
+每天节省148美元，同时维持2000人的Opus运营
+saving $148 daily while maintaining opus for the 2,000
+
+79
+00:03:43,060 --> 00:03:46,735
+复杂的反馈条目，需要细微分析
+complex feedback entries that require nuance analysis.
+
+80
+00:03:46,735 --> 00:03:52,140
+考试笔记，一个常见的考试题目呈现一个处理100万客户的工作量
+Exam note, a common exam question present a workload like process 1 million customer
+
+81
+00:03:52,140 --> 00:03:52,835
+每天邮件数量
+emails per day.
+
+82
+00:03:52,835 --> 00:03:56,455
+80%是简单的订阅确认
+80% are simple subscription confirmations.
+
+83
+00:03:56,455 --> 00:03:59,075
+15%需要现代分析
+15% need modern analysis.
+
+84
+00:03:59,075 --> 00:04:01,730
+5%是复杂投诉
+5% are complex complaints.
+
+85
+00:04:01,730 --> 00:04:03,275
+正确的答案路径
+The correct answer routes,
+
+86
+00:04:03,275 --> 00:04:05,510
+简洁邮件至俳句
+simple emails to haiku,
+
+87
+00:04:05,510 --> 00:04:08,050
+适度至十四行诗，批判至作品
+moderate to sonnet, critical to opus.
+
+88
+00:04:08,050 --> 00:04:09,395
+错误答案
+Wrong answer.
+
+89
+00:04:09,395 --> 00:04:12,925
+使用opus进行所有操作，因为我们希望获得最佳质量
+Use opus for everything because we want the best quality.
+
+90
+00:04:12,925 --> 00:04:15,335
+现在，让我们谈谈质量差异
+Now, let's talk about quality differences.
+
+91
+00:04:15,335 --> 00:04:18,000
+作品擅长多步骤推理
+Opus excels at multi-step reasoning,
+
+92
+00:04:18,000 --> 00:04:20,085
+复杂指令遵循
+complex instruction following,
+
+93
+00:04:20,085 --> 00:04:21,850
+细微的语言理解
+nuanced language understanding,
+
+94
+00:04:21,850 --> 00:04:22,825
+和创意任务
+and creative tasks.
+
+95
+00:04:22,825 --> 00:04:27,760
+如果您的提示要求模型分析50页的上下文
+If your prompt requires the model to analyze 50 pages of context,
+
+96
+00:04:27,760 --> 00:04:30,110
+综合各部分信息
+synthesize information across sections,
+
+97
+00:04:30,110 --> 00:04:33,155
+并附上详细推荐及引用
+and produce a detailed recommendation with citations,
+
+98
+00:04:33,155 --> 00:04:34,460
+你需要opus
+you need opus.
+
+99
+00:04:34,460 --> 00:04:39,080
+推理差距在需要多个逻辑步骤的任务中变得明显
+The reasoning gap becomes apparent in tasks requiring multiple logical steps.
+
+100
+00:04:39,080 --> 00:04:44,400
+例如，分析商业合同以识别其中的冲突条款
+For example, analyzing a business contract to identify conflicting clauses across
+
+101
+00:04:44,400 --> 00:04:47,610
+章节，评估其法律影响
+sections, evaluate their legal implications,
+
+102
+00:04:47,610 --> 00:04:51,880
+需要同时掌握多方面的信息才能推荐具体的修正
+and recommend specific amendments requires holding multiple pieces of information in
+
+103
+00:04:51,880 --> 00:04:55,265
+工作记忆，在应用法律推理框架时
+working memory, while applying legal reasoning frameworks.
+
+104
+00:04:55,265 --> 00:04:56,385
+Opus处理这个问题
+Opus handles this.
+
+105
+00:04:56,385 --> 00:04:59,285
+俳句在合成步骤上遇到困难
+Haiku struggles with the synthesis step,
+
+106
+00:04:59,285 --> 00:05:01,495
+即使它可以阅读整个文档
+even though it can read the entire document.
+
+107
+00:05:01,495 --> 00:05:04,255
+Sonnet很好地处理了中等复杂性
+Sonnet handles moderate complexity well.
+
+108
+00:05:04,255 --> 00:05:05,930
+它是生产的主力
+It's the production workhorse.
+
+109
+00:05:05,930 --> 00:05:10,245
+使用十四行诗作为客户支持，结合之前的对话内容
+Use Sonnet for customer support with context from previous conversations,
+
+110
+00:05:10,245 --> 00:05:12,480
+从规格说明生成代码
+generating code from specifications,
+
+111
+00:05:12,480 --> 00:05:15,355
+总结长达数千字的文档
+summarizing documents up to several thousand words,
+
+112
+00:05:15,355 --> 00:05:18,405
+对于大多数注重质量的API驱动应用程序来说
+or most API-driven applications where quality matters,
+
+113
+00:05:18,405 --> 00:05:20,520
+但不需要达到作品级别的推理
+but opus-level reasoning isn't required.
+
+114
+00:05:20,520 --> 00:05:26,100
+Sonnet代表那些需要可靠性能的应用的最佳选择
+Sonnet represents the sweet spot for applications where you need reliable performance on
+
+115
+00:05:26,100 --> 00:05:28,035
+适度的复杂任务
+moderately complex tasks.
+
+116
+00:05:28,035 --> 00:05:32,160
+考虑客户支持场景，其中代理需要理解客户的需求
+Think of customer support scenarios where the agent needs to understand the customer's
+
+117
+00:05:32,160 --> 00:05:34,715
+问题，参考账户历史
+issue, reference account history,
+
+118
+00:05:34,715 --> 00:05:38,425
+根据公司指南制定一个有帮助性的回应
+and formulate a helpful response following company guidelines.
+
+119
+00:05:38,425 --> 00:05:42,110
+这需要比简单的关键词匹配更复杂
+This requires more sophistication than simple keyword matching,
+
+120
+00:05:42,110 --> 00:05:47,130
+但不要求进行复杂法律或科学工作所必需的深入分析推理
+but doesn't demand the deep analytical reasoning of complex legal or scientific work.
+
+121
+00:05:47,130 --> 00:05:49,400
+俳句优化了速度和成本
+Haiku is optimized for speed and cost.
+
+122
+00:05:49,400 --> 00:05:51,900
+用于分类任务
+Use it for classification tasks,
+
+123
+00:05:51,900 --> 00:05:53,560
+简单问答
+simple question answering,
+
+124
+00:05:53,560 --> 00:05:55,135
+格式化和提取
+formatting, and extraction,
+
+125
+00:05:55,135 --> 00:06:00,165
+分级处理操作，或任何任务简单明确的情况
+triage operations, or any scenario where the task is straightforward and well-defined.
+
+126
+00:06:00,165 --> 00:06:05,790
+俳句绝对可以处理复杂输入，因为拥有200K的上下文窗口
+Haiku can absolutely handle complex inputs due to the 200K context window,
+
+127
+00:06:05,790 --> 00:06:09,585
+但在该输入上进行复杂推理时表现较差
+but it performs worse on complex reasoning over that input.
+
+128
+00:06:09,585 --> 00:06:10,690
+考试笔记
+Exam note.
+
+129
+00:06:10,690 --> 00:06:12,780
+考试将测试这一区别
+The exam will test this distinction.
+
+130
+00:06:12,780 --> 00:06:13,730
+示例
+Example.
+
+131
+00:06:13,730 --> 00:06:19,275
+您有一份150,000个词的法律文件，需要提取所有提及的日期
+You have a 150,000 token legal document and need to extract all dates mentioned.
+
+132
+00:06:19,275 --> 00:06:20,185
+返回结果
+Answer.
+
+133
+00:06:20,185 --> 00:06:21,020
+俳句
+Haiku.
+
+134
+00:06:21,020 --> 00:06:23,460
+任务很简单，提取
+The task is simple extraction,
+
+135
+00:06:23,460 --> 00:06:24,470
+非推理
+not reasoning.
+
+136
+00:06:24,470 --> 00:06:29,220
+200K上下文意味着Haiku可以处理整个文档
+The 200K context means Haiku can process the entire document.
+
+137
+00:06:29,220 --> 00:06:30,520
+常见错误
+Common mistake.
+
+138
+00:06:30,520 --> 00:06:33,500
+选择opus是因为输入数据量大
+Choosing opus because the input is large.
+
+139
+00:06:33,500 --> 00:06:37,045
+输入大小和任务复杂度是不同的维度
+Input size and task complexity are different dimensions.
+
+140
+00:06:37,045 --> 00:06:38,635
+让我们谈谈路由模式
+Let's talk routing patterns.
+
+141
+00:06:38,635 --> 00:06:43,495
+最常测试的路由模式是先使用低价模型，失败时升级
+The most tested routing pattern is cheap model first with escalation on failure.
+
+142
+00:06:43,495 --> 00:06:44,755
+这里是如何工作的
+Here's how it works.
+
+143
+00:06:44,755 --> 00:06:47,300
+首先发送每个请求到Haiku
+Send every request to Haiku first,
+
+144
+00:06:47,300 --> 00:06:50,170
+评估响应质量或信心
+evaluate the response quality or confidence,
+
+145
+00:06:50,170 --> 00:06:52,565
+并且如果未能达到阈值
+and if it fails to meet a threshold,
+
+146
+00:06:52,565 --> 00:06:54,715
+重试使用Sonnet或Opus
+retry with Sonnet or Opus.
+
+147
+00:06:54,715 --> 00:06:59,160
+此模式的效率取决于建立可靠的质量检测
+The effectiveness of this pattern depends on building reliable quality detection
+
+148
+00:06:59,160 --> 00:07:00,145
+机制
+mechanisms.
+
+149
+00:07:00,145 --> 00:07:03,745
+您可能在回复中检查是否存在明确的模糊性标记
+You might check for explicit uncertainty markers in the response,
+
+150
+00:07:03,745 --> 00:07:06,920
+将响应长度与预期输出进行比较
+measure response length against expected outputs,
+
+151
+00:07:06,920 --> 00:07:10,365
+或验证提取数据与已知模式的一致性
+or validate extracted data against known patterns.
+
+152
+00:07:10,365 --> 00:07:16,140
+每个升级标准都需要根据您的具体用例进行调整，以避免不必要的
+Each escalation criteria needs tuning based on your specific use case to avoid unnecessary
+
+153
+00:07:16,140 --> 00:07:20,020
+无改善结果却增加成本的升级
+escalations that increase cost without improving outcomes.
+
+154
+00:07:20,020 --> 00:07:22,850
+以下是实现该模式的实际Python代码
+Here's actual Python code for this pattern.
+
+155
+00:07:22,850 --> 00:07:26,290
+此代码根据预先计算的紧急度分数进行路由
+This code routes based on a pre-computed urgency score.
+
+156
+00:07:26,290 --> 00:07:28,205
+考试测试变体
+The exam test variations,
+
+157
+00:07:28,205 --> 00:07:30,110
+基于提示长度路由
+route based on prompt length,
+
+158
+00:07:30,110 --> 00:07:31,820
+基于用户层级路由
+route based on user tier,
+
+159
+00:07:31,820 --> 00:07:33,785
+基于先前失败的路线
+route based on previous failure,
+
+160
+00:07:33,785 --> 00:07:36,315
+根据对响应的信心进行路由
+or route based on confidence in the response.
+
+161
+00:07:36,315 --> 00:07:37,740
+在生产系统中
+In production systems,
+
+162
+00:07:37,740 --> 00:07:40,935
+紧急程度评分可能来自多个信号
+the urgency score might come from multiple signals.
+
+163
+00:07:40,935 --> 00:07:44,875
+请求中表明用户订阅层级的关键词表示复杂度
+User subscription tier keywords in the request indicating complexity,
+
+164
+00:07:44,875 --> 00:07:50,080
+关于类似请求的历史数据，甚至是否具有时效性等因素
+historical data about similar requests or even time-sensitive factors like whether the
+
+165
+00:07:50,080 --> 00:07:54,415
+业务时间收到请求时，即时准确性更为重要
+request arrives during business hours when immediate accuracy matters more.
+
+166
+00:07:54,415 --> 00:07:57,670
+另一个已测试的模式级联回退
+Another tested pattern cascading fallback.
+
+167
+00:07:57,670 --> 00:07:58,785
+尝试俳句
+Try Haiku.
+
+168
+00:07:58,785 --> 00:08:02,240
+检查响应中的错误或低置信度指示器
+Check for an error or low confidence indicator in the response.
+
+169
+00:08:02,240 --> 00:08:03,840
+然后尝试使用Sonnet
+Then retry with Sonnet.
+
+170
+00:08:03,840 --> 00:08:05,325
+这是实现
+Here's the implementation.
+
+171
+00:08:05,325 --> 00:08:11,055
+这种模式在较便宜的型号能够可靠地表明自身不确定性的情况下效果最佳
+This pattern works best when a cheaper model can reliably signal its own uncertainty.
+
+172
+00:08:11,055 --> 00:08:16,845
+Claude模型通过诸如“经检查”和“编码”之类的短语自然表达不确定性
+Claude models naturally express uncertainty through phrases like those checked and code.
+
+173
+00:08:16,845 --> 00:08:21,320
+更复杂的实现可能会使用结构化输出格式，其中模型
+More sophisticated implementations might use structured output formats where the model
+
+174
+00:08:21,320 --> 00:08:24,355
+返回一个答案和一个置信度得分
+returns both an answer and a confidence score,
+
+175
+00:08:24,355 --> 00:08:27,020
+使升级决策更精确
+making escalation decisions more precise.
+
+176
+00:08:27,020 --> 00:08:29,615
+考试注意，考试可能会问
+Exam note, the exam may ask,
+
+177
+00:08:29,615 --> 00:08:31,570
+这种模式的益处是什么？
+what's the benefit of this pattern?
+
+178
+00:08:31,570 --> 00:08:34,990
+优化成本，保持质量
+Answer, optimize cost while maintaining quality.
+
+179
+00:08:34,990 --> 00:08:39,275
+以Haiku处理80%的请求，成本降低至原来的1/120
+Process 80% of requests with Haiku at 120th the cost,
+
+180
+00:08:39,275 --> 00:08:41,105
+仅当需要时升级
+escalate only when needed.
+
+181
+00:08:41,105 --> 00:08:43,935
+让我们来谈谈模型固定与最新别名之间的区别
+Let's talk model pinning versus latest aliases.
+
+182
+00:08:43,935 --> 00:08:45,605
+当你指定Claude时
+When you specify Claude,
+
+183
+00:08:45,605 --> 00:08:50,220
+3,000，作品，20240，229
+3,000, Opus, 20240, 229,
+
+184
+00:08:50,220 --> 00:08:52,605
+将该特定模型快照固定
+you pin to that specific model snapshot.
+
+185
+00:08:52,605 --> 00:08:55,030
+这保证了可重复性
+This guarantees reproducibility.
+
+186
+00:08:55,030 --> 00:08:59,720
+您的应用程序行为在Anthropic发布新版本时不会改变
+Your application behavior won't change when Anthropic releases a new version.
+
+187
+00:08:59,720 --> 00:09:02,275
+当您指定Claude 3时
+When you specify Claude 3,
+
+188
+00:09:02,275 --> 00:09:05,825
+Opus，最新版，您将获得最新的Opus版本
+Opus, latest, you get the newest opus version.
+
+189
+00:09:05,825 --> 00:09:07,915
+这为您自动带来改进
+This gives you automatic improvements,
+
+190
+00:09:07,915 --> 00:09:09,805
+但破坏了可重现性
+but breaks reproducibility.
+
+191
+00:09:09,805 --> 00:09:14,670
+您的测试套件可能今天通过，明天失败，如果模型行为发生变化
+Your test suite might pass today and fail tomorrow if model behavior changes.
+
+192
+00:09:14,670 --> 00:09:20,060
+这里的权衡反映了生产级机器学习系统中的基本紧张关系
+The trade-off here reflects a fundamental tension in production ML systems.
+
+193
+00:09:20,060 --> 00:09:23,035
+固定提供稳定性和可预测性
+Pinning provides stability and predictability,
+
+194
+00:09:23,035 --> 00:09:27,110
+对监管行业和科学应用至关重要
+essential for regulated industries and scientific applications.
+
+195
+00:09:27,110 --> 00:09:30,230
+最新别名提供持续改进
+Latest aliases provide continuous improvement,
+
+196
+00:09:30,230 --> 00:09:34,680
+对用户体验提升大于风险的应用来说很有价值
+valuable for applications where user experience improvements outweigh the risk of
+
+197
+00:09:34,680 --> 00:09:35,950
+行为改变
+behavioral changes.
+
+198
+00:09:35,950 --> 00:09:38,620
+两种方法都不是普遍正确的
+Neither approach is universally correct.
+
+199
+00:09:38,620 --> 00:09:41,220
+考试测试何时使用每种方法
+The exam tests when to use each approach.
+
+200
+00:09:41,220 --> 00:09:42,480
+PIN定
+PINning.
+
+201
+00:09:42,480 --> 00:09:47,420
+用于生产应用，在关键监管环境中确保一致性
+Use for production applications where consistency is critical regulatory environments
+
+202
+00:09:47,420 --> 00:09:52,545
+需要可审计的模型版本或需要可重现结果的研究
+requiring auditable model versions or research requiring reproducible results.
+
+203
+00:09:52,545 --> 00:09:53,805
+最新别名
+Latest alias.
+
+204
+00:09:53,805 --> 00:09:55,965
+用于探索性项目
+Use for exploratory projects,
+
+205
+00:09:55,965 --> 00:10:00,150
+在重视持续改进而非稳定性的应用中
+applications where continuous improvement is valued over stability,
+
+206
+00:10:00,150 --> 00:10:03,975
+或者当你有全面的监控能力并能检测到行为变化时
+or when you have comprehensive monitoring and can detect behavior changes.
+
+207
+00:10:03,975 --> 00:10:06,525
+考虑一个医疗分诊应用程序
+Consider a healthcare triage application.
+
+208
+00:10:06,525 --> 00:10:11,215
+如果您使用最新的别名，新模型版本可能会改变其分类方式
+If you use latest aliases and a new model version changes how it categorizes.
+
+209
+00:10:11,215 --> 00:10:16,020
+胸部疼痛症状，患者可能获得不同的紧急程度等级
+chest pain symptoms, patients might receive different urgency levels for identical
+
+210
+00:10:16,020 --> 00:10:17,140
+描述
+descriptions.
+
+211
+00:10:17,140 --> 00:10:21,480
+这会产生责任问题和监管复杂性
+This creates liability concerns and regulatory complications.
+
+212
+00:10:21,480 --> 00:10:26,240
+比较模型版本确保一致的分级逻辑，可以验证
+Pitting the model version ensures consistent triage logic that can be validated,
+
+213
+00:10:26,240 --> 00:10:28,085
+已记录，并捍卫
+documented, and defended.
+
+214
+00:10:28,085 --> 00:10:29,280
+考试笔记
+Exam note.
+
+215
+00:10:29,280 --> 00:10:30,930
+常见考试场景
+Common exam scenario.
+
+216
+00:10:30,930 --> 00:10:34,720
+医疗应用程序按紧急程度对病人信息进行分类
+A healthcare application classifies patient messages by urgency.
+
+217
+00:10:34,720 --> 00:10:40,020
+监管要求规定模型版本必须被记录且不可更改
+Regulatory requirements mandate that the model version be documented and unchanging
+
+218
+00:10:40,020 --> 00:10:40,880
+审计之间
+between audits.
+
+219
+00:10:40,880 --> 00:10:47,860
+返回答案使用模型固定错误使用最新别名以获得最佳质量现在我们来谈谈
+answer use model pinning wrong answer use latest alias for best quality now let's talk
+
+220
+00:10:47,860 --> 00:10:52,420
+成本工程策略：以下是典型生产中的实用分解
+cost engineering strategies here's a practical breakdown for a typical production
+
+221
+00:10:52,420 --> 00:10:58,220
+应用处理多样化请求的目标是大约80%的请求得到处理
+application processing diverse requests aim for approximately 80% of requests handled by
+
+222
+00:10:58,220 --> 00:11:05,840
+俳句占15%，十四行诗占5%，这样在保持质量的同时最小化成本
+haiku 15% by sonnet and 5% by opus this minimizes cost while maintaining quality for
+
+223
+00:11:05,840 --> 00:11:11,000
+关键交互如何实现这种分布，在使用分类之前
+critical interactions how do you achieve this distribution use classification before
+
+224
+00:11:11,000 --> 00:11:11,840
+路由
+routing.
+
+225
+00:11:11,840 --> 00:11:12,900
+这里有一个模式
+Here's a pattern.
+
+226
+00:11:12,900 --> 00:11:17,380
+在主请求之前添加一个小俳句分类调用
+This adds a small Haiku classification call before the main request.
+
+227
+00:11:17,380 --> 00:11:23,025
+分类成本最小，因为俳句便宜且输出量小
+The classification cost is minimal because Haiku is cheap and the output is tiny,
+
+228
+00:11:23,025 --> 00:11:24,080
+一个词
+one word.
+
+229
+00:11:24,080 --> 00:11:26,120
+但这也使得智能路由成为可能
+But it enables intelligent routing.
+
+230
+00:11:26,120 --> 00:11:30,820
+这种元分类方法的美在于，即使俳句偶尔
+The beauty of this meta-classification approach is that even if Haiku occasionally
+
+231
+00:11:30,820 --> 00:11:32,755
+误分类了复杂性
+misclassifies complexity,
+
+232
+00:11:32,755 --> 00:11:37,080
+总体成本节约超过了偶尔的质量下降
+the overall cost savings outweigh the occasional quality degradation.
+
+233
+00:11:37,080 --> 00:11:42,640
+如果Haiku正确路由了90%的请求，错误分类了10%
+If Haiku correctly routes 90% of requests and misclassifies 10%.
+
+234
+00:11:42,640 --> 00:11:48,075
+与将所有路由都导向Sonnet或Opus相比，您仍能实现大幅度的成本降低
+You still achieve massive cost reduction compared to routing everything to Sonnet or Opus.
+
+235
+00:11:48,075 --> 00:11:49,385
+考试笔记
+Exam note.
+
+236
+00:11:49,385 --> 00:11:52,985
+考试可能会呈现这种模式，并询问这种权衡是什么？
+The exam may present this pattern and ask what's the trade-off?
+
+237
+00:11:52,985 --> 00:11:53,965
+返回结果
+Answer.
+
+238
+00:11:53,965 --> 00:11:57,275
+增加一个额外的API调用和轻微的延迟
+Adds one extra API call and slight latency,
+
+239
+00:11:57,275 --> 00:12:00,400
+但优化了数千次请求的成本
+but optimizes cost across thousands of requests.
+
+240
+00:12:00,400 --> 00:12:02,920
+错误答案使费用翻倍
+Wrong answer doubles the cost.
+
+241
+00:12:02,920 --> 00:12:06,855
+与路由节省相比，分类调用可以忽略不计
+The classification call is negligible compared to the savings from routing.
+
+242
+00:12:06,855 --> 00:12:10,530
+在此处暂停并完成GitHub仓库中的第3个实验
+Pause here and complete Lab 3 in the GitHub repo.
+
+243
+00:12:10,530 --> 00:12:12,690
+实验室大约需要15分钟
+The lab takes about 15 minutes.
+
+244
+00:12:12,690 --> 00:12:18,200
+您将实现一种路由模式，其中Haiku将客户电子邮件分类为紧急或
+You'll implement a routing pattern where Haiku classifies customer emails as urgent or
+
+245
+00:12:18,200 --> 00:12:19,210
+非紧急
+non-urgent.
+
+246
+00:12:19,210 --> 00:12:23,140
+然后将紧急电子邮件转发给儿子，要求他详细回复
+Then escalates urgent emails to sonnet for detailed responses.
+
+247
+00:12:23,140 --> 00:12:28,080
+回来，当你成功处理完紧急和非紧急邮件后
+Come back when you've successfully processed both an urgent and non-urgent email and
+
+248
+00:12:28,080 --> 00:12:30,255
+验证了路由逻辑工作正常
+verified the routing logic works.
+
+249
+00:12:30,255 --> 00:12:32,180
+让我们一起来解答考试题目
+Let's walk through exam questions.
+
+250
+00:12:32,180 --> 00:12:36,880
+问题一，一家电子商务公司需要生成产品描述
+Question one, an e-commerce company needs to generate product descriptions from
+
+251
+00:12:36,880 --> 00:12:38,060
+规格
+specifications.
+
+252
+00:12:38,060 --> 00:12:41,495
+描述在发布前会由人工审核
+Descriptions are reviewed by humans before publishing.
+
+253
+00:12:41,495 --> 00:12:43,770
+响应时间不是关键
+Response time is not critical.
+
+254
+00:12:43,770 --> 00:12:45,775
+哪种模型优化成本
+Which model optimizes cost.
+
+255
+00:12:45,775 --> 00:12:47,380
+回答，俳句
+Answer, haiku.
+
+256
+00:12:47,380 --> 00:12:50,400
+任务是简单的文本生成
+The task is straightforward text generation.
+
+257
+00:12:50,400 --> 00:12:53,635
+人工审核能捕捉到任何质量问题
+Human review catches any quality issues.
+
+258
+00:12:53,635 --> 00:12:56,925
+Opus没有好处的话会贵20倍
+Opus would be 20 times more expensive with no benefit.
+
+259
+00:12:56,925 --> 00:12:58,205
+常见错误
+Common mistake.
+
+260
+00:12:58,205 --> 00:13:00,695
+选择十四行诗因为它平衡
+Choosing Sonnet because it's balanced.
+
+261
+00:13:00,695 --> 00:13:03,270
+四人简单生成，人工审核
+Four simple generation with human review,
+
+262
+00:13:03,270 --> 00:13:04,745
+便宜的是最好的
+cheaper is better.
+
+263
+00:13:04,745 --> 00:13:08,350
+回路中的人类因素是关键细节
+The human in the loop aspect is the critical detail here.
+
+264
+00:13:08,350 --> 00:13:09,535
+当输出收到时
+When outputs receive,
+
+265
+00:13:09,535 --> 00:13:12,005
+发表前进行人工审核
+human review before publication.
+
+266
+00:13:12,005 --> 00:13:15,715
+模型只需要生成合理的初稿
+The model only needs to produce reasonable first drafts.
+
+267
+00:13:15,715 --> 00:13:17,585
+编辑将润色文字
+Editors will refine wording,
+
+268
+00:13:17,585 --> 00:13:23,455
+纠正错误，并确保质量，无论哪个模型生成了初始文本
+correct errors, and ensure quality regardless of which model generated the initial text.
+
+269
+00:13:23,455 --> 00:13:25,465
+支付达到作品级质量的费用
+Paying for opus-level quality,
+
+270
+00:13:25,465 --> 00:13:28,860
+人类无论如何都会浪费资源
+the humans will revise anyway waste resources.
+
+271
+00:13:28,860 --> 00:13:29,935
+第二题
+Question two.
+
+272
+00:13:29,935 --> 00:13:34,440
+一个法律研究应用程序可以分析高达10万份法院文件
+A legal research application analyzes court documents up to 100,000
+
+273
+00:13:34,440 --> 00:13:38,480
+生成带有案例法引用的详细备忘录
+tokens and produces detailed memos with case law citations.
+
+274
+00:13:38,480 --> 00:13:40,870
+精确度至关重要
+Accuracy is paramount.
+
+275
+00:13:40,870 --> 00:13:42,410
+哪个型号是合适的？
+Which model is appropriate?
+
+276
+00:13:42,410 --> 00:13:44,085
+答案，作品
+Answer, opus.
+
+277
+00:13:44,085 --> 00:13:48,115
+这需要在大范围内进行复杂推理
+This requires complex reasoning across large context,
+
+278
+00:13:48,115 --> 00:13:51,175
+引用准确性，以及详细分析
+citation accuracy, and detailed analysis.
+
+279
+00:13:51,175 --> 00:13:55,535
+俳句和十四行诗缺乏法律分析的推理深度
+Haiku and Sonnet lack the reasoning depth for legal analysis.
+
+280
+00:13:55,535 --> 00:13:56,820
+常见错误
+Common mistake.
+
+281
+00:13:56,820 --> 00:14:00,545
+选择Sonnet，因为它有200K的上下文
+Choosing Sonnet because it has 200K context.
+
+282
+00:14:00,545 --> 00:14:03,560
+上下文大小不影响推理质量
+Context size doesn't determine reasoning quality.
+
+283
+00:14:03,560 --> 00:14:09,200
+法律分析是体现模型层级之间质量差异的任务
+Legal analysis exemplifies tasks where quality differences between model tiers become
+
+284
+00:14:09,200 --> 00:14:10,060
+至关重要
+critical.
+
+285
+00:14:10,060 --> 00:14:13,400
+应用程序必须识别相关先例
+The application must identify relevant precedents,
+
+286
+00:14:13,400 --> 00:14:16,255
+理解不同案例之间的关系
+understand how different cases relate to each other,
+
+287
+00:14:16,255 --> 00:14:19,330
+综合多个来源的法律原则
+synthesize legal principles across multiple sources,
+
+288
+00:14:19,330 --> 00:14:21,970
+构建逻辑上合理的论证
+and construct logically sound arguments.
+
+289
+00:14:21,970 --> 00:14:27,110
+这些多步骤推理任务证明了作品尽管成本更高仍有价值
+These multi-step reasoning tasks justify opus despite higher cost,
+
+290
+00:14:27,110 --> 00:14:31,320
+因为法律推理中的错误会带来重大后果
+because errors in legal reasoning carry significant consequences.
+
+291
+00:14:31,320 --> 00:14:36,420
+问题三，客户支持聊天机器人需要亚秒级响应时间
+Question three, a customer support chatbot needs sub-second response times.
+
+292
+00:14:36,420 --> 00:14:42,220
+初步分类确定问题是否由常见问题解答（FAQ）回答或需要人工处理
+Initial triage determines if the question is answered by the FAQ or requires a human
+
+293
+00:14:42,220 --> 00:14:42,940
+代理人
+agent.
+
+294
+00:14:42,940 --> 00:14:43,940
+哪个型号？
+Which model?
+
+295
+00:14:43,940 --> 00:14:44,750
+返回结果
+Answer.
+
+296
+00:14:44,750 --> 00:14:45,540
+俳句
+Haiku.
+
+297
+00:14:45,540 --> 00:14:47,530
+简单分类任务
+Simple classification task,
+
+298
+00:14:47,530 --> 00:14:50,340
+延迟关键，规模上的成本很重要
+latency critical, cost matters at scale.
+
+299
+00:14:50,340 --> 00:14:52,970
+Opus将会太慢且昂贵
+Opus will be too slow and expensive.
+
+300
+00:14:52,970 --> 00:14:54,285
+十四行诗是可以接受的
+Sonnet is acceptable,
+
+301
+00:14:54,285 --> 00:14:56,230
+但是俳句是最优的
+but Haiku is optimal.
+
+302
+00:14:56,230 --> 00:14:57,525
+常见错误
+Common mistake.
+
+303
+00:14:57,525 --> 00:15:02,840
+选择十四行诗作为更安全的平衡选项，尽管俳句显然符合要求
+Choosing Sonnet as safer balanced option when Haiku clearly fits the requirements.
+
+304
+00:15:02,840 --> 00:15:07,260
+分级分类代表了理想的小诗用例
+Triage classification represents an ideal haiku use case,
+
+305
+00:15:07,260 --> 00:15:10,375
+明确具有清晰决策标准的任务
+well-defined task with clear decision criteria,
+
+306
+00:15:10,375 --> 00:15:13,140
+速度要求，淘汰了较慢的型号
+speed requirement that eliminates slower models,
+
+307
+00:15:13,140 --> 00:15:16,180
+并且在高容量情况下，成本差异会累积
+and high volume where cost differences compound.
+
+308
+00:15:16,180 --> 00:15:18,130
+这个问题本质上是在询问
+The question essentially asks,
+
+309
+00:15:18,130 --> 00:15:20,555
+这个常见问题解答能回答这个问题吗？
+can this FAQ answer the question,
+
+310
+00:15:20,555 --> 00:15:23,030
+不需要复杂推理的
+which doesn't require sophisticated reasoning?
+
+311
+00:15:23,030 --> 00:15:27,765
+第四题，一个系统每天处理一百万个请求
+Question four, a system processes one million daily requests.
+
+312
+00:15:27,765 --> 00:15:31,460
+70%是简单的，25%是中等的
+70% are simple, 25% are moderate,
+
+313
+00:15:31,460 --> 00:15:33,745
+5%是复杂的
+5% are complex.
+
+314
+00:15:33,745 --> 00:15:37,505
+哪种架构在保持质量的同时最小化成本？
+Which architecture minimizes cost while maintaining quality?
+
+315
+00:15:37,505 --> 00:15:38,735
+答案选项
+Answer options.
+
+316
+00:15:38,735 --> 00:15:42,735
+将所有请求路由到sonnet以确保一致的质量
+A, route all requests to sonnet for consistent quality.
+
+317
+00:15:42,735 --> 00:15:45,270
+B，用俳句表达简洁
+B, use haiku for simple,
+
+318
+00:15:45,270 --> 00:15:48,020
+十四行诗为适度，复调作品为复杂
+sonnet for moderate, opus for complex.
+
+319
+00:15:48,020 --> 00:15:51,660
+C语言，使用opus确保最高质量
+C, use opus for all to ensure highest quality.
+
+320
+00:15:51,660 --> 00:15:55,270
+D，随机分配到所有三个模型中
+D, randomly distribute across all three models.
+
+321
+00:15:55,270 --> 00:16:01,380
+答案，B，这种方法通过使用每个复杂度层级的最低成本模型来优化成本
+Answer, B, this optimizes cost by using the cheapest model for each complexity tier.
+
+322
+00:16:01,380 --> 00:16:02,840
+为什么不选A？
+Why not A?
+
+323
+00:16:02,840 --> 00:16:06,485
+十四行诗比俳句在简单请求上更贵
+Sonnet is more expensive than Haiku for simple requests.
+
+324
+00:16:06,485 --> 00:16:07,735
+为什么不是C？
+Why not C?
+
+325
+00:16:07,735 --> 00:16:11,035
+Opuson的简单任务浪费了20倍的成本
+Opuson's simple tasks waste 20 times the cost.
+
+326
+00:16:11,035 --> 00:16:12,195
+为什么不是D？
+Why not D?
+
+327
+00:16:12,195 --> 00:16:14,895
+随机路由忽略任务要求
+Random routing ignores task requirements.
+
+328
+00:16:14,895 --> 00:16:17,120
+让我们计算一下成本差异
+Let's calculate the cost difference.
+
+329
+00:16:17,120 --> 00:16:20,315
+1百万请求中有70%为简单请求
+For 1 million requests with 70% simple.
+
+330
+00:16:20,315 --> 00:16:23,455
+用Sonnet做所有事情与分层路由相比
+Using Sonnet for everything versus tiered routing.
+
+331
+00:16:23,455 --> 00:16:26,985
+十四行诗每百万代币大约花费3美元
+Sonnet costs roughly $3 per million tokens.
+
+332
+00:16:26,985 --> 00:16:30,420
+分层路由使用Haiku为700,000
+Tiered routing uses Haiku for 700,000
+
+333
+00:16:30,420 --> 00:16:31,455
+请求25次
+requests at 25.
+
+334
+00:16:31,455 --> 00:16:34,810
+为250,000美元的3,000首十四行诗
+Sonnet for $250,000 at $3,
+
+335
+00:16:34,810 --> 00:16:37,690
+以15万美元的价格出售Opus，总价为50,000美元
+and Opus for $50,000 at $15.
+
+336
+00:16:37,690 --> 00:16:40,850
+假设每次请求1000个令牌
+Assuming $1,000 tokens per request,
+
+337
+00:16:40,850 --> 00:16:46,040
+那是所有Sonnet的总价，而大约是1,175美元
+that's $3,000 for all Sonnet versus approximately $1,175
+
+338
+00:16:46,040 --> 00:16:51,670
+为分层路由，节省60%的同时保持每层的适当质量
+for tiered routing, saving 60% while maintaining appropriate quality for each tier.
+
+339
+00:16:51,670 --> 00:16:52,985
+问题5
+Question 5.
+
+340
+00:16:52,985 --> 00:16:58,200
+您需要可重现的输出，以进行一项比较六种模型响应的科学研究的实验
+You need reproducible outputs for a scientific study comparing model responses over six
+
+341
+00:16:58,200 --> 00:16:58,715
+月份
+months.
+
+342
+00:16:58,715 --> 00:17:00,080
+哪个型号规格？
+Which model specification?
+
+343
+00:17:00,080 --> 00:17:04,450
+返回答案，使用类似于Claude 3的模型固定
+answer, use model pinning like Claude 3,
+
+344
+00:17:04,450 --> 00:17:09,090
+十四行诗，20240-229，非最新化名
+Sonnet, 20240-229, not the latest alias.
+
+345
+00:17:09,090 --> 00:17:13,095
+这确保了在您的研究期间模型不会发生变化
+This ensures the model doesn't change during your study period.
+
+346
+00:17:13,095 --> 00:17:17,315
+常见错误，使用最新别名获取最佳版本
+Common mistake, using latest alias to get the best version.
+
+347
+00:17:17,315 --> 00:17:20,430
+为了可重复性，需要固定
+For reproducibility, pinning is required.
+
+348
+00:17:20,430 --> 00:17:25,440
+科学可重复性要求其他研究人员能够复制您精确的
+Scientific reproducibility demands that other researchers can replicate your exact
+
+349
+00:17:25,440 --> 00:17:27,130
+实验条件
+experimental conditions.
+
+350
+00:17:27,130 --> 00:17:29,490
+如果您使用Claude发表一项研究
+If you publish a study using Claude,
+
+351
+00:17:29,490 --> 00:17:31,895
+三月最新的三首十四行诗
+three Sonnet, latest in March,
+
+352
+00:17:31,895 --> 00:17:36,165
+另一位研究人员在9月份使用相同的别名尝试进行复制
+and another researcher attempts replication in September using the same alias,
+
+353
+00:17:36,165 --> 00:17:37,615
+但不同的型号版本
+but a different model version,
+
+354
+00:17:37,615 --> 00:17:39,835
+他们实际上并没有复制你的研究
+they're not actually replicating your study.
+
+355
+00:17:39,835 --> 00:17:44,870
+模型固定确保您的方法定期可复制
+Model pinning ensures your methodology remains replicable indefinitely.
+
+356
+00:17:44,870 --> 00:17:46,140
+章节摘要
+Chapter summary.
+
+357
+00:17:46,140 --> 00:17:47,355
+三种型号
+Three models.
+
+358
+00:17:47,355 --> 00:17:49,295
+复杂推理之作品
+Opus for complex reasoning,
+
+359
+00:17:49,295 --> 00:17:51,275
+最高成本，延迟
+highest cost, and latency.
+
+360
+00:17:51,275 --> 00:17:53,275
+平衡生产使用的十四行诗
+Sonet for balanced production use,
+
+361
+00:17:53,275 --> 00:17:55,330
+中端成本，速度
+mid-tier cost, and speed.
+
+362
+00:17:55,330 --> 00:17:57,580
+Hiku用于简单任务
+Hiku for simple tasks,
+
+363
+00:17:57,580 --> 00:17:59,010
+最快且最便宜
+fastest and cheapest.
+
+364
+00:17:59,010 --> 00:18:01,800
+所有三个都支持200K上下文
+All three support 200K context.
+
+365
+00:18:01,800 --> 00:18:03,030
+路由模式
+Routing patterns.
+
+366
+00:18:03,030 --> 00:18:05,090
+便宜型号先，然后逐步升级
+Cheap model first with escalation,
+
+367
+00:18:05,090 --> 00:18:08,495
+级联回退，基于分类的路由
+cascading fallback, classification-based routing,
+
+368
+00:18:08,495 --> 00:18:12,405
+成本工程，80%请求使用Haiku
+cost engineering, use Haiku for 80% of requests,
+
+369
+00:18:12,405 --> 00:18:15,420
+为5%的关键任务预留Opus
+reserve Opus for 5% critical tasks,
+
+370
+00:18:15,420 --> 00:18:18,000
+模型固定以提高可重复性
+model pinning for reproducibility,
+
+371
+00:18:18,000 --> 00:18:20,910
+最新持续改进的别称
+latest alias for continuous improvement,
+
+372
+00:18:20,910 --> 00:18:23,320
+考试测试基于场景的选择
+exam test scenario-based selection,
+
+373
+00:18:23,320 --> 00:18:26,025
+匹配模型层级与任务复杂度
+match model tier to task complexity,
+
+374
+00:18:26,025 --> 00:18:27,340
+延迟要求
+latency requirements,
+
+375
+00:18:27,340 --> 00:18:28,765
+并且成本限制
+and cost constraints.
+
+376
+00:18:28,765 --> 00:18:34,000
+所有模型选择决策的根本原则是匹配能力
+The fundamental principle underlying all model selection decisions is matching capability
+
+377
+00:18:34,000 --> 00:18:35,410
+满足要求
+to requirement.
+
+378
+00:18:35,410 --> 00:18:38,500
+过度配置能力会浪费金钱
+Over-provisioning capability waste money.
+
+379
+00:18:38,500 --> 00:18:41,170
+供应不足可能导致质量故障
+Under-provisioning risks quality failures.
+
+380
+00:18:41,170 --> 00:18:46,000
+有效的模型选择需要分析每个用例的三个维度：
+Effective model selection requires analyzing each use case across the three dimensions of
+
+381
+00:18:46,000 --> 00:18:48,750
+质量、延迟和成本
+quality, latency, and cost,
+
+382
+00:18:48,750 --> 00:18:53,020
+然后选择满足要求且资源消耗最少的层级
+then choosing the tier that satisfies requirements with minimal resource expenditure.
+
+383
+00:18:53,020 --> 00:18:54,345
+常见错误
+Common mistakes.
+
+384
+00:18:54,345 --> 00:18:56,995
+使用Opus进行简单任务
+Using Opus for simple tasks,
+
+385
+00:18:56,995 --> 00:18:59,335
+假设俳句语境有限
+assuming Haiku has limited context,
+
+386
+00:18:59,335 --> 00:19:03,380
+基于输入大小而非任务复杂度选择模型
+choosing models based on input size instead of task complexity.
+
+387
+00:19:03,380 --> 00:19:07,800
+下一章节将介绍用于优化模型输出的提示工程技术
+Next chapter covers prompt engineering techniques for optimizing model outputs.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCDV-F Lesson 04 | Caching & Token Optimization</title>
+  <style>
+    :root{--bg:#08111f;--panel:#101d31;--panel2:#14253d;--ink:#edf3ff;--muted:#9aabc7;--line:#2a405e;--cyan:#6ee7f5;--violet:#a78bfa;--green:#7ce7b4;--yellow:#f7d774;--red:#ff9aa8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 80% 0,#294b7b 0,transparent 34rem),radial-gradient(circle at 0 30%,#33235d 0,transparent 30rem),var(--bg);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(1050px,calc(100% - 32px));margin:auto}a{color:var(--cyan)}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.brand{font-weight:800;letter-spacing:.05em}.back{color:var(--muted);font-size:14px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{font-size:clamp(42px,8vw,76px);line-height:1;letter-spacing:-.06em;margin:12px 0 20px}h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:0 0 12px}h3{font-size:21px;margin:0 0 8px}.lead{font-size:20px;color:#cbd7ea;max-width:780px}.cn{color:#c5d1e4;font-size:.94em}.hero{padding:55px 0 42px}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:13px;background:#0e1b2e}
+    section{padding:38px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:linear-gradient(145deg,#172a45dd,#0d192bdd);border:1px solid var(--line);border-radius:20px;padding:23px}.wide{grid-column:1/-1}.card p,.card li{color:var(--muted)}.card strong{color:var(--ink)}.card ul{padding-left:23px}.callout{border-left:3px solid var(--cyan);padding:13px 17px;background:#12263c;border-radius:0 12px 12px 0;color:#dbe8fa}.warn{border-left-color:var(--yellow)}.danger{border-left-color:var(--red)}
+    pre{overflow:auto;background:#07101d;border:1px solid #263c58;border-radius:13px;padding:17px;color:#b9d7ff;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.cyan{color:var(--cyan)}.violet{color:var(--violet)}.green{color:var(--green)}.yellow{color:var(--yellow)}
+    table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-size:13px}td{color:var(--muted)}
+    .formula{font:800 22px/1.3 ui-monospace,monospace;color:var(--green);text-align:center;padding:20px;background:#081a25;border-radius:14px}.quiz{margin-top:10px}.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#0c192b}.q label{display:block;padding:7px;color:var(--muted);cursor:pointer}.q label:hover{color:var(--ink)}button{border:0;border-radius:11px;padding:11px 16px;background:var(--cyan);color:#08111f;font-weight:800;cursor:pointer}.score{font-size:36px;color:var(--cyan);font-weight:900;margin-top:12px}footer{padding:42px 0 65px;color:var(--muted);border-top:1px solid var(--line)}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{gap:15px;align-items:flex-start;flex-direction:column}h1{font-size:50px}.wrap{width:min(100% - 22px,1050px)}}
+  </style>
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="exam-guide.html">CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</a><a class="back" href="exam-guide.html">← Back to all lessons</a></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Lesson 04 · Token optimization</div>
+      <h1>Cache the stable. Trim the noise.</h1>
+      <p class="lead">Caching is not just a speed trick. It is a design decision about what can be reused, when it becomes stale, and who is allowed to receive it.</p>
+      <p class="cn">Caching 不只是加速技巧，也涉及成本、資料新鮮度、版本控制和資料安全。</p>
+      <div class="hero-meta"><span class="pill">Prompt caching</span><span class="pill">Batching</span><span class="pill">Context trimming</span><span class="pill">Exam traps</span></div>
+    </section>
+
+    <section><div class="eyebrow">01 / The mental model</div><h2>What is caching?</h2>
+      <div class="grid"><article class="card wide"><p><strong>English:</strong> Caching stores reusable information so the application does not need to process or send the same information repeatedly.</p><p class="cn">把可以重複使用的內容暫存起來，下一次直接重用，不必重新處理。</p><div class="formula">CACHE = Stable + Reused + Versioned + Safe</div></article>
+        <article class="card"><h3>Why cache?</h3><ul><li><strong>Lower cost:</strong> reduce repeated input processing.</li><li><strong>Lower latency:</strong> avoid reprocessing a large prefix.</li><li><strong>Consistency:</strong> reuse the same policy and tool instructions.</li></ul></article>
+        <article class="card"><h3>First exam question</h3><p>Is the content stable? Is it reused often? Can you detect when it changes? Could it expose private data?</p><p class="cn">穩定、常重用、可判斷變更、而且安全，才適合 cache。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">02 / Do not confuse them</div><h2>Four kinds of cache</h2>
+      <div class="grid"><article class="card"><h3>Prompt cache</h3><p>Platform-level reuse of a stable prompt prefix: system instructions, tools, documents, and examples.</p><p class="cn">重用 prompt 前面穩定的部分。</p></article>
+        <article class="card"><h3>Application cache</h3><p>Your Python application stores a result, parsed test case, or API response under a cache key.</p><p class="cn">由自己的程式控制，最需要注意 key 和權限。</p></article>
+        <article class="card"><h3>HTTP cache</h3><p>Browser, CDN, proxy, or server reuses a network response. GET is usually safer to cache than state-changing requests.</p><p class="cn">GET 通常適合 cache；POST 等改狀態請求要小心。</p></article>
+        <article class="card"><h3>Semantic cache</h3><p>Embeddings or similarity search reuse an answer for a meaningfully similar question, not only an identical string.</p><p class="cn">語意相似不代表資料一定可以共用，私人和即時資料不要盲目 cache。</p></article>
+      </div>
+      <table><thead><tr><th>Concept</th><th>Main benefit</th><th>Exam distinction</th></tr></thead><tbody>
+        <tr><td>Prompt caching</td><td>Reuse a long stable prefix</td><td>Same prefix, different dynamic suffix</td></tr><tr><td>Batching</td><td>Process many independent jobs</td><td>Groups work; it does not reuse the same input</td></tr><tr><td>Context trimming</td><td>Remove irrelevant history</td><td>Reduces prompt size before sending</td></tr><tr><td>Summarization</td><td>Compress conversation</td><td>May lose details; validate what matters</td></tr>
+      </tbody></table>
+    </section>
+
+    <section><div class="eyebrow">03 / Claude prompt caching</div><h2>Static first, dynamic last</h2>
+      <div class="grid"><article class="card wide"><pre><span class="violet">[Cached prefix]</span>
+  System instructions
+  Tool definitions
+  Company policy
+  API documentation
+  Few-shot examples
+
+<span class="cyan">[Dynamic suffix]</span>
+  Current user requirement
+  Current test result</pre><p class="cn">Prompt cache 通常依賴穩定的 prefix，所以固定內容放前面、每次變動的問題放後面。</p></article>
+        <article class="card"><h3>Cache write</h3><p>The first request creates the cached prefix. It may report cache creation input tokens.</p><p class="cn">第一次可能要建立 cache，未必最便宜。</p></article>
+        <article class="card"><h3>Cache read</h3><p>Later requests reuse the prefix. Usage may report cache read input tokens.</p><p class="cn">後續讀取 cache，通常能降低重複處理成本和延遲。</p></article>
+        <article class="card"><h3>Cache lifetime</h3><p>Prompt caches can be ephemeral. Expiration is normal, not a fatal error.</p><p class="cn">Cache 過期後重新建立即可，不能假設永久存在。</p></article>
+        <article class="card"><h3>Cache breakpoint</h3><p>Use the API's cache-control mechanism to mark the stable prefix as reusable.</p><p class="cn">用 cache control 指出哪一段可以重用；實際 SDK 語法依版本確認。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">04 / Invalidation</div><h2>Freshness beats a stale answer</h2>
+      <div class="grid"><article class="card"><h3>Time-based expiration</h3><p>Use a TTL such as five minutes for data that can become stale quickly.</p></article>
+        <article class="card"><h3>Version-based key</h3><pre>policy:v1
+policy:v2</pre><p>When the policy changes, change the version.</p></article>
+        <article class="card"><h3>Content hash</h3><p>Hash the document content. A changed document produces a new cache identity.</p></article>
+        <article class="card"><h3>Event or manual invalidation</h3><p>Delete related cache entries when the source database or administrator updates the data.</p></article>
+        <article class="card wide callout warn"><strong>Exam scenario:</strong> A 50,000-token API document changes once per day and is reused for thousands of questions. Cache the stable document prefix, put each user question after it, and invalidate or version the cache when the document changes.<br><span class="cn">文件很長但一天只改一次，適合 cache；使用者問題不要放進固定 cache。</span></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">05 / Security</div><h2>A cache key is a security boundary</h2>
+      <div class="grid"><article class="card wide callout danger"><strong>Danger:</strong> If the cache key contains only the question text, User B may receive User A's private answer.<br><span class="cn">Cache key 不完整，可能造成跨使用者資料外洩。</span></article>
+        <article class="card"><h3>Include relevant identity</h3><pre>user_id
+tenant_id
+permission_level
+model
+prompt_version
+document_version
+locale
+question</pre></article>
+        <article class="card"><h3>Do not cache blindly</h3><ul><li>Account balances</li><li>Private medical information</li><li>One-time secrets</li><li>Security decisions</li><li>Real-time inventory</li></ul></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">06 / Connect it to the agent</div><h2>Where Lesson 4 appears in the code</h2>
+      <div class="grid"><article class="card"><h3><code>qa_agent/claude_client.py</code></h3><p>Controls model selection, `max_tokens`, system instructions, messages, and token usage.</p><pre>response = client.messages.create(
+    model=model,
+    max_tokens=4096,
+    system=system_prompt,
+    messages=messages,
+)</pre></article>
+        <article class="card"><h3><code>qa_agent/prompts.py</code></h3><p>Contains stable system instructions and output rules. A future prompt-cache design would keep these before the dynamic requirement.</p></article>
+        <article class="card"><h3><code>qa_agent/schemas.py</code></h3><p>Structured output prevents long, ambiguous explanations. Claude returns validated test-case data instead.</p></article>
+        <article class="card"><h3><code>qa_agent/report.py</code></h3><p>Reports keep bounded response previews and token usage rather than storing unlimited content.</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">07 / Exam checkpoint</div><h2>Common wrong answers</h2>
+      <div class="grid"><article class="card"><h3>“Set temperature to zero to enable caching.”</h3><p class="cn">錯。Temperature 影響隨機性，不會建立 prompt cache。</p></article>
+        <article class="card"><h3>“Cache every response forever.”</h3><p class="cn">錯。資料會過期、權限會改變，也可能造成私人資料外洩。</p></article>
+        <article class="card"><h3>“Use batching because the same document is reused.”</h3><p class="cn">錯。重複使用是 caching；批次是把多個獨立工作一起處理。</p></article>
+        <article class="card"><h3>“Caching replaces security guards.”</h3><p class="cn">錯。Cache 不會驗證 URL、阻止 injection 或批准 state-changing request。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">08 / Practice</div><h2>Mini quiz</h2>
+      <form id="quiz" class="card">
+        <div class="q"><b>1. A 20,000-token policy is reused across thousands of requests. What is the best first idea?</b><p class="cn">固定政策文件重複使用，應考慮什麼？</p><label><input type="radio" name="q1" value="a"> Prompt caching</label><label><input type="radio" name="q1" value="b"> Increase temperature</label><label><input type="radio" name="q1" value="c"> Remove validation</label></div>
+        <div class="q"><b>2. Where should the changing user question go?</b><p class="cn">每次改變的使用者問題應放哪裡？</p><label><input type="radio" name="q2" value="a"> Before the stable prefix</label><label><input type="radio" name="q2" value="b"> After the cached prefix</label><label><input type="radio" name="q2" value="c"> Inside a permanent global cache</label></div>
+        <div class="q"><b>3. What is a safe cache-key concern?</b><p class="cn">安全的 cache key 要考慮什麼？</p><label><input type="radio" name="q3" value="a"> User identity and permission context</label><label><input type="radio" name="q3" value="b"> Only the question text</label><label><input type="radio" name="q3" value="c"> Random temperature</label></div>
+        <button type="submit">Check answers</button><div id="result" class="score" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="exam-guide.html">← Return to the CCDV-F Exam Studio</a><br><span>Anthropic Claude Certified Developer – Foundations (CCDV-F) · Lesson 04 · English first, 中文輔助</span></div></footer>
+  <script>
+    document.getElementById("quiz").addEventListener("submit", e => {
+      e.preventDefault(); const d = new FormData(e.target), answers = ["a","b","a"];
+      const score = answers.filter((a,i) => d.get("q"+(i+1)) === a).length;
+      document.getElementById("result").textContent = `${score}/3`;
+    });
+  </script>
+</body>
+</html>

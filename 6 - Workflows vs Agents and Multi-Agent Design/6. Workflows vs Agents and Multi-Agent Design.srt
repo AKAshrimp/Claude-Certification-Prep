@@ -1,0 +1,2469 @@
+1
+00:00:00,000 --> 00:00:04,460
+考试测试你选择工作流程和代理的能力
+The exam tests your ability to choose between workflows and agents.
+
+2
+00:00:04,460 --> 00:00:05,550
+这里是规则
+Here's the rule.
+
+3
+00:00:05,550 --> 00:00:07,970
+如果您能绘制带有固定箭头的流程图
+If you can draw a flow chart with fixed arrows,
+
+4
+00:00:07,970 --> 00:00:09,075
+构建工作流程
+build a workflow.
+
+5
+00:00:09,075 --> 00:00:12,905
+如果系统需要根据所学内容决定下一步要做什么
+If the system needs to decide what to do next based on what it learns,
+
+6
+00:00:12,905 --> 00:00:13,885
+构建一个代理
+build an agent.
+
+7
+00:00:13,885 --> 00:00:15,320
+工作流程定义
+Workflow definition.
+
+8
+00:00:15,320 --> 00:00:19,460
+一个固定步骤序列，其中每个步骤的输出作为下一个步骤的输入
+A fixed sequence of steps where each step's output feeds the next step.
+
+9
+00:00:19,460 --> 00:00:20,765
+无决策
+No decision making.
+
+10
+00:00:20,765 --> 00:00:22,100
+无工具选择
+No tool selection.
+
+11
+00:00:22,100 --> 00:00:23,725
+仅执行第一步
+Just execute step one,
+
+12
+00:00:23,725 --> 00:00:25,800
+第二步，第三步
+step two, step three.
+
+13
+00:00:25,800 --> 00:00:26,880
+示例
+Example.
+
+14
+00:00:26,880 --> 00:00:28,160
+ETL管道
+An ETL pipeline.
+
+15
+00:00:28,160 --> 00:00:30,550
+从数据库中提取数据
+extract data from database,
+
+16
+00:00:30,550 --> 00:00:32,680
+将其按照预定义的规则转换
+transform it with predefined rules,
+
+17
+00:00:32,680 --> 00:00:34,505
+加载到数据仓库中
+loaded into a data warehouse.
+
+18
+00:00:34,505 --> 00:00:35,945
+每次都采取相同的步骤
+Same steps every time.
+
+19
+00:00:35,945 --> 00:00:39,190
+该考试称之为确定性执行
+The exam calls this deterministic execution.
+
+20
+00:00:39,190 --> 00:00:40,595
+代理商定义
+Agent definition.
+
+21
+00:00:40,595 --> 00:00:45,140
+自主决策系统，根据任务动态选择工具
+Autonomous decision-making system that selects tools dynamically based on the task and
+
+22
+00:00:45,140 --> 00:00:46,095
+上下文
+context.
+
+23
+00:00:46,095 --> 00:00:47,190
+示例
+Example.
+
+24
+00:00:47,190 --> 00:00:48,915
+客户支持助理
+A customer support assistant.
+
+25
+00:00:48,915 --> 00:00:50,410
+用户提出问题
+User asks a question.
+
+26
+00:00:50,410 --> 00:00:53,450
+代理决定，我需要搜索知识库吗？
+Agent decides, do I need to search the knowledge base?
+
+27
+00:00:53,450 --> 00:00:54,820
+查看订单状态？
+Check order status?
+
+28
+00:00:54,820 --> 00:00:56,035
+升级为人？
+Escalate to human?
+
+29
+00:00:56,035 --> 00:00:58,155
+每段对话路径都会变化
+The path changes every conversation.
+
+30
+00:00:58,155 --> 00:01:02,165
+考试称之为动态工具编排
+The exam calls this dynamic tool orchestration.
+
+31
+00:01:02,165 --> 00:01:03,265
+考试笔记
+Exam note.
+
+32
+00:01:03,265 --> 00:01:05,840
+考试给出一个场景并要求你
+The exam gives you a scenario and asks,
+
+33
+00:01:05,840 --> 00:01:08,480
+这应该是一个工作流程还是代理？
+should this be a workflow or an agent?
+
+34
+00:01:08,480 --> 00:01:13,105
+60%的学生选择代理，因为它听起来更复杂
+60% of students choose agent because it sounds more sophisticated.
+
+35
+00:01:13,105 --> 00:01:13,855
+错误
+Wrong.
+
+36
+00:01:13,855 --> 00:01:17,315
+工作流程是当过程可预测时的正确答案
+Workflow is the correct answer when the process is predictable.
+
+37
+00:01:17,315 --> 00:01:19,755
+决策因素，考试测试的内容
+Decision factors the exam tests.
+
+38
+00:01:19,755 --> 00:01:20,850
+可预测性
+Predictability.
+
+39
+00:01:20,850 --> 00:01:23,525
+如果您在运行前知道确切步骤
+If you know the exact steps before runtime,
+
+40
+00:01:23,525 --> 00:01:24,405
+工作流程
+workflow.
+
+41
+00:01:24,405 --> 00:01:28,050
+如果步骤依赖于中间结果或用户输入
+If the steps depend on intermediate results or user input,
+
+42
+00:01:28,050 --> 00:01:29,090
+代理人
+agent.
+
+43
+00:01:29,090 --> 00:01:29,995
+复杂性
+Complexity.
+
+44
+00:01:29,995 --> 00:01:33,710
+工作流程通过分支和循环处理复杂逻辑
+Workflows handle complex logic through branching and loops.
+
+45
+00:01:33,710 --> 00:01:37,240
+代理人通过推理处理复杂的决策
+Agents handle complex decision making through reasoning.
+
+46
+00:01:37,240 --> 00:01:37,950
+费用
+Cost.
+
+47
+00:01:37,950 --> 00:01:39,600
+工作流程成本更低
+Workflows cost less.
+
+48
+00:01:39,600 --> 00:01:41,895
+您支付您定义的LLM通话费用
+You pay for the LLM calls you define.
+
+49
+00:01:41,895 --> 00:01:43,195
+代理商成本更高
+Agents cost more.
+
+50
+00:01:43,195 --> 00:01:48,720
+您为推理令牌付费，同时代理在探索过程中可能还会调用许多工具
+You pay for reasoning tokens plus potentially many tool calls as the agent explore
+
+51
+00:01:48,720 --> 00:01:49,720
+解决方案
+solutions.
+
+52
+00:01:49,720 --> 00:01:51,060
+调试需求
+Debuging needs.
+
+53
+00:01:51,060 --> 00:01:53,145
+工作流程更容易调试
+Workflows are easier to debug.
+
+54
+00:01:53,145 --> 00:01:54,840
+每一步都很明确
+Each step is explicit.
+
+55
+00:01:54,840 --> 00:01:58,200
+您可以在每个阶段记录输入和输出
+You can log inputs and outputs at every stage.
+
+56
+00:01:58,200 --> 00:01:59,445
+代理人更难
+Agents are harder.
+
+57
+00:01:59,445 --> 00:02:01,575
+决策路径不透明
+The decision path is opaque.
+
+58
+00:02:01,575 --> 00:02:05,760
+需要追踪代理的推理过程，以了解为什么选择特定的
+You need to trace through the agent's reasoning to understand why it chose a particular
+
+59
+00:02:05,760 --> 00:02:06,475
+工具
+tool.
+
+60
+00:02:06,475 --> 00:02:08,320
+这里是考试决策树
+Here's the exam decision tree.
+
+61
+00:02:08,320 --> 00:02:11,625
+第一个问题，你能事先定义所有步骤吗？
+First question, can you define all steps in advance?
+
+62
+00:02:11,625 --> 00:02:12,905
+是表示工作流程
+Yes means workflow.
+
+63
+00:02:12,905 --> 00:02:14,100
+没有意味着代理人
+No means agent.
+
+64
+00:02:14,100 --> 00:02:18,500
+第二个问题，系统是否需要根据所学的内容调整其方法？
+Second question, does the system need to adapt its approach based on what it learns?
+
+65
+00:02:18,500 --> 00:02:20,135
+没有即工作流
+No means workflow.
+
+66
+00:02:20,135 --> 00:02:21,465
+是代表代理商
+Yes means agent.
+
+67
+00:02:21,465 --> 00:02:24,340
+第三个问题，成本是否是一个主要约束？
+Third question, is cost a primary constraint?
+
+68
+00:02:24,340 --> 00:02:28,815
+是的，除非推理真正必要，否则倾向于工作流程
+Yes, leans toward workflow unless the reasoning is truly necessary.
+
+69
+00:02:28,815 --> 00:02:30,085
+常见错误
+Common mistake.
+
+70
+00:02:30,085 --> 00:02:33,985
+学生们在场景中看到API调用，就会联想到代理
+Students see API call in a scenario and think agent.
+
+71
+00:02:33,985 --> 00:02:34,730
+错误
+Wrong.
+
+72
+00:02:34,730 --> 00:02:37,110
+API调用和工作流程也正常工作
+API calls work and workflows too.
+
+73
+00:02:37,110 --> 00:02:40,315
+一个工作流程可以依次调用10个API
+A workflow can call 10 APIs in sequence.
+
+74
+00:02:40,315 --> 00:02:44,260
+这个问题是，系统决定调用哪个API吗？
+The question is, does the system decide which API to call?
+
+75
+00:02:44,260 --> 00:02:46,445
+或者你决定在编写代码时吗？
+Or do you decide when you write the code?
+
+76
+00:02:46,445 --> 00:02:47,790
+考试叫号
+Exam call out.
+
+77
+00:02:47,790 --> 00:02:52,880
+当考试要求系统分析输入并确定适当的行动时
+When the exam says the system must analyze the input and determine the appropriate action.
+
+78
+00:02:52,880 --> 00:02:54,330
+这是代理语言
+That's agent language.
+
+79
+00:02:54,330 --> 00:02:57,915
+当它说通过这五个步骤处理每条记录时
+When it says process each record through these five steps,
+
+80
+00:02:57,915 --> 00:02:59,405
+这是工作流程语言
+that's workflow language.
+
+81
+00:02:59,405 --> 00:03:01,755
+学会识别句式
+Learn to recognize the phrasing.
+
+82
+00:03:01,755 --> 00:03:03,455
+真实考试题型
+Real exam question pattern.
+
+83
+00:03:03,455 --> 00:03:06,150
+一家公司需要处理保险索赔
+A company needs to process insurance claims.
+
+84
+00:03:06,150 --> 00:03:08,825
+每项索赔都经过资格审核
+Each claim goes through eligibility check,
+
+85
+00:03:08,825 --> 00:03:11,265
+欺诈检测，定价计算
+fraud detection, pricing calculation,
+
+86
+00:03:11,265 --> 00:03:12,480
+返回审批流程
+and approval workflow.
+
+87
+00:03:12,480 --> 00:03:14,765
+哪种方法最合适？
+Which approach is most appropriate?
+
+88
+00:03:14,765 --> 00:03:16,510
+回答，工作流程
+Answer, workflow.
+
+89
+00:03:16,510 --> 00:03:17,890
+所有步骤都是预定义的
+All steps are predefined.
+
+90
+00:03:17,890 --> 00:03:20,750
+路径不会根据推理而改变
+The path doesn't change based on reasoning.
+
+91
+00:03:20,750 --> 00:03:26,565
+错误的答案包括使用工具的代理和多代理系统中的监督者
+Wrong answers include agent with tool calling and multi-agent system with supervisor.
+
+92
+00:03:26,565 --> 00:03:29,965
+那些增加了不必要的复杂性和成本
+Those add unnecessary complexity and cost.
+
+93
+00:03:29,965 --> 00:03:33,185
+考试测试三种多智能体模式
+The exam tests three multi-agent patterns.
+
+94
+00:03:33,185 --> 00:03:36,655
+需要识别哪种模式适合给定场景
+You need to identify which pattern fits a given scenario.
+
+95
+00:03:36,655 --> 00:03:38,915
+模式一，主管员工
+Pattern one, supervisor worker.
+
+96
+00:03:38,915 --> 00:03:42,335
+一个代理协调多个代理执行
+One agent coordinates multiple agents execute.
+
+97
+00:03:42,335 --> 00:03:44,415
+主管接收任务
+The supervisor receives the task,
+
+98
+00:03:44,415 --> 00:03:46,035
+将其分解为子任务
+breaks it into subtasks,
+
+99
+00:03:46,035 --> 00:03:48,825
+将每个子任务分配给一个工作代理
+assigns each subtask to a worker agent,
+
+100
+00:03:48,825 --> 00:03:52,000
+收集结果并综合得出最终答案
+collects results, and synthesizes the final answer.
+
+101
+00:03:52,000 --> 00:03:54,580
+思考项目经理和团队成员
+Think project manager and team members.
+
+102
+00:03:54,580 --> 00:03:57,145
+主管代理职责
+Supervisor agent responsibilities.
+
+103
+00:03:57,145 --> 00:03:59,835
+任务分解，工人分配
+Task decomposition, worker assignment,
+
+104
+00:03:59,835 --> 00:04:02,255
+结果汇总，错误处理
+result aggregation, error handling.
+
+105
+00:04:02,255 --> 00:04:04,690
+主管不做事
+The supervisor doesn't do the work.
+
+106
+00:04:04,690 --> 00:04:05,950
+它统筹安排
+It orchestrates.
+
+107
+00:04:05,950 --> 00:04:08,125
+工人代理职责
+Worker agent responsibilities.
+
+108
+00:04:08,125 --> 00:04:10,240
+执行分配的子任务
+Execute assigned subtask,
+
+109
+00:04:10,240 --> 00:04:11,850
+返回结构化结果
+return structured result,
+
+110
+00:04:11,850 --> 00:04:12,985
+报告错误
+report errors.
+
+111
+00:04:12,985 --> 00:04:14,650
+工人是专业人士
+Workers are specialists.
+
+112
+00:04:14,650 --> 00:04:18,245
+每个工人都有特定的工具或专长
+Each worker has specific tools or expertise.
+
+113
+00:04:18,245 --> 00:04:21,300
+监督员员工考试场景
+Exam scenario for supervisor worker.
+
+114
+00:04:21,300 --> 00:04:25,810
+一个系统需要通过审查利润表来分析公司的财务状况
+A system needs to analyze a company's financial health by examining income statement,
+
+115
+00:04:25,810 --> 00:04:29,335
+资产负债表和现金流量表同时
+balance sheet, and cash flow statement simultaneously.
+
+116
+00:04:29,335 --> 00:04:31,105
+三个不同的数据源
+Three different data sources.
+
+117
+00:04:31,105 --> 00:04:33,140
+三种不同的分析方法
+Three different analysis methods.
+
+118
+00:04:33,140 --> 00:04:33,980
+返回结果
+Answer.
+
+119
+00:04:33,980 --> 00:04:35,220
+主管员工
+Supervisor worker.
+
+120
+00:04:35,220 --> 00:04:38,765
+一位主管协调三个工人代理
+One supervisor coordinates three worker agents,
+
+121
+00:04:38,765 --> 00:04:41,465
+逐个分析一份财务报表
+each analyzing one financial statement.
+
+122
+00:04:41,465 --> 00:04:43,175
+模式二，管道
+Pattern two, pipeline.
+
+123
+00:04:43,175 --> 00:04:44,220
+顺序切换
+Sequential handoff.
+
+124
+00:04:44,220 --> 00:04:49,055
+Agent 1处理输入，输出传递给Agent 2
+Agent 1 processes input passes output to Agent 2.
+
+125
+00:04:49,055 --> 00:04:52,320
+代理2处理后将数据传递给代理3
+Agent 2 processes it passes to Agent 3,
+
+126
+00:04:52,320 --> 00:04:53,865
+像一条生产线
+like an assembly line.
+
+127
+00:04:53,865 --> 00:04:57,065
+每个代理都会添加或转换数据
+Each agent adds something or transforms the data.
+
+128
+00:04:57,065 --> 00:04:58,700
+管线特性
+Pipeline characteristics.
+
+129
+00:04:58,700 --> 00:04:59,935
+线性流动
+Linear flow.
+
+130
+00:04:59,935 --> 00:05:02,820
+每个代理都有一个清晰的输入输出合同
+Each agent has a clear input-output contract.
+
+131
+00:05:02,820 --> 00:05:06,645
+步骤N的输出是步骤N+1的输入
+The output of Step N is the input of Step N plus 1.
+
+132
+00:05:06,645 --> 00:05:08,400
+无需协调剂
+No coordination agent needed.
+
+133
+00:05:08,400 --> 00:05:10,510
+每个代理都知道其下一步
+Each agent knows its next step.
+
+134
+00:05:10,510 --> 00:05:12,660
+管道考试场景
+Exam scenario for pipeline.
+
+135
+00:05:12,660 --> 00:05:15,970
+一个系统需要处理客户反馈
+A system needs to process customer feedback.
+
+136
+00:05:15,970 --> 00:05:18,950
+首先，代理提取关键主题
+First, agent extracts key themes.
+
+137
+00:05:18,950 --> 00:05:21,710
+其次，代理商按部门分类
+Second, agent categorizes by department.
+
+138
+00:05:21,710 --> 00:05:24,410
+第三，代理生成响应模板
+Third, agent generates response templates.
+
+139
+00:05:24,410 --> 00:05:27,030
+第四，代理根据紧急程度进行优先排序
+Fourth, agent prioritizes by urgency.
+
+140
+00:05:27,030 --> 00:05:28,620
+回答，管道
+Answer, pipeline.
+
+141
+00:05:28,620 --> 00:05:30,100
+清晰的顺序流程
+Clear sequential flow.
+
+142
+00:05:30,100 --> 00:05:32,520
+每一步都依赖于前一步的输出
+Each step depends on the previous steps output.
+
+143
+00:05:32,520 --> 00:05:33,780
+模式三
+Pattern three.
+
+144
+00:05:33,780 --> 00:05:35,855
+群体或协作
+Swarm or collaborative.
+
+145
+00:05:35,855 --> 00:05:39,470
+多个代理同时处理同一问题
+Multiple agents work on the same problem simultaneously,
+
+146
+00:05:39,470 --> 00:05:42,555
+分享信息和互相借鉴见解
+sharing information and building on each other's insights.
+
+147
+00:05:42,555 --> 00:05:44,545
+没有单独的协调员
+No single coordinator.
+
+148
+00:05:44,545 --> 00:05:46,865
+代理以对等方式进行通信
+Agents communicate peer-to-peer.
+
+149
+00:05:46,865 --> 00:05:48,120
+群体特征
+Swarm characteristics,
+
+150
+00:05:48,120 --> 00:05:50,880
+并行处理，共享上下文
+parallel processing, shared context,
+
+151
+00:05:50,880 --> 00:05:54,085
+应急解决方案，更高的通信开销
+emergent solutions, higher communication overhead.
+
+152
+00:05:54,085 --> 00:05:57,920
+生产中较少见，因为协调复杂
+Less common in production because coordination is complex.
+
+153
+00:05:57,920 --> 00:06:00,210
+群组考试场景
+Exam scenario for swarm.
+
+154
+00:06:00,210 --> 00:06:03,690
+一个系统需要头脑风暴营销活动想法
+A system needs to brainstorm marketing campaign ideas.
+
+155
+00:06:03,690 --> 00:06:06,205
+多个代理生成想法
+Multiple agents generate ideas.
+
+156
+00:06:06,205 --> 00:06:10,510
+互相批评彼此的想法，不断迭代以改进概念
+Critique each other's ideas and iterate to improve concepts.
+
+157
+00:06:10,510 --> 00:06:12,655
+答案，协作或群体
+Answer, collaborative or swarm.
+
+158
+00:06:12,655 --> 00:06:13,340
+模式
+pattern.
+
+159
+00:06:13,340 --> 00:06:16,840
+考试也可以接受多代理头脑风暴
+The exam may also accept multi-agent brainstorming.
+
+160
+00:06:16,840 --> 00:06:21,455
+考试要点，考试重点考察主管、工人和管道
+Exam note, the exam heavily tests supervisor worker and pipeline.
+
+161
+00:06:21,455 --> 00:06:24,765
+蜂群出现在大约5%的问题中
+Swarm appears in maybe 5% of questions.
+
+162
+00:06:24,765 --> 00:06:26,740
+关注前两种模式
+Focus on the first two patterns.
+
+163
+00:06:26,740 --> 00:06:29,165
+决策树用于模式选择
+Decision tree for pattern selection.
+
+164
+00:06:29,165 --> 00:06:31,660
+子任务可以并行运行吗？
+Can sub-tasks run in parallel?
+
+165
+00:06:31,660 --> 00:06:34,460
+是的，他们需要协调？
+Yes, and they need coordination?
+
+166
+00:06:34,460 --> 00:06:35,780
+主管员工
+Supervisor worker.
+
+167
+00:06:35,780 --> 00:06:39,660
+必须按顺序执行子任务，每个任务都依赖于上一个任务的输出吗？
+Must sub-tasks run in sequence where each depends on the previous output?
+
+168
+00:06:39,660 --> 00:06:40,550
+管线
+Pipeline.
+
+169
+00:06:40,550 --> 00:06:42,655
+代理人需要一起迭代吗？
+Do agents need to iterate together?
+
+170
+00:06:42,655 --> 00:06:44,160
+在分摊问题上吗？
+on a share problem?
+
+171
+00:06:44,160 --> 00:06:44,940
+蜂群
+Swarm.
+
+172
+00:06:44,940 --> 00:06:48,460
+子任务是否独立，结果需要汇总？
+Are sub-tasks independent and results need aggregation?
+
+173
+00:06:48,460 --> 00:06:49,765
+主管 工作人员
+Supervisor Worker.
+
+174
+00:06:49,765 --> 00:06:51,035
+常见错误
+Common mistake.
+
+175
+00:06:51,035 --> 00:06:54,220
+使用监督工作员当管道正确时
+Using Supervisor Worker when pipeline is correct.
+
+176
+00:06:54,220 --> 00:06:55,500
+考题
+Exam question.
+
+177
+00:06:55,500 --> 00:06:58,560
+每一步都必须在下一步开始之前完成
+Each step must be completed before the next step begins.
+
+178
+00:06:58,560 --> 00:07:00,225
+步骤不能重叠
+Steps cannot overlap.
+
+179
+00:07:00,225 --> 00:07:02,800
+这是管道，不是监督员工人
+That's Pipeline, not Supervisor Worker.
+
+180
+00:07:02,800 --> 00:07:06,295
+监督员工作允许并行执行
+Supervisor Worker allows parallel execution.
+
+181
+00:07:06,295 --> 00:07:07,835
+另一个常见错误
+Another common mistake.
+
+182
+00:07:07,835 --> 00:07:11,325
+构建一个用于10个独立任务的单一单体代理
+Building a single monolithic agent for 10 independent tasks.
+
+183
+00:07:11,325 --> 00:07:12,510
+错误
+Wrong.
+
+184
+00:07:12,510 --> 00:07:17,995
+考试要求你识别何时在主管下使用多个工作者进行并行处理
+Exam wants you to recognize when to parallelize with multiple workers under a supervisor.
+
+185
+00:07:17,995 --> 00:07:19,375
+考试通知
+Exam call-out.
+
+186
+00:07:19,375 --> 00:07:23,995
+当考试描述独立数据源的并行处理时
+When the exam describes simultaneous processing of independent data sources,
+
+187
+00:07:23,995 --> 00:07:25,510
+思考主管员工
+think supervisor worker.
+
+188
+00:07:25,510 --> 00:07:29,665
+当它描述的是一系列逐层构建的连续转换时
+When it describes sequential transformations where each builds on the previous,
+
+189
+00:07:29,665 --> 00:07:30,845
+思考管道
+think pipeline.
+
+190
+00:07:30,845 --> 00:07:34,895
+当它描述多角度的迭代细化时
+When it describes iterative refinement with multiple perspectives,
+
+191
+00:07:34,895 --> 00:07:36,065
+思考群体
+think swarm.
+
+192
+00:07:36,065 --> 00:07:39,425
+考试测试对框架意识的高层次理解
+The exam tests framework awareness at a high level.
+
+193
+00:07:39,425 --> 00:07:42,645
+您不需要编写Langraph代码或PIDANA-I代码
+You don't need to write Langraph code or PIDANA-I code.
+
+194
+00:07:42,645 --> 00:07:46,010
+你需要了解它们是什么以及何时可能会有人使用它们
+You need to know what they are and when someone might use them.
+
+195
+00:07:46,010 --> 00:07:51,620
+Langraph，基于图的代理编排框架，让您定义代理及其
+Langraph, graph-based agent orchestration framework lets you define agents and their
+
+196
+00:07:51,620 --> 00:07:54,150
+交互作为一个有向图
+interactions as a directed graph.
+
+197
+00:07:54,150 --> 00:07:56,230
+节点是代理或函数
+Nodes are agents or functions.
+
+198
+00:07:56,230 --> 00:07:57,820
+边缘或过渡
+Edges or transitions.
+
+199
+00:07:57,820 --> 00:08:00,950
+支持迭代工作流程的支持周期
+Support cycles for iterative workflows.
+
+200
+00:08:00,950 --> 00:08:04,615
+基于朗昌，提升朗图对考试意识的认知水平
+Built on Langchang, exam awareness level for Langraph.
+
+201
+00:08:04,615 --> 00:08:10,760
+Langraph 允许开发者将复杂的代理工作流程定义为具有循环的图
+Langraph allows developers to define complex agent workflows as graphs with cycles and
+
+202
+00:08:10,760 --> 00:08:11,660
+条件分支
+conditional branching.
+
+203
+00:08:11,660 --> 00:08:13,875
+您可能在问题中看到它
+You might see it in a question like,
+
+204
+00:08:13,875 --> 00:08:19,300
+一个团队希望将他们的多智能体系统以流程图的形式可视化，包含循环和决策
+a team wants to visualize their multi-agent system as a flowchart with loops and decision
+
+205
+00:08:19,300 --> 00:08:20,080
+分数
+points.
+
+206
+00:08:20,080 --> 00:08:22,060
+哪个框架支持这个？
+Which framework supports this?
+
+207
+00:08:22,060 --> 00:08:23,830
+返回，Langraph
+Answer, Langraph.
+
+208
+00:08:23,830 --> 00:08:25,160
+你不会看到的
+You won't see.
+
+209
+00:08:25,160 --> 00:08:27,655
+编写Langraph代码以实现X
+Write Langraph code to implement X.
+
+210
+00:08:27,655 --> 00:08:30,125
+这超出了意识水平
+That's too deep for awareness level.
+
+211
+00:08:30,125 --> 00:08:31,705
+迂腐的人工智能
+Pidantic AI.
+
+212
+00:08:31,705 --> 00:08:36,730
+类型安全的代理框架，使用pidentic模型进行结构化输入和输出
+Type safe agent framework that uses pidentic models for structured inputs and outputs.
+
+213
+00:08:36,730 --> 00:08:40,920
+强调对代理响应的架构验证和类型检查
+Emphasizes schema validation and type checking for agent responses.
+
+214
+00:08:40,920 --> 00:08:44,475
+PIDANA-I的考试意识水平
+Exam awareness level for PIDANA-I.
+
+215
+00:08:44,475 --> 00:08:50,880
+PIDANICI确保代理输出与预期模式匹配，使用pidentic验证
+PIDANICI ensures agent outputs match expected schemas using pidentic validation.
+
+216
+00:08:50,880 --> 00:08:52,200
+考题
+Exam question.
+
+217
+00:08:52,200 --> 00:08:57,510
+一个系统需要严格检查代理输出的类型，以防止下游错误
+A system requires strict type checking for agent outputs to prevent downstream errors.
+
+218
+00:08:57,510 --> 00:08:59,315
+哪个框架提供这个？
+Which framework provides this?
+
+219
+00:08:59,315 --> 00:09:01,120
+返回翻译结果：答案，PIDANICI
+Answer, PIDANICI.
+
+220
+00:09:01,120 --> 00:09:02,460
+你不会看到的
+You won't see.
+
+221
+00:09:02,460 --> 00:09:05,120
+定义一个针对X的PIDANA-I模型
+Define a PIDANA-I model for X.
+
+222
+00:09:05,120 --> 00:09:06,375
+再次，太深奥了
+Again, too deep.
+
+223
+00:09:06,375 --> 00:09:08,580
+其他考试可能会提到的框架
+Other frameworks the exam might mention.
+
+224
+00:09:08,580 --> 00:09:10,635
+微软的Autogen
+Autogen from Microsoft,
+
+225
+00:09:10,635 --> 00:09:12,635
+多智能体对话框架
+multi-agent conversation framework,
+
+226
+00:09:12,635 --> 00:09:15,735
+船员AI，基于角色的多智能体框架
+crew AI, role-based multi-agent framework,
+
+227
+00:09:15,735 --> 00:09:19,050
+拉玛索引代理，数据驱动代理框架
+Lama Index agents, data-focused agent framework.
+
+228
+00:09:19,050 --> 00:09:20,425
+相同意识水平
+Same awareness level.
+
+229
+00:09:20,425 --> 00:09:23,535
+不，它们存在，知道它们的主要用例
+No, they exist, know their primary use case,
+
+230
+00:09:23,535 --> 00:09:25,660
+不需要实现细节
+don't need implementation details.
+
+231
+00:09:25,660 --> 00:09:26,975
+考试策略
+Exam strategy.
+
+232
+00:09:26,975 --> 00:09:30,200
+如果一个问题询问一个框架而你未曾听说过
+If a question asks about a framework and you haven't heard of it,
+
+233
+00:09:30,200 --> 00:09:33,500
+消除答案：你需要在该框架中编写代码才能提出这个要求
+eliminate answers a claim you need to write code in that framework.
+
+234
+00:09:33,500 --> 00:09:36,135
+考察框架意识
+The exam tests framework awareness,
+
+235
+00:09:36,135 --> 00:09:37,380
+不是框架精通
+not framework mastery.
+
+236
+00:09:37,380 --> 00:09:39,700
+人工审核检查点
+Human in the loop checkpoints.
+
+237
+00:09:39,700 --> 00:09:41,400
+关键考试概念
+Critical exam concept.
+
+238
+00:09:41,400 --> 00:09:43,355
+代理可以暂停执行
+Agents can pause execution,
+
+239
+00:09:43,355 --> 00:09:44,965
+请求人工批准
+request human approval,
+
+240
+00:09:44,965 --> 00:09:46,580
+继续并给出反馈
+and resume with feedback.
+
+241
+00:09:46,580 --> 00:09:49,050
+考试测试三种检查点类型
+Three checkpoint types the exam tests.
+
+242
+00:09:49,050 --> 00:09:50,600
+审批检查点
+Approval checkpoint.
+
+243
+00:09:50,600 --> 00:09:52,395
+代理提出一项行动
+Agent proposes an action.
+
+244
+00:09:52,395 --> 00:09:54,480
+等待人类回答是或否
+Waits for human yes or no.
+
+245
+00:09:54,480 --> 00:09:56,730
+仅经批准后支付
+Proceeds only after approval.
+
+246
+00:09:56,730 --> 00:09:57,835
+示例
+Example.
+
+247
+00:09:57,835 --> 00:10:00,250
+代理想向客户发送电子邮件
+Agent wants to send an email to a customer.
+
+248
+00:10:00,250 --> 00:10:01,105
+暂停
+Pause.
+
+249
+00:10:01,105 --> 00:10:02,455
+展示一份草案给人类
+Show draft a human.
+
+250
+00:10:02,455 --> 00:10:03,680
+等待批准
+Wait for approval.
+
+251
+00:10:03,680 --> 00:10:04,365
+发送
+Send.
+
+252
+00:10:04,365 --> 00:10:05,810
+反馈检查点
+Feedback checkpoint.
+
+253
+00:10:05,810 --> 00:10:07,375
+代理商生产中间产品
+Agent produces intermediate.
+
+254
+00:10:07,375 --> 00:10:08,290
+输出
+output.
+
+255
+00:10:08,290 --> 00:10:10,855
+人类提供纠正或指导
+Human provides corrections or guidance.
+
+256
+00:10:10,855 --> 00:10:13,835
+代理整合反馈并继续
+Agent incorporates feedback and continues.
+
+257
+00:10:13,835 --> 00:10:14,950
+示例
+Example.
+
+258
+00:10:14,950 --> 00:10:16,940
+: 代理生成报告大纲
+Agent generates a report outline.
+
+259
+00:10:16,940 --> 00:10:19,755
+人类说，添加一个财务部分
+Human says, add a section on financials.
+
+260
+00:10:19,755 --> 00:10:22,370
+代理更新概要并继续
+Agent updates outline and continues.
+
+261
+00:10:22,370 --> 00:10:24,200
+过度警惕的检查站
+Over-eyed checkpoint.
+
+262
+00:10:24,200 --> 00:10:29,050
+代理遇到超出其置信度或授权级别的状况
+Agent encounters a situation outside its confidence or authorization level.
+
+263
+00:10:29,050 --> 00:10:30,325
+提升人类
+Escalates the human.
+
+264
+00:10:30,325 --> 00:10:33,810
+人类做出决定并告知代理如何进行
+Human makes the decision and tells agent how to proceed.
+
+265
+00:10:33,810 --> 00:10:34,795
+示例
+Example.
+
+266
+00:10:34,795 --> 00:10:38,240
+代理看到一笔10,000美元的退款请求
+Agent sees a refund request for $10,000,
+
+267
+00:10:38,240 --> 00:10:39,980
+超过其批准限制
+exceeds its approval limit,
+
+268
+00:10:39,980 --> 00:10:42,445
+询问人类，人类授权
+asks human, human authorizes,
+
+269
+00:10:42,445 --> 00:10:43,815
+代理处理程序
+agent processes.
+
+270
+00:10:43,815 --> 00:10:45,015
+考试笔记
+Exam note.
+
+271
+00:10:45,015 --> 00:10:49,295
+当场景说明需要经理批准后方可执行时
+When a scenario says requires manager approval before executing,
+
+272
+00:10:49,295 --> 00:10:50,830
+这是一个批准检查点
+that's an approval checkpoint.
+
+273
+00:10:50,830 --> 00:10:55,240
+当提到主题领域专家进行审查并提供更正时
+When it says subject matter expert reviews and provides corrections,
+
+274
+00:10:55,240 --> 00:10:56,890
+这是一个反馈检查点
+that's a feedback checkpoint.
+
+275
+00:10:56,890 --> 00:11:01,060
+当提到需要人工进行最终决策时
+When it says escalates to human for final decision.
+
+276
+00:11:01,060 --> 00:11:02,955
+这是一个覆盖检查点
+That's an override checkpoint.
+
+277
+00:11:02,955 --> 00:11:04,120
+实施
+Implementation.
+
+278
+00:11:04,120 --> 00:11:07,380
+检查点作为代理循环中的暂停来实施
+Checkpoints are implemented as pauses in the agent loop.
+
+279
+00:11:07,380 --> 00:11:09,060
+特工抵达检查站
+Agent reaches checkpoint,
+
+280
+00:11:09,060 --> 00:11:12,565
+序列化状态，将控制权返回给应用程序
+serializes state, returns control to application.
+
+281
+00:11:12,565 --> 00:11:14,870
+应用程序向人类展示用户界面
+Application shows UI to human,
+
+282
+00:11:14,870 --> 00:11:19,235
+人类响应，应用去中心化状态并恢复代理
+human response, application decerealizes state and resumes agent.
+
+283
+00:11:19,235 --> 00:11:20,545
+常见错误
+Common mistake.
+
+284
+00:11:20,545 --> 00:11:23,090
+思考检查点会减慢代理速度
+Thinking checkpoints slow down the agent,
+
+285
+00:11:23,090 --> 00:11:24,375
+应避免这些
+so they should be avoided.
+
+286
+00:11:24,375 --> 00:11:25,130
+错误
+Wrong.
+
+287
+00:11:25,130 --> 00:11:28,405
+返回需要检查点的考试测试场景
+The exam test scenarios where checkpoints are required.
+
+288
+00:11:28,405 --> 00:11:33,455
+医疗诊断系统在提出治疗建议前需要人工审核
+Medical diagnosis system needs human review before treatment recommendation.
+
+289
+00:11:33,455 --> 00:11:37,870
+金融交易系统需要审批大额转账
+Financial transaction system needs approval for large transfers.
+
+290
+00:11:37,870 --> 00:11:41,845
+法律文件系统在提交前需要律师审查
+Legal document system needs attorney review before filing.
+
+291
+00:11:41,845 --> 00:11:45,075
+认识到何时必须进行人工监督
+Recognize when human oversight is mandatory.
+
+292
+00:11:45,075 --> 00:11:46,425
+考试叫号
+Exam call out.
+
+293
+00:11:46,425 --> 00:11:52,500
+考试要求必须确保有人工监管，需要专家验证或受制于
+When the exam says must ensure human oversight requires expert validation or subject to
+
+294
+00:11:52,500 --> 00:11:57,010
+审批流程，正确答案包括人工介入的检查点
+approval workflow, the correct answer includes human-in-the-loop checkpoints.
+
+295
+00:11:57,010 --> 00:12:03,290
+错误答案表明应提高模型置信度阈值或添加更多示例到提示中
+Wrong answers suggest increase model confidence threshold or add more examples to prompt.
+
+296
+00:12:03,290 --> 00:12:05,580
+那些没有提供人工监管
+Those don't provide human oversight.
+
+297
+00:12:05,580 --> 00:12:09,140
+在此处暂停并完成GitHub仓库中的第6个实验
+Pause here and complete Lab 6 in the GitHub repo.
+
+298
+00:12:09,140 --> 00:12:11,295
+实验室大约需要15分钟
+The lab takes about 15 minutes.
+
+299
+00:12:11,295 --> 00:12:13,530
+您将比较两种场景
+You'll compare two scenarios.
+
+300
+00:12:13,530 --> 00:12:17,670
+第一种场景，从三个CSV文件中提取数据
+First scenario, extract data from three CSV files,
+
+301
+00:12:17,670 --> 00:12:20,485
+合并它们，计算摘要统计
+merge them, calculate summary statistics,
+
+302
+00:12:20,485 --> 00:12:22,505
+生成PDF报告
+generate a PDF report.
+
+303
+00:12:22,505 --> 00:12:23,240
+固定步骤
+Fixed steps.
+
+304
+00:12:23,240 --> 00:12:26,320
+您将记录为什么这应该是一个工作流程
+You'll document why this should be a workflow.
+
+305
+00:12:26,320 --> 00:12:28,795
+第二个场景，用户询问
+Second scenario, user asks,
+
+306
+00:12:28,795 --> 00:12:30,680
+帮我规划一次去日本的旅行
+help me plan a trip to Japan.
+
+307
+00:12:30,680 --> 00:12:33,045
+系统需要搜索航班选项
+System needs to search flight options,
+
+308
+00:12:33,045 --> 00:12:34,800
+查询酒店可用性
+check hotel availability,
+
+309
+00:12:34,800 --> 00:12:36,205
+研究景点
+research attractions,
+
+310
+00:12:36,205 --> 00:12:37,805
+考虑用户偏好
+consider user preferences,
+
+311
+00:12:37,805 --> 00:12:39,405
+建议行程
+suggest itinerary.
+
+312
+00:12:39,405 --> 00:12:40,910
+动态决策
+Dynamic decisions.
+
+313
+00:12:40,910 --> 00:12:43,370
+您需要记录为什么这应该是一个代理商
+You'll document why this should be an agent.
+
+314
+00:12:43,370 --> 00:12:46,060
+实验室提供决策矩阵模板
+The lab provides a decision matrix template.
+
+315
+00:12:46,060 --> 00:12:49,345
+对于每种场景，你评估其可预测性
+For each scenario, you evaluate predictability,
+
+316
+00:12:49,345 --> 00:12:52,040
+复杂性、成本和调试需求
+complexity, cost, and debugging needs.
+
+317
+00:12:52,040 --> 00:12:53,930
+您为每个因素打分
+You score each factor.
+
+318
+00:12:53,930 --> 00:12:57,120
+您计算了一个工作流程得分和一个代理得分
+You calculate a workflow score and an agent score.
+
+319
+00:12:57,120 --> 00:12:58,895
+您文档化了您的建议
+You document your recommendation.
+
+320
+00:12:58,895 --> 00:13:00,340
+期望输出
+Expected output.
+
+321
+00:13:00,340 --> 00:13:02,970
+一个包含两个部分的Markdown文件
+A markdown file with two sections.
+
+322
+00:13:02,970 --> 00:13:04,145
+第一章
+Section 1.
+
+323
+00:13:04,145 --> 00:13:08,070
+EDL场景，工作流程得分为85分
+EDL scenario, workflow score of 85,
+
+324
+00:13:08,070 --> 00:13:10,995
+代理商得分30，推荐工作流程
+agent score of 30, recommendation workflow,
+
+325
+00:13:10,995 --> 00:13:13,085
+有三个支持理由
+with three supporting reasons.
+
+326
+00:13:13,085 --> 00:13:14,425
+第二节
+Section 2.
+
+327
+00:13:14,425 --> 00:13:15,930
+旅行规划场景
+Trip planning scenario,
+
+328
+00:13:15,930 --> 00:13:17,810
+工作流程得分20分
+workflow score of 20,
+
+329
+00:13:17,810 --> 00:13:22,630
+代理商得分为90分，推荐该代理商，以下为三个支持理由
+agent score of 90, recommendation agent with three supporting reasons.
+
+330
+00:13:22,630 --> 00:13:24,225
+如果您看到验证错误
+If you see a validation error,
+
+331
+00:13:24,225 --> 00:13:27,390
+检查您是否已填写决策矩阵中的所有字段
+check that you've filled in all fields in the decision matrix.
+
+332
+00:13:27,390 --> 00:13:29,850
+模板使用简单的评分系统
+The template uses a simple scoring system.
+
+333
+00:13:29,850 --> 00:13:33,430
+高可预测性为工作流程增加了20分
+High predictability adds 20 points to workflow.
+
+334
+00:13:33,430 --> 00:13:37,150
+低可预测性为代理增加20分
+Low predictability adds 20 points to agent.
+
+335
+00:13:37,150 --> 00:13:38,780
+一些分数进行比较
+Some of the scores and compare.
+
+336
+00:13:38,780 --> 00:13:41,885
+回来时请确保两个推荐都已记录
+Come back when you have both recommendations documented.
+
+337
+00:13:41,885 --> 00:13:46,705
+这个实验室演示了考试所测试的精确决策过程
+This lab demonstrates the exact decision process the exam tests.
+
+338
+00:13:46,705 --> 00:13:48,115
+考试问题一
+Exam question one.
+
+339
+00:13:48,115 --> 00:13:50,610
+一个系统处理工作申请
+A system processes job applications.
+
+340
+00:13:50,610 --> 00:13:53,390
+每个应用程序都经过简历解析
+Each application goes through resume parsing,
+
+341
+00:13:53,390 --> 00:13:55,665
+技能提取，职位匹配
+skills extraction, job matching,
+
+342
+00:13:55,665 --> 00:13:56,480
+并列排名
+and ranking.
+
+343
+00:13:56,480 --> 00:13:58,940
+所有应用程序都遵循相同的步骤
+All applications follow the same steps.
+
+344
+00:13:58,940 --> 00:14:02,915
+哪种方法在确保可靠性的同时最小化成本
+Which approach minimizes cost while ensuring reliability.
+
+345
+00:14:02,915 --> 00:14:03,935
+选项
+Options.
+
+346
+00:14:03,935 --> 00:14:04,555
+A.
+A.
+
+347
+00:14:04,555 --> 00:14:07,265
+单步骤调用工具的单一代理
+Single agent with tool calling for each step.
+
+348
+00:14:07,265 --> 00:14:07,915
+B.
+B.
+
+349
+00:14:07,915 --> 00:14:12,755
+多智能体系统，由一个协调四个工作智能体的管理者
+Multi-agent system with supervisor coordinating four worker agents.
+
+350
+00:14:12,755 --> 00:14:13,425
+C.
+C.
+
+351
+00:14:13,425 --> 00:14:15,990
+四个连续步骤的工作流程
+Workflow with four sequential steps.
+
+352
+00:14:15,990 --> 00:14:16,885
+D.
+D.
+
+353
+00:14:16,885 --> 00:14:19,615
+Langraf管道带有条件分支
+Langraf pipeline with conditional branching.
+
+354
+00:14:19,615 --> 00:14:20,740
+正确答案
+Correct answer.
+
+355
+00:14:20,740 --> 00:14:21,685
+C.
+C.
+
+356
+00:14:21,685 --> 00:14:23,520
+这是一个固定步骤的过程
+This is a fixed step process.
+
+357
+00:14:23,520 --> 00:14:25,905
+所有应用程序遵循相同的路径
+All applications follow the same path.
+
+358
+00:14:25,905 --> 00:14:27,600
+工作流程最简单
+Workflow is simplest,
+
+359
+00:14:27,600 --> 00:14:29,820
+最便宜，最可靠
+cheapest, and most reliable.
+
+360
+00:14:29,820 --> 00:14:32,580
+每一步都是明确的且可调试的
+Each step is explicit and debuggable.
+
+361
+00:14:32,580 --> 00:14:33,970
+为什么不选A？
+Why not A?
+
+362
+00:14:33,970 --> 00:14:37,605
+单一代理为确定性过程增加了推理成本
+Single agent adds reasoning cost for a deterministic process.
+
+363
+00:14:37,605 --> 00:14:40,315
+代理将推理出要调用哪个工具
+The agent would reason about which tool to call,
+
+364
+00:14:40,315 --> 00:14:42,575
+但序列永远不会改变
+but the sequence never changes.
+
+365
+00:14:42,575 --> 00:14:44,400
+不必要的开销
+Unnecessary overhead.
+
+366
+00:14:44,400 --> 00:14:45,640
+为什么不选B？
+Why not B?
+
+367
+00:14:45,640 --> 00:14:48,025
+多代理系统过于复杂
+Multi-agent system is overkill.
+
+368
+00:14:48,025 --> 00:14:53,705
+为工人代理提供，加上对简单顺序流程的监督协调？
+For worker agents, plus supervisor coordination for a simple sequential process?
+
+369
+00:14:53,705 --> 00:14:55,360
+五倍复杂度
+Five times the complexity,
+
+370
+00:14:55,360 --> 00:14:57,770
+成本更高，更难调试
+higher cost, harder to debug.
+
+371
+00:14:57,770 --> 00:14:58,970
+为什么不是D？
+Why not D?
+
+372
+00:14:58,970 --> 00:15:03,485
+Langraph流水线带有条件分支，表明路径可能不同
+Langraph pipeline with conditional branching suggests the path might vary.
+
+373
+00:15:03,485 --> 00:15:04,715
+但是问题陈述如下
+But the question states,
+
+374
+00:15:04,715 --> 00:15:07,210
+所有应用程序都遵循相同的步骤
+all applications follow the same steps.
+
+375
+00:15:07,210 --> 00:15:08,480
+无需分叉
+No branching needed.
+
+376
+00:15:08,480 --> 00:15:09,790
+工作流程正确
+Workflow is correct.
+
+377
+00:15:09,790 --> 00:15:11,205
+考试题目二
+Exam question two.
+
+378
+00:15:11,205 --> 00:15:14,720
+一个研究系统分析学术论文
+A research system analyzes academic papers.
+
+379
+00:15:14,720 --> 00:15:18,535
+每篇论文，系统都必须提取引用
+For each paper, the system must extract citations,
+
+380
+00:15:18,535 --> 00:15:20,770
+验证作者所属机构
+verify author affiliations,
+
+381
+00:15:20,770 --> 00:15:22,310
+检查剽窃
+check for plagiarism,
+
+382
+00:15:22,310 --> 00:15:24,320
+评估方法论质量
+and assess methodology quality.
+
+383
+00:15:24,320 --> 00:15:27,580
+这些任务相互独立，可以同时运行
+These tasks are independent and can run simultaneously.
+
+384
+00:15:27,580 --> 00:15:30,720
+结果汇总成一份综合报告
+Results are combined into a comprehensive report,
+
+385
+00:15:30,720 --> 00:15:32,615
+哪种模式最合适
+which pattern is most appropriate.
+
+386
+00:15:32,615 --> 00:15:33,620
+选项
+Options.
+
+387
+00:15:33,620 --> 00:15:34,245
+A.
+A.
+
+388
+00:15:34,245 --> 00:15:37,045
+四个顺序执行的代理的管道模式
+Pipeline pattern with four sequential agents.
+
+389
+00:15:37,045 --> 00:15:37,730
+B.
+B.
+
+390
+00:15:37,730 --> 00:15:40,915
+主管与四个并行工人的模式
+Supervisor worker pattern with four parallel workers.
+
+391
+00:15:40,915 --> 00:15:41,860
+C.
+C.
+
+392
+00:15:41,860 --> 00:15:42,495
+归还
+Single agent.
+
+393
+00:15:42,495 --> 00:15:44,610
+按顺序调用工具的代理
+agent with sequential tool calls.
+
+394
+00:15:44,610 --> 00:15:45,305
+D.
+D.
+
+395
+00:15:45,305 --> 00:15:47,580
+蜂群模式与协作智能体
+Swarm pattern with collaborative agents.
+
+396
+00:15:47,580 --> 00:15:48,810
+正确答案
+Correct answer.
+
+397
+00:15:48,810 --> 00:15:49,685
+B.
+B.
+
+398
+00:15:49,685 --> 00:15:51,035
+关键词
+Key phrase.
+
+399
+00:15:51,035 --> 00:15:53,485
+独立并可同时运行
+Independent and can run simultaneously.
+
+400
+00:15:53,485 --> 00:15:55,105
+那是主管员工
+That's supervisor worker.
+
+401
+00:15:55,105 --> 00:15:58,535
+一位主管协调四位工人代理
+One supervisor coordinates four worker agents.
+
+402
+00:15:58,535 --> 00:16:00,460
+每种处理一种分析类型
+Each handling one analysis type.
+
+403
+00:16:00,460 --> 00:16:02,640
+工人在并行运行
+Workers run in parallel.
+
+404
+00:16:02,640 --> 00:16:05,000
+监督员汇总结果
+Supervisor aggregates results.
+
+405
+00:16:05,000 --> 00:16:06,235
+为什么不A
+Why not A.
+
+406
+00:16:06,235 --> 00:16:07,960
+管道是顺序的
+Pipeline is sequential.
+
+407
+00:16:07,960 --> 00:16:11,660
+任务可以同时运行
+The question explicitly states tasks can run simultaneously.
+
+408
+00:16:11,660 --> 00:16:14,680
+管道没有好处会变慢
+Pipeline would be slower with no benefit.
+
+409
+00:16:14,680 --> 00:16:15,990
+为什么不是C？
+Why not C?
+
+410
+00:16:15,990 --> 00:16:19,570
+单剂连续使用工具调用的方法是最差的选择
+Single agent with sequential tool calls is the worst option.
+
+411
+00:16:19,570 --> 00:16:22,530
+比并行执行慢四倍
+Takes four times longer than parallel execution,
+
+412
+00:16:22,530 --> 00:16:24,535
+所有任务都是独立的
+and all tasks are independent,
+
+413
+00:16:24,535 --> 00:16:27,020
+因此，没有必要进行顺序处理
+so there's no reason for sequential processing.
+
+414
+00:16:27,020 --> 00:16:28,195
+为什么不是D？
+Why not D?
+
+415
+00:16:28,195 --> 00:16:33,100
+蜂群模式是一种协作解决问题的模式，其中代理共同迭代
+Swarm pattern is for collaborative problem solving where agents iterate together.
+
+416
+00:16:33,100 --> 00:16:35,120
+这些任务相互独立
+These tasks are independent.
+
+417
+00:16:35,120 --> 00:16:39,245
+引用提取不受益于抄袭检测器的输入
+Citation extraction doesn't benefit from plagiarism checker input.
+
+418
+00:16:39,245 --> 00:16:40,560
+无需合作
+No collaboration needed.
+
+419
+00:16:40,560 --> 00:16:42,470
+考题3
+Exam question 3.
+
+420
+00:16:42,470 --> 00:16:46,015
+内容审核系统审查用户发布的内容
+A content moderation system reviews user posts.
+
+421
+00:16:46,015 --> 00:16:48,860
+代理将内容分类为安全
+An agent classifies content as safe,
+
+422
+00:16:48,860 --> 00:16:50,755
+可疑或有害
+questionable, or harmful.
+
+423
+00:16:50,755 --> 00:16:52,420
+有疑问的内容
+For questionable content,
+
+424
+00:16:52,420 --> 00:16:55,655
+人工审核员进行审查并提供建议
+a human moderator reviews and provides guidance.
+
+425
+00:16:55,655 --> 00:16:59,060
+代理从反馈中学习并继续处理
+The agent learns from the feedback and continues processing,
+
+426
+00:16:59,060 --> 00:17:00,920
+哪个功能是必不可少的
+which feature is essential.
+
+427
+00:17:00,920 --> 00:17:01,930
+选项
+Options.
+
+428
+00:17:01,930 --> 00:17:02,655
+A.
+A.
+
+429
+00:17:02,655 --> 00:17:05,735
+增加上下文窗口以实现更好的分类
+Increase context window for better classification.
+
+430
+00:17:05,735 --> 00:17:06,445
+B.
+B.
+
+431
+00:17:06,445 --> 00:17:08,760
+人机交互反馈检查点
+Human in the Loop Feedback Checkpoint.
+
+432
+00:17:08,760 --> 00:17:09,120
+C.
+C.
+
+433
+00:17:09,120 --> 00:17:09,750
+A.
+A.
+
+434
+00:17:09,750 --> 00:17:12,560
+多智能体集成共识投票
+Multi-Agent Ensemble for Consensus Voting.
+
+435
+00:17:12,560 --> 00:17:13,355
+D.
+D.
+
+436
+00:17:13,355 --> 00:17:15,960
+微调模型以进行内容分类
+Fine-tune model for content classification.
+
+437
+00:17:15,960 --> 00:17:17,165
+正确答案
+Correct answer.
+
+438
+00:17:17,165 --> 00:17:17,910
+B.
+B.
+
+439
+00:17:17,910 --> 00:17:21,560
+该场景明确描述了一个反馈检查点
+The scenario explicitly describes a feedback checkpoint.
+
+440
+00:17:21,560 --> 00:17:23,675
+代理商产生分类
+Agent produces classification.
+
+441
+00:17:23,675 --> 00:17:25,745
+人工审核可疑案例
+Human reviews questionable cases,
+
+442
+00:17:25,745 --> 00:17:26,930
+提供指导
+provides guidance.
+
+443
+00:17:26,930 --> 00:17:28,310
+代理商继续
+Agent continues.
+
+444
+00:17:28,310 --> 00:17:31,050
+这是反馈检查点的定义
+That's the definition of a feedback checkpoint.
+
+445
+00:17:31,050 --> 00:17:31,900
+为什么不呢？
+Why not?
+
+446
+00:17:31,900 --> 00:17:35,540
+更大的上下文窗口不提供人工监督
+A larger context window doesn't provide human oversight.
+
+447
+00:17:35,540 --> 00:17:39,080
+要求对可疑内容进行人工审核
+The question asks for a human review of questionable content.
+
+448
+00:17:39,080 --> 00:17:40,915
+为什么不是C？
+Why not C?
+
+449
+00:17:40,915 --> 00:17:43,750
+多智能体集成是一种技术解决方案
+Multi-agent Ensemble is a technical solution,
+
+450
+00:17:43,750 --> 00:17:47,460
+但问题要求对可疑情况进行人工判断
+but the question requires human judgment for questionable cases.
+
+451
+00:17:47,460 --> 00:17:50,590
+多个代理无法取代人工管理员
+Multiple agents don't replace human moderators.
+
+452
+00:17:50,590 --> 00:17:51,920
+为什么不是D？
+Why not D?
+
+453
+00:17:51,920 --> 00:17:54,255
+微调可能提高准确性
+Fine-tuning might improve accuracy,
+
+454
+00:17:54,255 --> 00:17:58,935
+但问题明确指出由人工审核员审查可疑内容
+but the question specifically states human moderators review questionable content.
+
+455
+00:17:58,935 --> 00:18:01,280
+答案必须包含人工干预环节
+The answer must include human-in-the-loop.
+
+456
+00:18:01,280 --> 00:18:07,350
+通常会被忽略，20%的学生选择D，因为微调是一种合法的技术
+Commonly missed, 20% of students choose D because fine-tuning is a legitimate technique.
+
+457
+00:18:07,350 --> 00:18:08,340
+但仔细阅读
+But read carefully.
+
+458
+00:18:08,340 --> 00:18:12,675
+这个问题询问的是描述的工作流程中哪个特性是必不可少的
+the question asks which feature is essential for the described workflow.
+
+459
+00:18:12,675 --> 00:18:14,860
+工作流程包括人工审核
+The workflow includes human review.
+
+460
+00:18:14,860 --> 00:18:17,695
+这是一个检查点，而不是模型改进
+That's a checkpoint, not model improvement.
+
+461
+00:18:17,695 --> 00:18:20,125
+工作流程是固定的步骤序列
+Workflows are fixed step sequences.
+
+462
+00:18:20,125 --> 00:18:22,555
+代理商是动态的决策者
+Agents are dynamic decision makers.
+
+463
+00:18:22,555 --> 00:18:25,325
+选择在流程可预测时使用工作流
+Choose workflows when the process is predictable.
+
+464
+00:18:25,325 --> 00:18:28,250
+步骤事先已知，成本很重要
+Steps are known in advance and cost matters.
+
+465
+00:18:28,250 --> 00:18:31,105
+当系统需要推理时选择代理
+Choose agents when the system needs to reason,
+
+466
+00:18:31,105 --> 00:18:33,790
+动态适应和选择工具
+adapt, and select tools dynamically.
+
+467
+00:18:33,790 --> 00:18:35,410
+多智能体模式
+Multi-agent patterns.
+
+468
+00:18:35,410 --> 00:18:38,290
+负责并行独立任务的监督人员
+Supervisor worker for parallel independent tasks.
+
+469
+00:18:38,290 --> 00:18:41,160
+任务序列依赖的管道
+Pipeline for sequential dependent tasks.
+
+470
+00:18:41,160 --> 00:18:43,090
+蜂群协作迭代
+Swarm for collaborative iteration.
+
+471
+00:18:43,090 --> 00:18:46,950
+考试对主管、工人和管道进行了大量测试
+The exam heavily tests supervisor worker and pipeline.
+
+472
+00:18:46,950 --> 00:18:48,560
+第三方框架
+Third-party frameworks.
+
+473
+00:18:48,560 --> 00:18:51,870
+了解Langraph存在用于基于图的编排
+Know that Langraph exists for graph-based orchestration.
+
+474
+00:18:51,870 --> 00:18:54,980
+PIDANTA-K-I 适用于类型安全的代理
+PIDANTA-K-I exists for type-safe agents.
+
+475
+00:18:54,980 --> 00:18:56,475
+意识水平仅此而已
+Awareness level only.
+
+476
+00:18:56,475 --> 00:18:58,455
+无需实现
+No implementation required.
+
+477
+00:18:58,455 --> 00:19:00,305
+人机交互循环检查点
+Human-in-the-loop-loop-checkpoints.
+
+478
+00:19:00,305 --> 00:19:02,150
+授权批准
+Approval for authorization.
+
+479
+00:19:02,150 --> 00:19:03,795
+反馈修正
+Feedback for corrections.
+
+480
+00:19:03,795 --> 00:19:05,400
+越级上报
+Override for escalation.
+
+481
+00:19:05,400 --> 00:19:08,315
+当场景提及人工监督时需要
+Required when scenarios mention human oversight.
+
+482
+00:19:08,315 --> 00:19:11,565
+专家验证或批准工作流程
+expert validation or approval workflows.
+
+483
+00:19:11,565 --> 00:19:13,475
+考试决策规则
+Decision rule for the exam.
+
+484
+00:19:13,475 --> 00:19:14,805
+如果您能绘制流程图
+If you could draw the flowchart,
+
+485
+00:19:14,805 --> 00:19:15,940
+构建一个工作流程
+build a workflow.
+
+486
+00:19:15,940 --> 00:19:17,815
+如果流程图中有问号
+If the flowchart has question marks,
+
+487
+00:19:17,815 --> 00:19:20,605
+因为路径取决于运行时决策
+because the path depends on runtime decisions,
+
+488
+00:19:20,605 --> 00:19:21,615
+构建一个代理
+build an agent.
+
+489
+00:19:21,615 --> 00:19:24,070
+当有疑问时，工作流程更安全
+When in doubt, workflow is safer,
+
+490
+00:19:24,070 --> 00:19:25,730
+更简单，更便宜
+simpler, and cheaper.
+
+491
+00:19:25,730 --> 00:19:28,310
+考试惩罚过度设计
+The exam penalizes over-engineering.
+
+492
+00:19:28,310 --> 00:19:31,700
+下一章将涵盖结构化输出和验证
+Next chapter covers structured outputs and validation.
+
+493
+00:19:31,700 --> 00:19:37,075
+我们将了解如何确保代理返回的数据与您的应用程序期望的格式完全一致
+We'll see how to ensure agents return data in the exact format your application expects.
+
+494
+00:19:37,075 --> 00:19:37,880
+那里见
+See you there.
