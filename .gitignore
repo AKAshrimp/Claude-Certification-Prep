@@ -3,6 +3,7 @@
 project/.env
 *.key
 *.pem
+*.mp4
 
 # Python environments and generated metadata
 .venv/
