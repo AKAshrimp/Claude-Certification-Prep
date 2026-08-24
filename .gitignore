@@ -25,3 +25,4 @@ project/.qa_agent_runs/
 .vscode/
 .DS_Store
 Thumbs.db
+.worktrees/
