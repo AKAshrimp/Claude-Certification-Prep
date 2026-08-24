@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCDV-F Lesson 05 | Agent Architecture, Loops & Orchestration</title>
+  <style>
+    :root{--bg:#08111f;--panel:#101d31;--panel2:#14253d;--ink:#edf3ff;--muted:#9aabc7;--line:#2a405e;--cyan:#6ee7f5;--violet:#a78bfa;--green:#7ce7b4;--yellow:#f7d774;--red:#ff9aa8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 80% 0,#294b7b 0,transparent 34rem),radial-gradient(circle at 0 30%,#33235d 0,transparent 30rem),var(--bg);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(1050px,calc(100% - 32px));margin:auto}a{color:var(--cyan)}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.brand{font-weight:800;letter-spacing:.05em}.back{color:var(--muted);font-size:14px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{font-size:clamp(42px,8vw,76px);line-height:1;letter-spacing:-.06em;margin:12px 0 20px}h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:0 0 12px}h3{font-size:21px;margin:0 0 8px}.lead{font-size:20px;color:#cbd7ea;max-width:780px}.cn{color:#c5d1e4;font-size:.94em}.hero{padding:55px 0 42px}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:13px;background:#0e1b2e}
+    section{padding:38px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:linear-gradient(145deg,#172a45dd,#0d192bdd);border:1px solid var(--line);border-radius:20px;padding:23px}.wide{grid-column:1/-1}.card p,.card li{color:var(--muted)}.card strong{color:var(--ink)}.card ul{padding-left:23px}.callout{border-left:3px solid var(--cyan);padding:13px 17px;background:#12263c;border-radius:0 12px 12px 0;color:#dbe8fa}.warn{border-left-color:var(--yellow)}.danger{border-left-color:var(--red)}.good{border-left-color:var(--green)}
+    pre{overflow:auto;background:#07101d;border:1px solid #263c58;border-radius:13px;padding:17px;color:#b9d7ff;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.cyan{color:var(--cyan)}.violet{color:var(--violet)}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.dim{color:#6f86a8}
+    table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-size:13px}td{color:var(--muted)}
+    .formula{font:800 22px/1.3 ui-monospace,monospace;color:var(--green);text-align:center;padding:20px;background:#081a25;border-radius:14px}.quiz{margin-top:10px}.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#0c192b}.q label{display:block;padding:7px;color:var(--muted);cursor:pointer}.q label:hover{color:var(--ink)}button{border:0;border-radius:11px;padding:11px 16px;background:var(--cyan);color:#08111f;font-weight:800;cursor:pointer}.score{font-size:36px;color:var(--cyan);font-weight:900;margin-top:12px}footer{padding:42px 0 65px;color:var(--muted);border-top:1px solid var(--line)}
+    .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}.phase{background:#0c192b;border:1px solid var(--line);border-radius:14px;padding:15px}.phase b{display:block;color:var(--cyan);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}.phase small{color:var(--muted);line-height:1.45}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.loop{grid-template-columns:1fr 1fr}.top{gap:15px;align-items:flex-start;flex-direction:column}h1{font-size:50px}.wrap{width:min(100% - 22px,1050px)}}
+  </style>
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="exam-guide.html">CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</a><a class="back" href="exam-guide.html">← Back to all lessons</a></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Lesson 05 · Agent architecture</div>
+      <h1>Bound the loop. Isolate the workers.</h1>
+      <p class="lead">An agent is not a model that calls a tool. It is a loop that keeps state, decides its own next move, verifies what happened, and is guaranteed to stop.</p>
+      <p class="cn">Agent 不是「會呼叫工具的模型」，而是一個保有狀態、能自行決策、每輪都驗證結果、而且一定會停下來的迴圈。</p>
+      <div class="hero-meta"><span class="pill">Four-phase loop</span><span class="pill">Verification</span><span class="pill">Workflow vs agent</span><span class="pill">Sub-agents</span><span class="pill">Orchestration</span><span class="pill">Human-in-the-loop</span></div>
+    </section>
+
+    <section><div class="eyebrow">01 / The mental model</div><h2>The four-phase loop</h2>
+      <div class="grid"><article class="card wide"><p><strong>English:</strong> Every iteration of a real agent runs the same four phases in the same order. The exam tests this pattern heavily because it is what separates a true agent from a single API call.</p><p class="cn">每一輪都要跑完這四個階段，順序固定。這是「真正的 agent」和「一次 API 呼叫」的分界線。</p>
+        <div class="loop">
+          <div class="phase"><b>01 Gather</b><small>Collect the task, prior messages, tool results, and state.<br><span class="cn">蒐集背景</span></small></div>
+          <div class="phase"><b>02 Plan</b><small>The model decides what should happen next.<br><span class="cn">規劃行動</span></small></div>
+          <div class="phase"><b>03 Execute</b><small>Call the chosen tool — or decide no tool is needed.<br><span class="cn">執行工具</span></small></div>
+          <div class="phase"><b>04 Verify</b><small>Check the result actually satisfies the goal.<br><span class="cn">驗證結果</span></small></div>
+        </div>
+        <div class="formula">CONTEXT → PLAN → TOOL → VERIFY → repeat</div></article>
+        <article class="card"><h3>State must persist</h3><p>The message list carries across iterations, so the next decision can use the previous result. Drop the history and each turn starts blind.</p><p class="cn">對話狀態要累積，下一輪才能根據上一輪的結果做決策。</p></article>
+        <article class="card"><h3>The loop must end</h3><p>Every loop needs an explicit bound. An agent without a maximum iteration count is a wrong answer, no matter how good the rest of the code looks.</p><p class="cn">所有 loop 都必須有上限，沒有上限就是錯的答案。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">02 / Recognising a real agent</div><h2>Three elements the exam looks for</h2>
+      <div class="grid">
+        <article class="card"><h3>1 · Stateful conversation</h3><p>The conversation list maintains state <strong>across</strong> loop iterations, not just within one call.</p></article>
+        <article class="card"><h3>2 · Autonomous choice</h3><p>Claude decides for itself whether to use a tool or to finish. The application does not hard-code the sequence.</p></article>
+        <article class="card"><h3>3 · Results feed back</h3><p>Tool results are appended and become input to the next iteration. Otherwise the tool call changed nothing.</p></article>
+        <article class="card"><h3>A tool call alone is not an agent</h3><p>One request that happens to include a tool is still a single API call. Autonomy plus stateful iteration is what makes it agentic.</p><p class="cn">只有工具呼叫不算 agent，要有「自主決策 + 狀態迭代」。</p></article>
+        <article class="card wide"><pre><span class="dim"># A bounded, verified agent loop</span>
+messages = [{<span class="cyan">"role"</span>: <span class="cyan">"user"</span>, <span class="cyan">"content"</span>: task}]
+max_iterations = <span class="green">8</span>            <span class="dim"># mandatory bound</span>
+
+<span class="violet">for</span> iteration <span class="violet">in</span> range(max_iterations):
+    decision = claude(messages, tools=tools)
+    messages.append(decision.message)      <span class="dim"># state persists</span>
+
+    <span class="violet">if</span> decision.stop_reason == <span class="cyan">"end_turn"</span>:
+        <span class="violet">return</span> decision.text            <span class="dim"># goal satisfied</span>
+
+    <span class="violet">if</span> decision.stop_reason != <span class="cyan">"tool_use"</span>:
+        <span class="violet">return</span> {<span class="cyan">"status"</span>: <span class="cyan">"escalate"</span>, <span class="cyan">"reason"</span>: <span class="cyan">"unexpected stop"</span>}
+
+    <span class="violet">for</span> call <span class="violet">in</span> decision.tool_calls:
+        raw = execute_tool(call.name, call.input)
+        verified = verify_result(call.name, call.input, raw)   <span class="dim"># phase 4</span>
+        messages.append(tool_result(call.id, verified))
+
+        <span class="violet">if</span> verified.status == <span class="cyan">"unsafe_or_failed"</span>:
+            <span class="violet">return</span> {<span class="cyan">"status"</span>: <span class="cyan">"escalate"</span>, <span class="cyan">"details"</span>: verified.details}
+
+    checkpoint(messages, iteration)        <span class="dim"># survive a crash</span>
+
+<span class="violet">return</span> {<span class="cyan">"status"</span>: <span class="cyan">"max_iterations"</span>, <span class="cyan">"messages"</span>: messages}</pre>
+        <p class="cn">考題常見的錯誤程式碼有兩種：缺少驗證階段，或沒有累積對話歷史。兩種都是錯的答案。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">03 / The phase students skip</div><h2>Verification is non-negotiable</h2>
+      <div class="grid">
+        <article class="card wide callout danger"><strong>Danger:</strong> An agent executes <code>transfer_funds</code> and immediately moves to the next transaction without checking whether the transfer succeeded. If it failed on insufficient balance or a network error, the agent continues as though the money moved.<br><span class="cn">沒有驗證就繼續下一步，等於假設工具一定成功；轉帳失敗卻當作成功，會造成狀態錯誤與資料不一致。</span></article>
+        <article class="card"><h3>The primary risk is data integrity</h3><p>Not cost, not rate limits, not context overflow. The core purpose of verification is confirming the tool execution <strong>met its goal</strong> before continuing.</p><p class="cn">主要風險是資料不一致，不是成本或速率限制。</p></article>
+        <article class="card"><h3>What verification checks</h3><ul><li>Did the call actually succeed?</li><li>Does the result satisfy the goal?</li><li>Is the result safe to act on?</li><li>Should this escalate instead?</li></ul></article>
+        <article class="card wide"><pre><span class="violet">def</span> <span class="green">verify_result</span>(name, args, result):
+    <span class="violet">if</span> result.error:
+        <span class="violet">return</span> Verified(status=<span class="cyan">"unsafe_or_failed"</span>, details=result.error)
+    <span class="violet">if</span> <span class="violet">not</span> satisfies_goal(name, args, result):
+        <span class="violet">return</span> Verified(status=<span class="cyan">"retry"</span>, details=<span class="cyan">"goal not met"</span>)
+    <span class="violet">return</span> Verified(status=<span class="cyan">"ok"</span>, value=result.value)</pre></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">04 / Stopping</div><h2>Explicit termination and persistence</h2>
+      <div class="grid">
+        <article class="card"><h3>Three exit criteria</h3><ul><li>The goal is satisfied <strong>and verified</strong>.</li><li>The maximum iteration limit is reached.</li><li>The task fails, is unsafe, or needs escalation.</li></ul><p class="cn">目標達成並驗證、達到上限、或失敗需要升級。</p></article>
+        <article class="card"><h3>Why the bound exists</h3><p>A maximum iteration count prevents infinite loops <em>and</em> controls API cost. Both reasons appear in exam answers.</p><p class="cn">迴圈上限同時防止無限迴圈和控制成本。</p></article>
+        <article class="card"><h3>Checkpoint long-running work</h3><p>An agent that runs for hours without saving state loses everything if it crashes. Serialize progress so it can resume.</p><p class="cn">長時間任務要存檔，否則崩潰就前功盡棄。</p></article>
+        <article class="card callout warn"><strong>Exam scenario:</strong> A question shows an agent running for hours with no checkpointing. That is the wrong design — long-running agents must persist state.<br><span class="cn">跑好幾小時卻不做 checkpoint，就是錯誤設計。</span></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">05 / The choice that costs marks</div><h2>Workflow or agent?</h2>
+      <div class="grid"><article class="card wide"><div class="formula">No decision diamonds → WORKFLOW &nbsp;·&nbsp; Decisions depend on results → AGENT</div><p>Draw the process as a flowchart. If every arrow is fixed, it is a workflow. If a branch depends on content or on a result you only learn at runtime, it is an agent.</p><p class="cn">畫成流程圖：只有固定箭頭就用 workflow；有依內容或結果決定的分岔才用 agent。</p></article>
+        <article class="card"><h3>Use a workflow when</h3><ul><li>Steps are predefined and always run in the same order.</li><li>No decisions are needed during execution.</li><li>You need guaranteed consistency and predictability.</li><li>Cost control is critical.</li></ul></article>
+        <article class="card"><h3>Use an agent when</h3><ul><li>The solution path depends on runtime information.</li><li>Claude must choose which tools to use and when.</li><li>The task requires exploration or research.</li><li>Flexibility matters more than predictability.</li></ul></article>
+      </div>
+      <table><thead><tr><th>Dimension</th><th>Workflow</th><th>Agent</th></tr></thead><tbody>
+        <tr><td>Control</td><td>Deterministic, application-owned</td><td>Autonomous, model-owned</td></tr>
+        <tr><td>Token cost</td><td>Lower — each step is one focused call</td><td>Higher — carries history and plans</td></tr>
+        <tr><td>Debugging</td><td>Easy: fixed steps, repeatable</td><td>Harder: path varies per run</td></tr>
+        <tr><td>Adapts to the unknown</td><td>No</td><td>Yes</td></tr>
+      </tbody></table>
+      <div class="grid" style="margin-top:16px"><article class="card wide callout danger"><strong>The penalty trap:</strong> “Extract all PDFs → convert to text → store in the database.” The steps are fixed, so the correct answer is <strong>workflow</strong>, not agent. Agents add cost and complexity with no benefit when the process is deterministic.<br><span class="cn">固定步驟的任務答案是 workflow。不要因為「agent 看起來比較厲害」就選它，考試會扣分。</span></article></div>
+    </section>
+
+    <section><div class="eyebrow">06 / Sub-agents</div><h2>A clean context per worker</h2>
+      <div class="grid">
+        <article class="card wide"><p><strong>English:</strong> Sub-agents are separate Claude instances with <strong>isolated context windows</strong>. Each one receives a fresh message array containing only what its sub-task needs — never the supervisor's full conversation history.</p><p class="cn">子代理是獨立的 Claude 實例，擁有隔離的上下文。每個子代理只拿到自己子任務需要的最小資訊，不要給主管的完整歷史。</p>
+        <pre><span class="violet">def</span> <span class="green">worker</span>(subtask, minimal_context):
+    <span class="dim"># A fresh message array: no supervisor history.</span>
+    <span class="violet">return</span> claude([{<span class="cyan">"role"</span>: <span class="cyan">"user"</span>,
+                    <span class="cyan">"content"</span>: render(subtask, minimal_context)}],
+                  tools=tools_for(subtask))
+
+results = parallel([
+    worker(<span class="cyan">"analyze academic papers"</span>, paper_refs),
+    worker(<span class="cyan">"analyze news"</span>,            news_refs),
+    worker(<span class="cyan">"analyze social posts"</span>,    social_refs),
+])
+final = supervisor_synthesize(results)</pre></article>
+        <article class="card"><h3>Isolation prevents three problems</h3><ul><li><strong>Context contamination:</strong> one worker's analysis biases another.</li><li><strong>Token exhaustion:</strong> irrelevant shared history eats the window.</li><li><strong>Debugging ambiguity:</strong> you cannot tell which worker caused a failure.</li></ul><p class="cn">污染、爆 token、無法歸因錯誤。</p></article>
+        <article class="card"><h3>Error isolation</h3><p>One worker failing must not crash the system. The supervisor retries the failed worker or proceeds with partial results.</p><p class="cn">單一子代理失敗不能拖垮整個系統，主管可以重試或用部分結果繼續。</p></article>
+        <article class="card"><h3>Use sub-agents when</h3><ul><li>Sub-tasks are genuinely independent and parallelizable.</li><li>Different sub-tasks need different tool sets.</li><li>Combined context would exceed the window.</li></ul></article>
+        <article class="card"><h3>Use one agent when</h3><ul><li>Sub-tasks depend on each other's results.</li><li>Coordination overhead outweighs the parallel gain.</li><li>Everything fits comfortably in one context.</li></ul></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">07 / Orchestration</div><h2>Match the pattern to the coordination need</h2>
+      <div class="grid">
+        <article class="card"><h3>Supervisor–worker</h3><pre>      <span class="violet">Supervisor</span>
+     /     |     \
+  <span class="cyan">W1</span>     <span class="cyan">W2</span>     <span class="cyan">W3</span>   <span class="dim">clean input each</span>
+     \     |     /
+      <span class="green">aggregate</span></pre><p>One coordinator plans, delegates independent work, and combines results. Use it for a clear hierarchy with parallel sub-tasks.</p><p class="cn">獨立並行 + 需要彙整 → supervisor-worker。</p></article>
+        <article class="card"><h3>Pipeline</h3><pre><span class="cyan">A1</span> → <span class="cyan">A2</span> → <span class="cyan">A3</span>
+<span class="dim">each stage transforms
+data for the next</span></pre><p>Agents process sequentially, each adding value under a clear input/output contract. Use it when every stage transforms data for the next one.</p><p class="cn">前後依賴的轉換 → pipeline。</p></article>
+        <article class="card"><h3>Collaborative swarm</h3><pre>  <span class="cyan">A</span> ←→ <span class="cyan">B</span>
+   \   /
+    <span class="cyan">C</span>      <span class="dim">peer communication</span></pre><p>Peer agents communicate and iterate together. Use it when a task needs multiple perspectives or distinct expertise domains.</p><p class="cn">需要多方觀點與互相批評 → swarm。</p></article>
+        <article class="card"><h3>Human-in-the-loop</h3><p>Not a topology but an overlay: any pattern can pause for approval before a high-risk action, then resume from saved state.</p><p class="cn">人工審核可以疊加在任何模式上。</p></article>
+      </div>
+      <table><thead><tr><th>Pattern</th><th>Shape</th><th>Best fit</th><th>Cost / risk</th></tr></thead><tbody>
+        <tr><td>Supervisor–worker</td><td>Coordinator delegates, then aggregates</td><td>Independent parallel sub-tasks</td><td>Coordination and aggregation overhead</td></tr>
+        <tr><td>Pipeline</td><td>Agent 1 → Agent 2 → Agent 3</td><td>Sequential transformations</td><td>No parallelism; one stage can block the rest</td></tr>
+        <tr><td>Collaborative swarm</td><td>Peers communicate and refine</td><td>Multi-perspective problems</td><td>High communication and coordination cost</td></tr>
+      </tbody></table>
+      <div class="grid" style="margin-top:16px"><article class="card wide callout warn"><strong>Exam note:</strong> A scenario describes agents that need sequential processing, but an answer option offers supervisor–worker. That is wrong. Read the coordination requirement, then pick the pattern that matches it.<br><span class="cn">先看協調需求，再選模式，不要被「聽起來比較厲害」的選項帶走。</span></article></div>
+    </section>
+
+    <section><div class="eyebrow">08 / Oversight</div><h2>Pause before anything you cannot undo</h2>
+      <div class="grid">
+        <article class="card"><h3>High-risk tools</h3><ul><li>Delete operations</li><li>Financial transactions</li><li>External communications</li><li>Production deployments</li></ul><p class="cn">刪除、金流、對外溝通、上線部署，都要先取得人工批准。</p></article>
+        <article class="card"><h3>Pause and resume</h3><p>Human-in-the-loop stops execution for approval. That requires serializing state and resuming from it — approval is a checkpoint, not a model decision.</p><p class="cn">暫停必須能存檔和續跑；批准是流程的檢查點，不是模型自己說了算。</p></article>
+        <article class="card wide callout good"><strong>Design principle:</strong> the model may propose a high-risk action, but a human authorizes it and application code executes it. Approval state lives outside the model.<br><span class="cn">模型可以「提議」，但授權在人、執行在程式。</span></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">09 / Connect it to the agent</div><h2>Where Lesson 5 appears in the code</h2>
+      <div class="grid">
+        <article class="card"><h3><code>qa_agent/graph.py</code> · bounded retry</h3><p>The retry edge is capped so a failing request cannot loop forever. This is the iteration bound in real code.</p><pre><span class="violet">if</span> result.category <span class="violet">in</span> {TRANSPORT, TIMEOUT} \
+   <span class="violet">and</span> state.get(<span class="cyan">"retry_count"</span>, <span class="green">1</span>) &lt;= <span class="green">2</span>:
+    <span class="violet">return</span> <span class="cyan">"retry"</span>
+<span class="violet">return</span> <span class="cyan">"analyze"</span></pre></article>
+        <article class="card"><h3><code>verify_result</code> · phase 4</h3><p>Every executed case runs through assertion checks before the graph advances. Nothing is assumed to have succeeded.</p><p class="cn">執行完一定先驗證，再決定下一步。</p></article>
+        <article class="card"><h3><code>InMemorySaver</code> · checkpointing</h3><p>The compiled graph carries a checkpointer, so a run has persistent state that can be inspected and resumed.</p></article>
+        <article class="card"><h3><code>request_approval_if_needed</code> + <code>resume()</code></h3><p>State-changing cases pause at <code>AWAITING_APPROVAL</code> and only continue once a human approves — the human-in-the-loop pattern, implemented.</p></article>
+        <article class="card"><h3><code>RequestBudget</code> · cost bound</h3><p>A hard cap on total requests per run. Bounds are not only about iterations; they also cover the work each iteration can do.</p></article>
+        <article class="card"><h3>Why this is a workflow</h3><p>The QA agent uses fixed LangGraph edges with conditional routing, because policy and safety must be predictable. That is Lesson 5's decision applied deliberately.</p><p class="cn">安全和政策要可預測，所以這個專案選 workflow 而不是自由 agent。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">10 / Exam checkpoint</div><h2>Common wrong answers</h2>
+      <div class="grid">
+        <article class="card"><h3>“The loop looks fine without a verify step.”</h3><p class="cn">錯。缺少驗證階段的程式碼一定是錯的答案。</p></article>
+        <article class="card"><h3>“No iteration limit is acceptable if the task is small.”</h3><p class="cn">錯。沒有上限就可能無限迴圈並失控燒錢。</p></article>
+        <article class="card"><h3>“Many sequential steps means pipeline.”</h3><p class="cn">錯。多步驟不等於要拆成多個 agent，單一 agent 通常更簡單。</p></article>
+        <article class="card"><h3>“Give each sub-agent the full history so they stay aligned.”</h3><p class="cn">錯。共享歷史會造成交叉污染並浪費 token。</p></article>
+        <article class="card"><h3>“Use an agent — it is more sophisticated.”</h3><p class="cn">錯。流程固定時 workflow 更便宜、更快、更好除錯。</p></article>
+        <article class="card"><h3>“Checkpointing is an optimization.”</h3><p class="cn">錯。長時間執行的 agent 沒有 checkpoint，崩潰就全部重來。</p></article>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">11 / Practice</div><h2>Mini quiz</h2>
+      <form id="quiz" class="card">
+        <div class="q"><b>1. An agent must extract ticket details, search the knowledge base, draft a response, and get manager approval before sending. Tickets are processed independently. Which architecture fits?</b><p class="cn">步驟線性、票券彼此獨立、送出前需人工批准，該選哪一種架構？</p>
+          <label><input type="radio" name="q1" value="a"> Single agent with human-in-the-loop for approval</label>
+          <label><input type="radio" name="q1" value="b"> Pipeline pattern with four sequential agents</label>
+          <label><input type="radio" name="q1" value="c"> Supervisor–worker with an approval agent</label>
+          <label><input type="radio" name="q1" value="d"> Collaborative swarm with consensus approval</label></div>
+        <div class="q"><b>2. After calling <code>transfer_funds</code>, an agent proceeds to the next transaction without checking whether the transfer succeeded. What is the primary risk?</b><p class="cn">轉帳後沒有檢查是否成功就繼續，主要風險是什麼？</p>
+          <label><input type="radio" name="q2" value="a"> Increased API cost from redundant calls</label>
+          <label><input type="radio" name="q2" value="b"> Context window overflow from accumulated history</label>
+          <label><input type="radio" name="q2" value="c"> Acting on failed transactions, causing data inconsistency</label>
+          <label><input type="radio" name="q2" value="d"> Violating rate limits by executing tools too quickly</label></div>
+        <div class="q"><b>3. A research supervisor passes its entire conversation history to three sub-agents analysing papers, news, and social media. What problem does this create?</b><p class="cn">主管把完整對話歷史傳給三個子代理，會造成什麼問題？</p>
+          <label><input type="radio" name="q3" value="a"> Sub-agents cache irrelevant information, reducing accuracy</label>
+          <label><input type="radio" name="q3" value="b"> Parallel execution becomes impossible due to shared state</label>
+          <label><input type="radio" name="q3" value="c"> Context contamination, where one source's analysis influences another</label>
+          <label><input type="radio" name="q3" value="d"> Token cost triples because history is sent to each sub-agent</label></div>
+        <button type="submit">Check answers</button><div id="result" class="score" aria-live="polite"></div>
+        <p id="why" class="cn"></p>
+      </form>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="exam-guide.html">← Return to the CCDV-F Exam Studio</a><br><span>Anthropic Claude Certified Developer – Foundations (CCDV-F) · Lesson 05 · English first, 中文輔助</span></div></footer>
+  <script>
+    document.getElementById("quiz").addEventListener("submit", e => {
+      e.preventDefault(); const d = new FormData(e.target), answers = ["a","c","c"];
+      const score = answers.filter((a,i) => d.get("q"+(i+1)) === a).length;
+      document.getElementById("result").textContent = `${score}/3`;
+      document.getElementById("why").textContent = score === 3
+        ? "正確：線性獨立任務用單一 agent、驗證失敗會造成資料不一致、共享歷史造成上下文污染。"
+        : "複習重點：多步驟不等於 pipeline；驗證的核心風險是資料一致性；隔離是為了正確性，不只是省 token。";
+    });
+  </script>
+</body>
+</html>

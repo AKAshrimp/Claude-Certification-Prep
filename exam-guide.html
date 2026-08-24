@@ -194,13 +194,20 @@
       ["10","Eval & Debugging","Golden sets, observability, regression testing","evaluation","Measure behavior with repeatable fixtures and inspect the complete interaction chain.","用可重複 fixture 做 regression。"],
       ["11","Full Exam Simulation","Timing, review, exam strategy","evaluation","Read the question constraint first, eliminate unsafe or non-deterministic options.","先找題目的限制，再排除不安全選項。"]
     ];
+    const pages = {
+      "04": ["cache.html", "Open full caching lesson"],
+      "05": ["agents.html", "Open full agent architecture lesson"]
+    };
     const grid = document.getElementById("lessonGrid");
     const render = () => {
       const q = document.getElementById("search").value.toLowerCase();
       const f = document.getElementById("filter").value;
-      grid.innerHTML = lessons.filter(x => (f === "all" || x[3] === f) && x.join(" ").toLowerCase().includes(q)).map(x => `
+      grid.innerHTML = lessons.filter(x => (f === "all" || x[3] === f) && x.join(" ").toLowerCase().includes(q)).map(x => {
+        const page = pages[x[0]];
+        return `
         <article class="card lesson"><div class="lesson-top"><span class="number">${x[0]}</span><span class="tag">${x[3]}</span></div>
-        <h3>${x[0] === "04" ? `<a href="cache.html">${x[1]} ↗</a>` : x[1]}</h3><p>${x[2]}</p><div class="exam"><b>Exam angle:</b> ${x[4]}<br><span class="cn">${x[5]}</span>${x[0] === "04" ? `<br><a class="button secondary" href="cache.html" style="display:inline-block;margin-top:10px;padding:7px 10px;font-size:12px">Open full caching lesson</a>` : ""}</div></article>`).join("");
+        <h3>${page ? `<a href="${page[0]}">${x[1]} ↗</a>` : x[1]}</h3><p>${x[2]}</p><div class="exam"><b>Exam angle:</b> ${x[4]}<br><span class="cn">${x[5]}</span>${page ? `<br><a class="button secondary" href="${page[0]}" style="display:inline-block;margin-top:10px;padding:7px 10px;font-size:12px">${page[1]}</a>` : ""}</div></article>`;
+      }).join("");
     };
     document.getElementById("search").addEventListener("input", render);
     document.getElementById("filter").addEventListener("change", render);
