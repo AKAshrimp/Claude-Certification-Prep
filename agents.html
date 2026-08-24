@@ -192,7 +192,32 @@ data for the next</span></pre><p>Agents process sequentially, each adding value 
       </div>
     </section>
 
-    <section><div class="eyebrow">11 / Practice</div><h2>Mini quiz</h2>
+    <section id="agent-workflow-drill"><div class="eyebrow">11 / Practice</div><h2>Agent or workflow?</h2>
+      <p class="lead">Decide before revealing the key: can you draw the complete flowchart before running it? If yes, choose a workflow. If the path depends on what the system discovers, choose an agent.</p>
+      <div class="grid">
+        <article class="card scenario"><h3>01 · Invoice extraction</h3><p>Extract the invoice number, date, and total from 10,000 uploaded PDFs and write them to a database.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>02 · Debug a failing test</h3><p>CI is failing on a test suite and nobody knows why. Find the cause and fix it.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>03 · Support routing</h3><p>Classify each support email as billing, technical, or sales, route it, and draft a reply.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>04 · Competitor research</h3><p>Research a company’s competitors, pricing, and funding, then produce a brief.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>05 · Catalogue translation</h3><p>Translate every product description into six languages using the same required format.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>06 · Nightly finance report</h3><p>Pull yesterday’s transactions, compute totals, render a PDF, and email finance.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>07 · Account question</h3><p>Answer an open-ended account question that may require billing history, usage data, or past tickets.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>08 · Policy moderation</h3><p>Moderate content against a fixed published policy and flag violations.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>09 · Vague mobile bug</h3><p>A user reports, “It’s broken on mobile sometimes.” Reproduce the problem.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>10 · Transcript summaries</h3><p>Summarise 500 meeting transcripts into five bullets each.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>11 · Multi-city booking</h3><p>Plan and book a multi-city trip under budget, adapting when a flight is unavailable.</p><strong>Choose: Agent / Workflow</strong></article>
+        <article class="card scenario"><h3>12 · New signup</h3><p>Verify the email, create the account, send a welcome message, and add the user to the CRM.</p><strong>Choose: Agent / Workflow</strong></article>
+      </div>
+      <button id="reveal-answers" type="button" style="margin-top:18px">Reveal answer key</button>
+      <div id="answer-key" class="card" hidden style="margin-top:18px">
+        <h3>Answer key</h3>
+        <p><strong>Workflow:</strong> 01, 03, 05, 06, 08, 10, 12. These have fixed steps, even when Claude performs classification, extraction, or summarisation. Using an LLM does not make something an agent. <span class="cn">使用 LLM 不代表一定是 agent；流程固定仍然是 workflow。</span></p>
+        <p><strong>Agent:</strong> 02, 04, 07, 09, 11. The next step depends on runtime discoveries. Scenario 11 also needs human approval before booking.</p>
+        <p class="cn">判斷重點不是「有沒有 LLM」，而是「誰決定下一步」。不可逆的訂票、付款或修改動作，必須在人批准後執行。</p>
+      </div>
+    </section>
+
+    <section><div class="eyebrow">12 / Practice</div><h2>Mini quiz</h2>
       <form id="quiz" class="card">
         <div class="q"><b>1. An agent must extract ticket details, search the knowledge base, draft a response, and get manager approval before sending. Tickets are processed independently. Which architecture fits?</b><p class="cn">步驟線性、票券彼此獨立、送出前需人工批准，該選哪一種架構？</p>
           <label><input type="radio" name="q1" value="a"> Single agent with human-in-the-loop for approval</label>
@@ -223,6 +248,10 @@ data for the next</span></pre><p>Agents process sequentially, each adding value 
       document.getElementById("why").textContent = score === 3
         ? "正確：線性獨立任務用單一 agent、驗證失敗會造成資料不一致、共享歷史造成上下文污染。"
         : "複習重點：多步驟不等於 pipeline；驗證的核心風險是資料一致性；隔離是為了正確性，不只是省 token。";
+    });
+    document.getElementById("reveal-answers").addEventListener("click", e => {
+      document.getElementById("answer-key").hidden = false;
+      e.currentTarget.hidden = true;
     });
   </script>
 </body>
