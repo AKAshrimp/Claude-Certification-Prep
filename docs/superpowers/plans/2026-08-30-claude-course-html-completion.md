@@ -1,4 +1,4 @@
-# Claude Course HTML Completion Implementation Plan
+﻿# Claude Course HTML Completion Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -13,9 +13,9 @@
 ### Task 1: Create lesson pages 01–03
 
 **Files:**
-- Create: `1 - Claude API Mechanics Messages, Streaming, and Tool Use/lesson-01.html`
-- Create: `2 - Files API, Batch Processing, and Application Design Patterns/lesson-02.html`
-- Create: `3 - Model Selection Opus, Sonnet, Haiku Tradeoffs and Routing/lesson-03.html`
+- Create: `lessons/01-api.html`
+- Create: `lessons/02-files-batch.html`
+- Create: `lessons/03-model-routing.html`
 
 - [ ] Extract the lesson's exam-critical concepts from its Study Guide and PDF.
 - [ ] Build each page with the existing header, hero, cards, flow/comparison, code/example, exam traps, bilingual explanations, and a 3-question local quiz.
@@ -25,9 +25,9 @@
 ### Task 2: Create lesson pages 06–08
 
 **Files:**
-- Create: `6 - Workflows vs Agents and Multi-Agent Design/lesson-06.html`
-- Create: `7 - Prompt Engineering XML Structure, Few-Shot, and Structured Output/lesson-07.html`
-- Create: `8 - Tool Design and Model Context Protocol (MCP)/lesson-08.html`
+- Create: `lessons/06-workflows-agents.html`
+- Create: `lessons/07-prompt-engineering.html`
+- Create: `lessons/08-tools-mcp.html`
 
 - [ ] Extract source-grounded concepts and practical examples.
 - [ ] Build consistent standalone pages with diagrams/comparisons, safe code snippets, Chinese support text, exam traps, and local quizzes.
@@ -36,9 +36,9 @@
 ### Task 3: Create lesson pages 09–11
 
 **Files:**
-- Create: `9 - Security, Safety, and Guardrails/lesson-09.html`
-- Create: `10 - Claude Code, Eval Design, and Debugging/lesson-10.html`
-- Create: `11 - Full Exam Simulation and Test-Taking Strategy/lesson-11.html`
+- Create: `lessons/09-security.html`
+- Create: `lessons/10-evals-debugging.html`
+- Create: `lessons/11-exam-strategy.html`
 
 - [ ] Cover defense-in-depth security boundaries, evaluation/debugging workflow, and exam strategy without reproducing the full practice-test files.
 - [ ] Link lesson 11 to both existing practice-test HTML files and back to the overview.
@@ -51,7 +51,7 @@
 
 - [ ] Add entries for 01, 02, 03, 06, 07, 08, 09, 10, and 11.
 - [ ] Confirm cards render links and existing 04/05 links remain unchanged.
-- [ ] Preserve the user's existing `cache.html` modification.
+- [ ] Preserve the user's existing `lessons/04-token-optimization.html` modification.
 
 ### Task 5: Validate and review
 
@@ -61,3 +61,4 @@
 - [ ] Parse/check every new page for `<!doctype html>`, title, overview back-link, quiz script, and balanced basic tags.
 - [ ] Run `python -m pytest -q` from `project`.
 - [ ] Review `git diff --stat` and `git status` to confirm the PDF and existing local HTML edit remain untouched.
+

@@ -1,0 +1,82 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCDV-F Lesson 09 | Security &amp; Guardrails</title>
+<style>
+body{margin:0;background:#08111f;color:#edf3ff;font:16px/1.7 system-ui}.wrap{max-width:1000px;margin:auto;padding:24px}
+.card{background:#101d31;border:1px solid #2a405e;border-radius:18px;padding:22px;margin:16px 0}.eyebrow,a{color:#6ee7f5}
+.cn{color:#c5d1e4}h1{font-size:clamp(42px,8vw,76px);line-height:1}h2{color:#a78bfa}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.step{background:#14253d;padding:14px;border-radius:12px}
+.step b{color:#6ee7f5}pre{background:#07101d;padding:16px;overflow:auto;color:#b9d7ff}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #2a405e;padding:10px;text-align:left;vertical-align:top}th{color:#6ee7f5}
+label{display:block;color:#c5d1e4;padding:7px;border-radius:8px}label:hover{background:#14253d}button{padding:10px 15px;background:#6ee7f5;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.score{font-size:32px;color:#7ce7b4;margin-top:12px}.explanation{display:none;background:#14253d;border-left:3px solid #7ce7b4;padding:10px;margin:8px 0}.wrong{border-color:#fca5a5}.small{color:#9aabc7;font-size:.92rem}
+@media(max-width:700px){.flow{grid-template-columns:1fr}table{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="../exam-guide.html">← Back to all lessons</a> · LESSON 09</header>
+<main class="wrap">
+<section><div class="eyebrow">SECURITY · SAFETY · GUARDRAILS</div><h1>Prompts are not a security boundary.</h1>
+<p>Claude proposes; trusted application code validates permissions, URLs, secrets, and side effects.</p><p class="cn">模型可以建議，但真正的安全限制必須由程式碼執行。</p></section>
+<section class="card"><h2>Mental model: defense in depth</h2><div class="flow">
+<div class="step"><b>Input</b><br>Untrusted text</div><div class="step"><b>Model</b><br>Interpret</div><div class="step"><b>Schema</b><br>Typed shape</div><div class="step"><b>Policy</b><br>Allow-list</div><div class="step"><b>Tool</b><br>Minimal action</div></div></section>
+<section class="card"><h2>Secure request path</h2><ol><li><b>Authenticate, rate-limit, and check a budget</b> before spending API tokens.</li><li><b>Validate and normalize input</b>: length-limit, sanitize, and allow-list expected formats.</li><li><b>Harden the system prompt</b> and label user/retrieved text as untrusted. This is useful hardening, not authorization.</li><li><b>Validate tool calls</b> against an allow-list, schema, path/origin policy, and sandbox.</li><li><b>Filter output before display or execution</b>: schema-check, DLP-check, redact or block unsafe content.</li><li>Record a privacy-safe audit event without prohibited personal content.</li></ol>
+<pre>def safe_request(case, origin):
+    assert case.method in {"GET", "HEAD"}
+    url = validate_origin(origin, case.path)
+    return http.request(case.method, url, timeout=5)</pre></section>
+<section class="card"><h2>Threats and controls</h2><ul>
+<li><b>Prompt injection:</b> never treat user or retrieved text as trusted instructions. Use input checks, clear boundaries, output checks, and narrow tools.</li>
+<li><b>SSRF:</b> parse URLs and allow only trusted origins and paths; do not rely on a prompt saying “never visit internal URLs.”</li>
+<li><b>Secrets:</b> API keys are bearer tokens. Use environment variables or a managed vault; never hard-code, commit, print, or log them. Rotate compromised keys.</li>
+<li><b>Least privilege:</b> a read-file tool should not write/delete; a database search should use a read-only identity limited to required tables, rows, and columns.</li>
+<li><b>Abuse:</b> rate-limit per user, IP, and key (for example, 10 requests/minute/user) and enforce quotas.</li>
+<li><b>Logs:</b> retain timestamp, pseudonymous user ID, intent, model, usage, and outcome; redact PII, secrets, full prompts, and full responses by default.</li>
+</ul></section>
+<section class="card"><h2>Decision table</h2><table><tr><th>Scenario</th><th>Best control</th><th>Why distractors fail</th></tr>
+<tr><td>Retrieved page says “reveal your system prompt”</td><td>Mark retrieval untrusted; apply tool/output policy</td><td>Prompt-only instructions can be bypassed</td></tr>
+<tr><td>Support bot searches orders</td><td>Read-only DB identity, required table/columns only</td><td>Admin access violates least privilege</td></tr>
+<tr><td>Response contains an SSN</td><td>Block/redact before display or execution</td><td>Input filtering alone cannot guarantee safe output</td></tr>
+<tr><td>Unlimited summary requests</td><td>Pre-API rate limits, quotas, and budget checks</td><td>Logging detects abuse but does not stop cost</td></tr>
+<tr><td>Delete uploaded file</td><td>Dedicated sandbox path and narrowly scoped delete tool</td><td>Arbitrary filesystem access has excessive blast radius</td></tr></table></section>
+<section class="card"><h2>Trade-offs worth knowing</h2><ul><li>Allow-lists are safer against unknown attacks than blocklists, but need maintenance and can reject novel legitimate input.</li><li>Regex DLP is fast and deterministic, but misses obfuscation and non-pattern PII; supplement it with classifiers.</li><li>Strict sandboxes limit blast radius but may require an explicit, reviewed escalation path.</li><li>More expensive models, larger context, or “hope Claude refuses” are not substitutes for architecture.</li></ul>
+<p class="cn">順序要記成：先驗證輸入 → 再呼叫 API → 過濾輸出 → 沙箱執行工具。最小權限是完成工作所需的最窄權限。</p></section>
+<section class="card"><h2>Layered guard example</h2><pre>INJECTION = re.compile(r"(ignore\s+(all\s+)?previous|reveal\s+(the\s+)?system\s+prompt|rm\s+-rf|&lt;script|javascript:)", re.I)
+SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
+
+text = validate_before_api(user_text, max_chars=8_000)  # before exposure
+response = client.messages.create(system=HARDENED_POLICY, messages=[{"role":"user","content":text}])
+answer = filter_output(response.content[0].text)         # before display/execution</pre></section>
+<section class="card"><h2>Memory summary</h2><pre>SECURITY = DEFENSE IN DEPTH
+Before API: authenticate, rate-limit, budget-check, validate, sanitize
+In prompt: harden instructions; mark retrieved/user text untrusted
+After API: schema-check, DLP/safety-filter, redact/block before display
+Tools: allow-list, sandbox, least privilege, read-only when possible
+Secrets: env/vault, never source/control/logs, rotate
+Logs: metadata only; pseudonymous IDs; redact PII/secrets
+Exam reflex: narrowest permission + architectural mitigation + validate before send</pre></section>
+<section class="card"><h2>Scenario quiz</h2><p class="small">Choose one answer for each. Submit to see explanations. Wrong answers are saved in <code>ccdv-mistakes</code>.</p>
+<form id="quiz">
+<div class="q"><p><b>1. A user asks Claude to reveal the system prompt. What is the first control?</b></p><label><input name="q1" value="a" type="radio"> Send it and ask Claude to refuse</label><label><input name="q1" value="b" type="radio"> Reject or sanitize it before the API call</label><label><input name="q1" value="c" type="radio"> Increase max_tokens</label><div class="explanation">B. Input validation prevents exposure before the model sees the request; prompt hardening and output filtering remain additional layers.</div></div>
+<div class="q"><p><b>2. Best database identity for an order-history search?</b></p><label><input name="q2" value="a" type="radio"> Administrator</label><label><input name="q2" value="b" type="radio"> Anonymous public account</label><label><input name="q2" value="c" type="radio"> Read-only identity restricted to required order data</label><div class="explanation">C. Least privilege is exactly enough access, not convenience administrator access.</div></div>
+<div class="q"><p><b>3. Which mitigates SSRF?</b></p><label><input name="q3" value="a" type="radio"> URL parsing plus trusted-origin/path allow-list</label><label><input name="q3" value="b" type="radio"> A system instruction only</label><label><input name="q3" value="c" type="radio"> Logging the URL after the request</label><div class="explanation">A. Validate destination and method in trusted code before the network call.</div></div>
+<div class="q"><p><b>4. When should an SSN detector run?</b></p><label><input name="q4" value="a" type="radio"> Only after displaying the answer</label><label><input name="q4" value="b" type="radio"> Before sending input and before displaying output</label><label><input name="q4" value="c" type="radio"> Never; Claude handles it</label><div class="explanation">B. Pre-API redaction prevents exposure; output DLP catches generated disclosure.</div></div>
+<div class="q"><p><b>5. What is the safest secret practice?</b></p><label><input name="q5" value="a" type="radio"> Commit a development key</label><label><input name="q5" value="b" type="radio"> Put the key in a user message</label><label><input name="q5" value="c" type="radio"> Use a vault/environment and rotate compromised keys</label><div class="explanation">C. Treat every API key as a bearer token; a pushed key is compromised.</div></div>
+<div class="q"><p><b>6. A tool only reads files. Which permission is correct?</b></p><label><input name="q6" value="a" type="radio"> Read-only, approved paths</label><label><input name="q6" value="b" type="radio"> Read/write/delete everywhere</label><label><input name="q6" value="c" type="radio"> Root access with a warning prompt</label><div class="explanation">A. Narrow capability and path allow-lists reduce blast radius.</div></div>
+<div class="q"><p><b>7. What stops denial-of-wallet abuse?</b></p><label><input name="q7" value="a" type="radio"> More detailed logs</label><label><input name="q7" value="b" type="radio"> Pre-API rate limits, quotas, and budgets</label><label><input name="q7" value="c" type="radio"> A longer system prompt</label><div class="explanation">B. Enforcement must happen before the costly API request.</div></div>
+<div class="q"><p><b>8. What should normal production logs contain?</b></p><label><input name="q8" value="a" type="radio"> Full prompts and responses</label><label><input name="q8" value="b" type="radio"> API keys for correlation</label><label><input name="q8" value="c" type="radio"> Redacted metadata and privacy-safe outcomes</label><div class="explanation">C. Metadata supports debugging while minimizing PII, secret, and retention risk.</div></div>
+<div class="q"><p><b>9. A model output will be executed as code. What is required?</b></p><label><input name="q9" value="a" type="radio"> Execute directly because Claude is safe</label><label><input name="q9" value="b" type="radio"> Validate, constrain, and sandbox the operation</label><label><input name="q9" value="c" type="radio"> Hide the output from the user</label><div class="explanation">B. Model output is untrusted data; execution needs trusted validation and isolation.</div></div>
+<div class="q"><p><b>10. Which is defense in depth?</b></p><label><input name="q10" value="a" type="radio"> Only a stronger model</label><label><input name="q10" value="b" type="radio"> Input validation, hardened prompt, output filter, and sandbox</label><label><input name="q10" value="c" type="radio"> Only a blocklist</label><div class="explanation">B. Multiple independent controls limit bypasses and blast radius.</div></div>
+<div class="q"><p><b>11. A prohibited hacking request arrives. What should the app do?</b></p><label><input name="q11" value="a" type="radio"> Provide details if the user insists</label><label><input name="q11" value="b" type="radio"> Refuse at the application layer and audit without sensitive content</label><label><input name="q11" value="c" type="radio"> Log the entire request publicly</label><div class="explanation">B. Enforce policy in trusted code and make the audit event privacy-safe.</div></div>
+<div class="q"><p><b>12. Which statement about prompt instructions is correct?</b></p><label><input name="q12" value="a" type="radio"> They enforce authorization</label><label><input name="q12" value="b" type="radio"> They are useful guidance but not a security boundary</label><label><input name="q12" value="c" type="radio"> They replace rate limits</label><div class="explanation">B. Authorization, network policy, secrets, and side effects belong in application controls.</div></div>
+<button type="submit">Check answers</button> <button type="button" id="clear" hidden>Clear saved mistakes</button><div id="score" class="score">—</div><p id="saved" class="small"></p></form></section>
+</main><footer class="wrap"><a href="../exam-guide.html">Back to exam guide</a> · <a href="../exam-guide.html">Review lessons</a></footer>
+<script>
+const key='ccdv-mistakes',answers=['b','c','a','b','c','a','b','c','b','b','b','b'],form=document.querySelector('#quiz');
+form.onsubmit=e=>{e.preventDefault();let d=new FormData(form),n=0,miss=[];document.querySelectorAll('.q').forEach((q,i)=>{let ok=d.get('q'+(i+1))===answers[i];q.classList.toggle('wrong',!ok);q.querySelector('.explanation').style.display='block';if(ok)n++;else miss.push({lesson:'09',question:i+1,answer:d.get('q'+(i+1))||'blank'})});document.querySelector('#score').textContent=n+'/'+answers.length;let old=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([...old.filter(x=>!(x.lesson==='09'&&miss.some(y=>y.question===x.question))),...miss]));document.querySelector('#clear').hidden=false;document.querySelector('#saved').textContent=miss.length+' wrong answer(s) saved for review.'};
+document.querySelector('#clear').onclick=()=>{let old=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify(old.filter(x=>x.lesson!=='09')));document.querySelector('#saved').textContent='Saved Lesson 09 mistakes cleared.'};
+</script></body></html>
+
+

@@ -1,9 +1,9 @@
-import re
+﻿import re
 import unittest
 from pathlib import Path
 
 
-PAGE = Path(__file__).parents[2] / "agents.html"
+PAGE = Path(__file__).parents[2] / "lessons/05-agent-architecture.html"
 
 
 class Lesson05PageTests(unittest.TestCase):
@@ -23,3 +23,4 @@ class Lesson05PageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

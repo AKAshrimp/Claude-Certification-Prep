@@ -1,8 +1,8 @@
-# Claude Course HTML Completion Design
+﻿# Claude Course HTML Completion Design
 
 ## Goal
 
-Complete the interactive CCDV-F study experience for lessons 01–03 and 06–11 using the existing `exam-guide.html`, `cache.html`, and `agents.html` visual language, with the supplied lesson folders and PDF as the content sources.
+Complete the interactive CCDV-F study experience for lessons 01–03 and 06–11 using the existing `exam-guide.html`, `lessons/04-token-optimization.html`, and `lessons/05-agent-architecture.html` visual language, with the supplied lesson folders and PDF as the content sources.
 
 ## Scope
 
@@ -38,4 +38,5 @@ Content is divided among independent lesson pages so learners can study one conc
 - Verify every new HTML file has valid basic document structure and links back to `exam-guide.html`.
 - Verify overview links point to existing files and all 11 lesson cards render.
 - Run the existing Python test suite and the lesson-page tests.
-- Inspect the final Git diff to ensure only the intended documentation and HTML files changed; retain pre-existing `cache.html` and PDF changes.
+- Inspect the final Git diff to ensure only the intended documentation and HTML files changed; retain pre-existing `lessons/04-token-optimization.html` and PDF changes.
+

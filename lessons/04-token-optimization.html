@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -17,7 +17,7 @@
   </style>
 </head>
 <body>
-  <header class="wrap top"><a class="brand" href="exam-guide.html">CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</a><a class="back" href="exam-guide.html">← Back to all lessons</a></header>
+  <header class="wrap top"><a class="brand" href="../exam-guide.html">CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</a><a class="back" href="../exam-guide.html">← Back to all lessons</a></header>
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">Lesson 04 · Token optimization</div>
@@ -83,7 +83,8 @@ prompt_version
 document_version
 locale
 question</pre></article>
-        <article class="card"><h3>Do not cache blindly</h3><ul><li>Account balances</li><li>Private medical information</li><li>One-time secrets</li><li>Security decisions</li><li>Real-time inventory</li></ul></article>
+        <article class="card"><h3>Do not cache blindly</h3><ul><li>Account balances</li><li>Private medical information</li><li>One-time secrets</li><li>Security decisions</li><li>Real-time inventory</li></ul><p><strong>Important:</strong> A JWT stored in Redis can be valid session-state design. That is different from placing a raw JWT in a reusable prompt or response cache.</p><p class="cn">JWT 可以有意存放在 Redis 作為 session 或 revoke list，但必須有 TTL、權限控制、加密/保護和安全清理。這和把 JWT 放進通用 cache 讓其他請求重用是不同概念。</p></article>
+        <article class="card wide callout"><strong>Session store ≠ reusable answer cache.</strong> Redis is often used deliberately for session tokens, refresh-token state, or JWT revocation. Treat the token as a credential: restrict Redis access, set an expiration, isolate users/tenants, avoid logs, and never include it in a prompt cache or a response cache key.<br><span class="cn">Redis session storage 是有目的的狀態儲存；通用 cache 則可能跨請求重用，所以安全要求不同。</span></article>
       </div>
     </section>
 
@@ -117,7 +118,7 @@ question</pre></article>
       </form>
     </section>
   </main>
-  <footer><div class="wrap"><a href="exam-guide.html">← Return to the CCDV-F Exam Studio</a><br><span>Anthropic Claude Certified Developer – Foundations (CCDV-F) · Lesson 04 · English first, 中文輔助</span></div></footer>
+  <footer><div class="wrap"><a href="../exam-guide.html">← Return to the CCDV-F Exam Studio</a><br><span>Anthropic Claude Certified Developer – Foundations (CCDV-F) · Lesson 04 · English first, 中文輔助</span></div></footer>
   <script>
     document.getElementById("quiz").addEventListener("submit", e => {
       e.preventDefault(); const d = new FormData(e.target), answers = ["a","b","a"];
@@ -127,3 +128,5 @@ question</pre></article>
   </script>
 </body>
 </html>
+
+
