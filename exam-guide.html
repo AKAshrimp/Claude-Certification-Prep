@@ -1,237 +1,369 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anthropic Claude Certified Developer – Foundations (CCDV-F) Exam Studio</title>
-  <style>
-    :root {
-      --ink: #edf3ff; --muted: #93a4c5; --bg: #08111f; --panel: #101d31;
-      --panel-2: #14253d; --line: #253955; --cyan: #6ee7f5; --violet: #a78bfa;
-      --green: #7ce7b4; --yellow: #f7d774; --red: #ff8e9e; --shadow: 0 24px 70px #0007;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--ink); background:
-        radial-gradient(circle at 85% -10%, #274c80 0, transparent 33rem),
-        radial-gradient(circle at -10% 20%, #352464 0, transparent 30rem), var(--bg);
-      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    .shell { width: min(1180px, calc(100% - 32px)); margin: auto; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.04em; }
-    .mark { display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
-      color:#08111f; background:linear-gradient(135deg,var(--cyan),var(--violet)); }
-    nav { display:flex; gap:20px; color:var(--muted); font-size:14px; }
-    nav a:hover, nav a:focus { color:var(--cyan); }
-    .hero { display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; padding:56px 0 48px; }
-    .eyebrow { color:var(--cyan); text-transform:uppercase; font-size:12px; font-weight:800; letter-spacing:.16em; }
-    h1 { max-width:760px; margin:12px 0 18px; font-size:clamp(40px, 7vw, 76px); line-height:.98; letter-spacing:-.06em; }
-    h2 { margin:0 0 12px; font-size:clamp(25px, 4vw, 38px); letter-spacing:-.04em; }
-    h3 { margin:0 0 8px; font-size:20px; }
-    p { color:var(--muted); }
-    .hero p { max-width:690px; font-size:18px; }
-    .cn { color:#c6d1e5; font-size:.93em; }
-    .hero-card, .card { background:linear-gradient(145deg,#172a45cc,#0d192bcc); border:1px solid var(--line);
-      border-radius:24px; box-shadow:var(--shadow); }
-    .hero-card { padding:24px; transform:rotate(2deg); }
-    .terminal { border:1px solid #314765; border-radius:16px; overflow:hidden; background:#07101d; }
-    .terminal-head { display:flex; gap:7px; padding:12px 14px; border-bottom:1px solid #1d3049; }
-    .dot { width:8px; height:8px; border-radius:50%; background:var(--red); }
-    .dot:nth-child(2) { background:var(--yellow); }.dot:nth-child(3) { background:var(--green); }
-    pre { margin:0; padding:18px; color:#b9d7ff; font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; }
-    .accent { color:var(--cyan); }.purple { color:var(--violet); }.ok { color:var(--green); }
-    .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
-    button, .button { border:0; border-radius:12px; padding:11px 16px; color:#08111f; background:var(--cyan);
-      font:700 14px inherit; cursor:pointer; transition:.2s transform,.2s filter; }
-    button:hover, .button:hover { transform:translateY(-2px); filter:brightness(1.08); }
-    .button.secondary, button.secondary { color:var(--ink); background:var(--panel-2); border:1px solid var(--line); }
-    section { padding:42px 0; }
-    .section-head { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:20px; }
-    .section-head p { max-width:650px; margin:0; }
-    .flow { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:center; }
-    .step { min-height:112px; display:flex; flex-direction:column; justify-content:center; gap:4px; padding:14px;
-      background:var(--panel); border:1px solid var(--line); border-radius:16px; }
-    .step b { color:var(--cyan); font-size:13px; }.step small { color:var(--muted); line-height:1.35; }
-    .arrow { color:var(--violet); text-align:center; font-size:22px; }
-    .agent-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    .card { padding:22px; }
-    .card ul { margin:12px 0 0; padding-left:22px; color:var(--muted); }
-    .lesson-toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
-    input, select { width:100%; border:1px solid var(--line); border-radius:11px; padding:11px 13px;
-      color:var(--ink); background:#0a1728; font:inherit; outline:none; }
-    input:focus, select:focus, button:focus { outline:3px solid #6ee7f555; outline-offset:2px; }
-    .search { max-width:340px; }
-    .lessons { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
-    .lesson { position:relative; overflow:hidden; }
-    .lesson::before { content:""; position:absolute; width:90px; height:90px; right:-25px; top:-25px;
-      border-radius:50%; background:#6ee7f510; }
-    .lesson-top { display:flex; justify-content:space-between; gap:12px; }
-    .number { color:var(--violet); font-weight:900; font-size:26px; }
-    .tag { color:var(--green); font-size:12px; border:1px solid #7ce7b455; padding:3px 8px; border-radius:20px; white-space:nowrap; }
-    .lesson p { margin:6px 0; }.lesson .exam { margin-top:13px; padding-top:12px; border-top:1px solid var(--line); color:#dce6f8; font-size:14px; }
-    .quiz { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; }
-    .question { margin:0 0 18px; padding:18px; border:1px solid var(--line); border-radius:16px; background:#0c192b; }
-    .question label { display:block; margin:9px 0; padding:9px 11px; border:1px solid #30455f; border-radius:9px; color:var(--muted); cursor:pointer; }
-    .question label:hover { border-color:var(--cyan); color:var(--ink); }
-    .question input { width:auto; margin-right:8px; accent-color:var(--cyan); }
-    .score { font-size:42px; line-height:1; color:var(--cyan); font-weight:900; }
-    .code-map { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .code-map code { display:block; margin-bottom:8px; color:var(--cyan); font-size:14px; }
-    footer { padding:40px 0 60px; color:var(--muted); border-top:1px solid var(--line); }
-    @media (max-width:850px) {
-      .hero, .agent-grid, .quiz { grid-template-columns:1fr; }
-      .hero-card { transform:none; }.flow { grid-template-columns:repeat(2,1fr); }
-      .arrow { display:none; }.lessons { grid-template-columns:1fr; }.code-map { grid-template-columns:1fr 1fr; }
-      nav { display:none; }
-    }
-    @media (max-width:520px) { .shell { width:min(100% - 22px,1180px); }.flow,.code-map { grid-template-columns:1fr; } h1 { font-size:48px; } }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Standalone CCDV-F exam blueprint and 16-topic study guide.">
+<title>CCDV-F Exam Studio | Blueprint & Study Guide</title>
+<style>
+:root{--ink:#edf3ff;--muted:#a3b2ce;--bg:#08111f;--panel:#101d31;--panel2:#14253d;--line:#253955;--cyan:#6ee7f5;--violet:#a78bfa;--green:#7ce7b4;--yellow:#f7d774;--shadow:0 20px 55px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 85% -10%,#274c80 0,transparent 33rem),radial-gradient(circle at -10% 20%,#352464 0,transparent 30rem),var(--bg);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.shell{width:min(1180px,calc(100% - 32px));margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{color:var(--ink);display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.04em}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#08111f;background:linear-gradient(135deg,var(--cyan),var(--violet))}nav{display:flex;gap:18px;font-size:14px}nav a{text-decoration:none;color:var(--muted)}.hero{padding:50px 0 40px;max-width:850px}.eyebrow{color:var(--cyan);text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.15em}h1{font-size:clamp(38px,7vw,72px);line-height:1;letter-spacing:-.055em;margin:12px 0 18px}h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:0 0 10px}h3{font-size:20px;margin:0 0 8px}p{color:var(--muted)}.cn{color:#c6d1e5;font-size:.93em}.hero p{font-size:18px;max-width:760px}.card{background:linear-gradient(145deg,#172a45cc,#0d192bcc);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}section{padding:34px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.section-head p{max-width:650px;margin:0}.domains{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.domain{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.domain b{display:block;color:var(--cyan);font-size:21px}.domain small{color:var(--muted)}.notice{border-left:3px solid var(--yellow);padding:8px 14px;background:#f7d7740d;color:var(--muted);font-size:14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{width:auto;min-width:180px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);background:#0a1728;font:inherit}.toolbar input{flex:1}.toolbar :focus,button:focus,a:focus{outline:3px solid #6ee7f577;outline-offset:2px}.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.topic{position:relative}.topic-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.number{color:var(--violet);font-size:25px;font-weight:900}.priority{white-space:nowrap;color:var(--green);border:1px solid #7ce7b455;border-radius:20px;padding:2px 9px;font-size:12px}.topic p{margin:6px 0}.meta{font-size:14px;color:#dce6f8;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.meta b{color:var(--cyan)}.crosswalk{color:var(--yellow)}details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{list-style:none}summary::-webkit-details-marker{display:none}.expand,button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);background:var(--panel2)}.expand{width:100%;text-align:left}.expand:after{content:"＋";float:right;color:var(--cyan)}details[open] .expand:after{content:"−"}details p{margin:10px 0}.lesson-link{display:inline-block;margin:8px 8px 0 0;color:var(--cyan);font-size:13px}.progress{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:12px}.progress input{width:18px;height:18px;accent-color:var(--cyan)}button:hover{border-color:var(--cyan)}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.map code{color:var(--cyan)}footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);font-size:14px}.empty{grid-column:1/-1}.cn{display:block}@media(max-width:850px){.domains{grid-template-columns:repeat(2,1fr)}.topics{grid-template-columns:1fr}.map{grid-template-columns:repeat(2,1fr)}nav{display:none}.section-head{display:block}.section-head p{margin-top:8px}}@media(max-width:520px){.shell{width:calc(100% - 22px)}.domains,.map{grid-template-columns:1fr}}
+ .bar-track{height:8px;margin-top:12px;overflow:hidden;border-radius:999px;background:#253955}
+ .bar-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+</style>
 </head>
-<body>
-  <header class="shell topbar">
-    <a class="brand" href="#top"><span class="mark">✦</span><span>CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</span></a>
-    <nav><a href="#agent">Agent</a><a href="#lessons">11 lessons</a><a href="#quiz">Quiz</a><a href="#code">Code map</a></nav>
-  </header>
-
-  <main id="top" class="shell">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">English-first · 中文輔助 · practical exam prep</div>
-        <h1>Build the mental model. Pass the exam.</h1>
-        <p>Understand how Claude applications work by following one concrete system:
-          a bounded API QA Testing Agent. <span class="cn">用一個完整案例，把 11 課串成一個可運行的心智模型。</span></p>
-        <div class="buttons"><a class="button" href="#agent">Learn the agent</a><a class="button secondary" href="#lessons">Explore all lessons</a></div>
-      </div>
-      <div class="hero-card">
-        <div class="terminal"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
-          <pre><span class="purple">requirement</span> = <span class="accent">"Verify GET /users"</span>
-
-<span class="purple">Claude</span> proposes a TestCase
-<span class="purple">Pydantic</span> validates the shape
-<span class="purple">Guards</span> validate the boundary
-<span class="purple">Tool</span> executes one safe request
-<span class="ok">Report: 200 · PASS · redacted</span></pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="agent">
-      <div class="section-head"><div><div class="eyebrow">Core concept / 核心原理</div><h2>How the agent runs</h2></div>
-        <p>It is not “Claude doing everything.” It is an application-controlled workflow where the model proposes and Python decides. <span class="cn">模型提出建議，程式負責驗證和執行。</span></p></div>
-      <div class="flow">
-        <div class="step"><b>01 · Input</b><small>Requirement text<br>需求描述</small></div><div class="arrow">→</div>
-        <div class="step"><b>02 · Generate</b><small>Claude proposes cases<br>產生測試案例</small></div><div class="arrow">→</div>
-        <div class="step"><b>03 · Validate</b><small>Pydantic + guards<br>結構與安全驗證</small></div><div class="arrow">→</div>
-        <div class="step"><b>04 · Execute</b><small>Allow-listed HTTP<br>安全執行請求</small></div>
-      </div>
-      <div class="agent-grid" style="margin-top:18px">
-        <article class="card"><h3>What Claude does</h3><ul><li>Turns natural language into structured test cases.</li><li>Explains failures and suggests a diagnosis.</li><li>Uses XML boundaries and explicit schemas.</li></ul><p class="cn">Claude 擅長理解語意與產生結構化建議，但不應直接擁有執行權。</p></article>
-        <article class="card"><h3>What Python controls</h3><ul><li>Allowed origin, path, method, and request budget.</li><li>Approval before state-changing operations.</li><li>Retries, redaction, reports, and checkpoints.</li></ul><p class="cn">Python 是真正的安全邊界：驗證、限制、批准後才執行。</p></article>
-      </div>
-    </section>
-
-    <section id="lessons">
-      <div class="section-head"><div><div class="eyebrow">11-course map / 十一課地圖</div><h2>What you learned</h2></div>
-        <p>Search by topic or filter the lessons. Each card includes an exam angle. <span class="cn">每張卡都有考試重點。</span></p></div>
-      <div class="lesson-toolbar"><input id="search" class="search" placeholder="Search lessons, e.g. security, tokens..." aria-label="Search lessons"><select id="filter" aria-label="Filter lessons"><option value="all">All lessons</option><option value="architecture">Architecture</option><option value="safety">Safety</option><option value="api">API & tools</option><option value="evaluation">Evaluation</option></select></div>
-      <div id="lessonGrid" class="lessons"></div>
-    </section>
-
-    <section id="code">
-      <div class="section-head"><div><div class="eyebrow">Learn from the source / 對照程式碼</div><h2>Where the ideas live</h2></div>
-        <p>Open the matching file while studying the lesson. <span class="cn">看課程時同步看對應的原始碼。</span></p></div>
-      <div class="code-map">
-        <div class="card"><code>schemas.py</code><b>Lesson 7</b><p>Strict structured output, enums, Pydantic validation.</p></div>
-        <div class="card"><code>claude_client.py</code><b>Lessons 1, 3, 4</b><p>Messages API, model routing, token usage.</p></div>
-        <div class="card"><code>prompts.py</code><b>Lesson 7</b><p>XML boundaries, few-shot, safe instructions.</p></div>
-        <div class="card"><code>guards.py</code><b>Lesson 9</b><p>Prompt injection, secrets, SSRF boundaries.</p></div>
-        <div class="card"><code>tools.py</code><b>Lesson 8</b><p>Tool contract, trusted origin, bounded HTTP.</p></div>
-        <div class="card"><code>graph.py</code><b>Lessons 5, 6</b><p>Nodes, routing, retry limits, approval pause.</p></div>
-        <div class="card"><code>report.py</code><b>Lessons 4, 9</b><p>Usage summaries and redacted output.</p></div>
-        <div class="card"><code>tests/</code><b>Lessons 10, 11</b><p>Fixtures, regression checks, end-to-end proof.</p></div>
-        <div class="card"><code>api.py + cli.py</code><b>Lesson 6</b><p>Expose the workflow as usable interfaces.</p></div>
-      </div>
-    </section>
-
-    <section id="quiz">
-      <div class="section-head"><div><div class="eyebrow">Exam checkpoint / 考試檢查點</div><h2>Test your reasoning</h2></div>
-        <p>Choose the best answer, then reveal your score. <span class="cn">先自己思考，再查看結果。</span></p></div>
-      <div class="quiz">
-        <form id="quizForm" class="card">
-          <div class="question"><b>1. What is the safest execution pattern for a Claude API QA agent?</b><p class="cn">哪一種執行方式最安全？</p>
-            <label><input type="radio" name="q1" value="a"> Let Claude construct and execute arbitrary URLs.</label>
-            <label><input type="radio" name="q1" value="b"> Let Python validate an allow-listed, structured case before executing HTTP.</label>
-            <label><input type="radio" name="q1" value="c"> Hide all tools and trust the system prompt.</label></div>
-          <div class="question"><b>2. When should a workflow pause?</b><p class="cn">什麼情況應該暫停流程？</p>
-            <label><input type="radio" name="q2" value="a"> Before every GET request.</label>
-            <label><input type="radio" name="q2" value="b"> When a state-changing request needs explicit human approval.</label>
-            <label><input type="radio" name="q2" value="c"> Only after a production incident.</label></div>
-          <div class="question"><b>3. What does a golden set mainly support?</b><p class="cn">Golden set 主要用來做什麼？</p>
-            <label><input type="radio" name="q3" value="a"> Regression and quality evaluation.</label>
-            <label><input type="radio" name="q3" value="b"> Increasing the context window.</label>
-            <label><input type="radio" name="q3" value="c"> Replacing all safety guards.</label></div>
-          <button type="submit">Check answers</button>
-        </form>
-        <aside class="card"><div class="eyebrow">Your checkpoint</div><div id="score" class="score">—</div><p id="feedback">Answer the three questions to see your result.</p><p class="cn">考試技巧：先找出選項中是否違反安全邊界、結構化輸出或可驗證性。</p><button id="reset" class="secondary" type="button">Reset quiz</button></aside>
-      </div>
-    </section>
-  </main>
-  <footer><div class="shell"><b>Anthropic Claude Certified Developer – Foundations (CCDV-F)</b><br><span>Exam Studio built around the Claude QA Testing Agent · English first, 中文輔助</span></div></footer>
-  <script>
-    const lessons = [
-      ["01","Claude API Mechanics","Messages, roles, streaming, tool use","api","Put system instructions in the system field; keep user data in messages.","System prompt 和 messages 的責任不同。"],
-      ["02","Files API & Batch Processing","Files, batches, async application patterns","api","Batching improves throughput, but does not remove the need for validation.","批次處理提升效率，但不能取代驗證。"],
-      ["03","Model Selection & Routing","Opus, Sonnet, Haiku tradeoffs","architecture","Choose models by task complexity, quality, latency, and cost.","依任務複雜度和成本選 model。"],
-      ["04","Token Optimization","Caching, batching, context trimming","architecture","Track input/output usage and remove context that does not help the task.","管理 token 就是管理成本和上下文品質。"],
-      ["05","Agent Architecture","Loops, retries, subagents, orchestration","architecture","Every loop needs a bound; retries should respond to failure categories.","所有 loop 都必須有上限。"],
-      ["06","Workflows vs Agents","LangGraph, approval, multi-agent design","architecture","Use deterministic workflow edges when policy and safety must be predictable.","需要可預測政策時，workflow 通常優於自由 agent。"],
-      ["07","Prompt Engineering","XML, few-shot, structured output","api","Clear boundaries plus schema validation outperform vague formatting instructions.","XML 邊界和 schema 一起使用更可靠。"],
-      ["08","Tools & MCP","Tool contracts, schemas, server boundaries","api","Tools should expose narrow, typed capabilities rather than arbitrary power.","工具應該窄、清楚、有型別。"],
-      ["09","Security & Guardrails","Injection, SSRF, secrets, least privilege","safety","Prompts are not security boundaries; enforce policy in application code.","Prompt 不是安全邊界，程式才是。"],
-      ["10","Eval & Debugging","Golden sets, observability, regression testing","evaluation","Measure behavior with repeatable fixtures and inspect the complete interaction chain.","用可重複 fixture 做 regression。"],
-      ["11","Full Exam Simulation","Timing, review, exam strategy","evaluation","Read the question constraint first, eliminate unsafe or non-deterministic options.","先找題目的限制，再排除不安全選項。"]
-    ];
-    const pages = {
-      "01": ["lessons/01-api.html", "Open full API mechanics lesson"],
-      "02": ["lessons/02-files-batch.html", "Open full Files & batch lesson"],
-      "03": ["lessons/03-model-routing.html", "Open full model routing lesson"],
-      "04": ["lessons/04-token-optimization.html", "Open full caching lesson"],
-      "05": ["lessons/05-agent-architecture.html", "Open full agent architecture lesson"],
-      "06": ["lessons/06-workflows-lessons/05-agent-architecture.html", "Open full workflow lesson"],
-      "07": ["lessons/07-prompt-engineering.html", "Open full prompt lesson"],
-      "08": ["lessons/08-tools-mcp.html", "Open full tools & MCP lesson"],
-      "09": ["lessons/09-security.html", "Open full security lesson"],
-      "10": ["lessons/10-evals-debugging.html", "Open full eval lesson"],
-      "11": ["lessons/11-exam-strategy.html", "Open full exam strategy lesson"]
-    };
-    const grid = document.getElementById("lessonGrid");
-    const render = () => {
-      const q = document.getElementById("search").value.toLowerCase();
-      const f = document.getElementById("filter").value;
-      grid.innerHTML = lessons.filter(x => (f === "all" || x[3] === f) && x.join(" ").toLowerCase().includes(q)).map(x => {
-        const page = pages[x[0]];
-        return `
-        <article class="card lesson"><div class="lesson-top"><span class="number">${x[0]}</span><span class="tag">${x[3]}</span></div>
-        <h3>${page ? `<a href="${page[0]}">${x[1]} ↗</a>` : x[1]}</h3><p>${x[2]}</p><div class="exam"><b>Exam angle:</b> ${x[4]}<br><span class="cn">${x[5]}</span>${page ? `<br><a class="button secondary" href="${page[0]}" style="display:inline-block;margin-top:10px;padding:7px 10px;font-size:12px">${page[1]}</a>` : ""}</div></article>`;
-      }).join("");
-    };
-    document.getElementById("search").addEventListener("input", render);
-    document.getElementById("filter").addEventListener("change", render);
-    render();
-    document.getElementById("quizForm").addEventListener("submit", e => {
-      e.preventDefault(); const data = new FormData(e.target);
-      const score = ["q1","q2","q3"].filter((q,i) => data.get(q) === ["b","b","a"][i]).length;
-      document.getElementById("score").textContent = `${score}/3`;
-      document.getElementById("feedback").textContent = score === 3 ? "Strong reasoning. Keep practicing explanations." : "Review Lessons 6, 8, and 9, then try again.";
-      localStorage.setItem("ccdv-score", score);
-    });
-    document.getElementById("reset").addEventListener("click", () => { document.getElementById("quizForm").reset(); document.getElementById("score").textContent = "—"; document.getElementById("feedback").textContent = "Answer the three questions to see your result."; localStorage.removeItem("ccdv-score"); });
-    const saved = localStorage.getItem("ccdv-score"); if (saved) { document.getElementById("score").textContent = `${saved}/3`; document.getElementById("feedback").textContent = "Saved from your previous visit."; }
-  </script>
-</body>
-</html>
-
-
+<body><header class="shell topbar"><a class="brand" href="#top"><span class="mark">✦</span> CLAUDE CERTIFIED DEVELOPER · FOUNDATIONS</a><nav><a href="#blueprint">Blueprint</a><a href="#topics">16 topics</a><a href="#quiz">Quiz</a><a href="#code">Code map</a></nav></header>
+<main id="top" class="shell">
+<section class="hero"><div class="eyebrow">English-first · 中文輔助 · practical exam prep</div><h1>Study the blueprint. Build the skill.</h1><p>Start with the public CCDV-F exam domains, then connect them to all 16 topics in the PDF study guide. The topic-to-domain crosswalk is editorial, designed to help prioritize—not an official mapping. <span class="cn">先掌握考試藍圖，再把官方領域連結到 PDF 的 16 個主題。</span></p><aside class="card"><h3>How to use this page</h3><p>Start with domain weights, then filter the topic map by domain or priority. Search for weak areas, open each topic for core concepts and exam tips, and check it off as you study. Finish with the quiz. <span class="cn">先看考試權重，再依領域或優先度篩選；讀完主題後勾選進度，最後用測驗檢查理解。</span></p></aside><p><strong id="progressSummary">0 / 16 topics complete</strong></p></section>
+<section id="blueprint"><div class="section-head"><div><div class="eyebrow">Public exam blueprint · v1.0 · effective July 2026</div><h2>Eight exam domains</h2></div><p>Weights represent exam weighting, not guaranteed question counts.</p></div><div id="domains" class="domains"></div><p class="notice">Source note: public CCDV-F Exam Guide v1.0, effective July 2026. The eight published domain weights shown here total 100.0%. Percentages are exam weighting, not predicted question counts. Topic-to-domain tags are an editorial crosswalk.</p></section>
+<section id="topics"><div class="section-head"><div><div class="eyebrow">PDF study-guide map / 十六個主題</div><h2>Sixteen topics, one study path</h2></div><p>Filter by exam domain or priority, search concepts, open details, and save progress on this device.</p></div><div class="toolbar"><input id="search" type="search" aria-label="Search topics" placeholder="Search topics, concepts, exam tips…"><select id="domainFilter" aria-label="Filter by exam domain"><option value="all">All domains</option></select><select id="priorityFilter" aria-label="Filter by priority"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Supplemental</option></select><select id="statusFilter" aria-label="Filter completion status"><option value="all">All completion statuses</option><option value="complete">Complete</option><option value="incomplete">Incomplete</option></select><button id="resetProgress" type="button">Reset progress</button></div><div id="topicGrid" class="topics"></div></section>
+<section id="quiz"><div class="section-head"><div><div class="eyebrow">Exam checkpoint / 考試檢查點</div><h2>Test your reasoning</h2></div><p>Choose the best answer, then check your result.</p></div><div class="card"><form id="quizForm"><div class="question"><b>1. What is the safest execution pattern for a Claude API QA agent?</b><label><input type="radio" name="q1" value="a"> Let Claude execute arbitrary URLs.</label><label><input type="radio" name="q1" value="b"> Validate an allow-listed structured case before HTTP execution.</label><label><input type="radio" name="q1" value="c"> Trust the system prompt as the only guard.</label></div><div class="question"><b>2. When should a workflow pause?</b><label><input type="radio" name="q2" value="a"> Before every GET.</label><label><input type="radio" name="q2" value="b"> Before consequential actions needing human approval.</label><label><input type="radio" name="q2" value="c"> Only after an incident.</label></div><div class="question"><b>3. What does a golden set mainly support?</b><label><input type="radio" name="q3" value="a"> Regression and quality evaluation.</label><label><input type="radio" name="q3" value="b"> Increasing context length.</label><label><input type="radio" name="q3" value="c"> Replacing safety guards.</label></div><button type="submit">Check answers</button> <button id="resetQuiz" type="button">Reset quiz</button></form><p id="quizResult" aria-live="polite">Answer all three questions to see your result.</p></div></section>
+<section id="code"><div class="section-head"><div><div class="eyebrow">Learn from the source</div><h2>Project code map</h2></div><p>Use these files alongside the existing lessons; code paths are project-relative.</p></div><div class="map"><article class="card"><code>schemas.py · prompts.py</code><p>Structured output, validation and prompt boundaries · Lessons 7.</p></article><article class="card"><code>claude_client.py</code><p>Messages API, model routing and token usage · Lessons 1, 3, 4.</p></article><article class="card"><code>guards.py · tools.py</code><p>Injection, secrets, tool contracts and bounded HTTP · Lessons 8, 9.</p></article><article class="card"><code>graph.py</code><p>Routing, retries and approval pauses · Lessons 5, 6 (workflow lesson link corrected).</p></article><article class="card"><code>report.py · tests/</code><p>Redacted reporting, fixtures, regression checks · Lessons 10, 11.</p></article><article class="card"><code>api.py + cli.py</code><p>Expose the workflow through usable interfaces.</p></article></div></section>
+</main><footer><div class="shell"><b>Anthropic Claude Certified Developer – Foundations (CCDV-F)</b><br>Sources: Claude_Dev_Cert_Study_Guide.pdf; public CCDV-F Exam Guide v1.0 (effective July 2026). Topic-to-domain relationships are editorial; exam percentages are weights, not question-count promises.</div></footer>
+<script>
+"use strict";
+const domains=[
+["Agents and Workflows",14.7],["Applications and Integration",33.1],["Claude Code",3.1],["Eval, Testing, and Debugging",2.6],
+["Fundamentals",16.8],["Prompt and Context Engineering",11.0],["Security and Safety",8.0],["Tools, Functions, and MCP",10.7]
+];
+const topics=[
+  {
+    "id": "prompting-output",
+    "title": "Prompting & Output Control",
+    "summary": "XML boundaries, role separation, few-shot examples and schema-constrained responses.",
+    "core": "XML boundaries, role separation, few-shot examples and schema-constrained responses.",
+    "watchouts": "Vague formatting instructions fail; validate the output in application code.",
+    "tips": "Find the exact output contract and distinguish prompt guidance from enforcement.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "07",
+        "title": "Prompt Engineering",
+        "href": "lessons/07-prompt-engineering.html"
+      }
+    ],
+    "domainIds": [
+      "Prompt and Context Engineering",
+      "Applications and Integration"
+    ]
+  },
+  {
+    "id": "tokens-context-sampling",
+    "title": "Tokens, Context, and Sampling",
+    "summary": "Token budgets, context windows, truncation, temperature and output limits.",
+    "core": "Token budgets, context windows, truncation, temperature and output limits.",
+    "watchouts": "Longer context can dilute relevance; sampling changes variability, not correctness.",
+    "tips": "Identify token and context constraints before proposing a model or prompt change.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "04",
+        "title": "Token Optimization",
+        "href": "lessons/04-token-optimization.html"
+      }
+    ],
+    "domainIds": [
+      "Fundamentals",
+      "Fundamentals"
+    ]
+  },
+  {
+    "id": "tool-agent-loops",
+    "title": "Tool-Use & Agent Loops",
+    "summary": "Typed tool schemas, tool results, model/application control and bounded loops.",
+    "core": "Typed tool schemas, tool results, model/application control and bounded loops.",
+    "watchouts": "Tool calls are proposals; validate arguments and bound iterations, retries and permissions.",
+    "tips": "Trace each handoff, tool result and termination condition.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "01",
+        "title": "Claude API Mechanics",
+        "href": "lessons/01-api.html"
+      },
+      {
+        "lesson": "08",
+        "title": "Tools & MCP",
+        "href": "lessons/08-tools-mcp.html"
+      }
+    ],
+    "domainIds": [
+      "Agents and Workflows",
+      "Applications and Integration"
+    ]
+  },
+  {
+    "id": "streaming-async",
+    "title": "Streaming & Async Patterns",
+    "summary": "Incremental events, async orchestration and long-running operations.",
+    "core": "Incremental events, async orchestration and long-running operations.",
+    "watchouts": "Partial output is not a completed result; handle cancellation, errors and ordering.",
+    "tips": "Distinguish streaming UX from durable background/batch processing.",
+    "priority": "Medium",
+    "relatedLessons": [
+      {
+        "lesson": "01",
+        "title": "Claude API Mechanics",
+        "href": "lessons/01-api.html"
+      },
+      {
+        "lesson": "02",
+        "title": "Files API & Batch Processing",
+        "href": "lessons/02-files-batch.html"
+      }
+    ],
+    "domainIds": [
+      "Applications and Integration",
+      "Fundamentals"
+    ]
+  },
+  {
+    "id": "context-memory",
+    "title": "Context Engineering & Memory",
+    "summary": "Select, retrieve, summarize and update task-relevant context across steps.",
+    "core": "Select, retrieve, summarize and update task-relevant context across steps.",
+    "watchouts": "Memory can be stale or untrusted; do not treat retrieved text as trusted instructions.",
+    "tips": "Prefer relevant, bounded context and preserve provenance.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "04",
+        "title": "Token Optimization",
+        "href": "lessons/04-token-optimization.html"
+      },
+      {
+        "lesson": "05",
+        "title": "Agent Architecture",
+        "href": "lessons/05-agent-architecture.html"
+      }
+    ],
+    "domainIds": [
+      "Prompt and Context Engineering",
+      "Agents and Workflows"
+    ]
+  },
+  {
+    "id": "agent-hitl-orchestration",
+    "title": "Agent Construction, HITL & Multi-Agent Orchestration",
+    "summary": "Workflow graphs, delegated agents, checkpoints and human approval boundaries.",
+    "core": "Workflow graphs, delegated agents, checkpoints and human approval boundaries.",
+    "watchouts": "More agents add coordination and failure modes; require approval for consequential actions.",
+    "tips": "Use deterministic workflow control where policy or safety must be predictable.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "05",
+        "title": "Agent Architecture",
+        "href": "lessons/05-agent-architecture.html"
+      },
+      {
+        "lesson": "06",
+        "title": "Workflows vs Agents",
+        "href": "lessons/06-workflows-agents.html"
+      }
+    ],
+    "domainIds": [
+      "Agents and Workflows",
+      "Security and Safety"
+    ]
+  },
+  {
+    "id": "multimodal-batch",
+    "title": "Multimodal & Batch Processing",
+    "summary": "Images and other supported modalities, asynchronous batch jobs and result reconciliation.",
+    "core": "Images and other supported modalities, asynchronous batch jobs and result reconciliation.",
+    "watchouts": "Validate file/type/size and correlate asynchronous results; batch does not guarantee immediate completion.",
+    "tips": "Separate modality input handling from batch lifecycle management.",
+    "priority": "Medium",
+    "relatedLessons": [
+      {
+        "lesson": "02",
+        "title": "Files API & Batch Processing",
+        "href": "lessons/02-files-batch.html"
+      }
+    ],
+    "domainIds": [
+      "Applications and Integration",
+      "Fundamentals"
+    ]
+  },
+  {
+    "id": "claude-code",
+    "title": "Claude Code: Permissions, CLAUDE.md, Hooks, Skills, Subagents",
+    "summary": "Repository instructions, tool permissions, lifecycle hooks, reusable skills and delegation.",
+    "core": "Repository instructions, tool permissions, lifecycle hooks, reusable skills and delegation.",
+    "watchouts": "Instructions are not a security boundary; scope permissions and review hook side effects.",
+    "tips": "Understand configuration scope and least privilege for automated coding.",
+    "priority": "Medium",
+    "relatedLessons": [],
+    "domainIds": [
+      "Claude Code",
+      "Security and Safety",
+      "Agents and Workflows"
+    ]
+  },
+  {
+    "id": "mcp-servers",
+    "title": "MCP Servers: Tools, Transport, Scope, Secrets",
+    "summary": "MCP tool resources, transport choices, server scope and credential handling.",
+    "core": "MCP tool resources, transport choices, server scope and credential handling.",
+    "watchouts": "Treat server output as untrusted; avoid broad credentials and overpowered tools.",
+    "tips": "Match transport to deployment and keep secrets out of prompts/logs.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "08",
+        "title": "Tools & MCP",
+        "href": "lessons/08-tools-mcp.html"
+      }
+    ],
+    "domainIds": [
+      "Applications and Integration",
+      "Tools, Functions, and MCP",
+      "Security and Safety"
+    ]
+  },
+  {
+    "id": "enterprise-deployment",
+    "title": "Enterprise Integration & Regulated Deployment",
+    "summary": "Identity, audit, data boundaries, deployment controls and operational governance.",
+    "core": "Identity, audit, data boundaries, deployment controls and operational governance.",
+    "watchouts": "A model response does not replace compliance controls, access policy or auditability.",
+    "tips": "Choose controls by data sensitivity and deployment constraints.",
+    "priority": "Medium",
+    "relatedLessons": [],
+    "domainIds": [
+      "Applications and Integration",
+      "Security and Safety"
+    ]
+  },
+  {
+    "id": "evals-testing-tracing",
+    "title": "Evals, Testing & Tracing",
+    "summary": "Golden sets, regression tests, trace inspection and quality dimensions.",
+    "core": "Golden sets, regression tests, trace inspection and quality dimensions.",
+    "watchouts": "A single aggregate score hides regressions; evaluate realistic edge cases and failures.",
+    "tips": "Use repeatable tests and inspect the full interaction chain.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "10",
+        "title": "Eval & Debugging",
+        "href": "lessons/10-evals-debugging.html"
+      }
+    ],
+    "domainIds": [
+      "Eval, Testing, and Debugging",
+      "Applications and Integration"
+    ]
+  },
+  {
+    "id": "production-failures",
+    "title": "Production Failure Handling",
+    "summary": "Timeouts, retries, rate limits, fallbacks, idempotency and incident diagnosis.",
+    "core": "Timeouts, retries, rate limits, fallbacks, idempotency and incident diagnosis.",
+    "watchouts": "Unbounded retries amplify outages; classify failures before retrying.",
+    "tips": "Retry transient faults selectively with limits and observable outcomes.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "10",
+        "title": "Eval & Debugging",
+        "href": "lessons/10-evals-debugging.html"
+      }
+    ],
+    "domainIds": [
+      "Applications and Integration",
+      "Agents and Workflows"
+    ]
+  },
+  {
+    "id": "cost-latency-models",
+    "title": "Cost, Latency & Model Selection",
+    "summary": "Model/task fit, prompt caching, batching, latency budgets and usage accounting.",
+    "core": "Model/task fit, prompt caching, batching, latency budgets and usage accounting.",
+    "watchouts": "Cheapest model is not always cheapest end-to-end; measure quality alongside cost.",
+    "tips": "Choose by task complexity, quality, latency and cost evidence.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "03",
+        "title": "Model Selection & Routing",
+        "href": "lessons/03-model-routing.html"
+      },
+      {
+        "lesson": "04",
+        "title": "Token Optimization",
+        "href": "lessons/04-token-optimization.html"
+      }
+    ],
+    "domainIds": [
+      "Fundamentals",
+      "Applications and Integration"
+    ]
+  },
+  {
+    "id": "security-sandboxing",
+    "title": "Security: Injection, Least Privilege, Sandboxing",
+    "summary": "Prompt injection defenses, tool allowlists, secrets hygiene and isolation.",
+    "core": "Prompt injection defenses, tool allowlists, secrets hygiene and isolation.",
+    "watchouts": "Prompts cannot enforce security; validate at trusted boundaries and minimize authority.",
+    "tips": "Find the actual enforcement boundary, not merely reassuring prompt language.",
+    "priority": "High",
+    "relatedLessons": [
+      {
+        "lesson": "09",
+        "title": "Security & Guardrails",
+        "href": "lessons/09-security.html"
+      }
+    ],
+    "domainIds": [
+      "Security and Safety",
+      "Applications and Integration"
+    ]
+  },
+  {
+    "id": "accelerators-packaging",
+    "title": "Accelerators, Packaging & Contribution",
+    "summary": "Reusable project assets, packaging, contribution workflows and reproducible setup.",
+    "core": "Reusable project assets, packaging, contribution workflows and reproducible setup.",
+    "watchouts": "Do not assume an accelerator is production-ready or trustworthy without review.",
+    "tips": "Check provenance, compatibility and reproducibility before adoption.",
+    "priority": "Supplemental",
+    "relatedLessons": [],
+    "domainIds": [
+      "Applications and Integration"
+    ]
+  },
+  {
+    "id": "requirements-lifecycle",
+    "title": "Requirements, Lifecycle & Deployment Platforms",
+    "summary": "Requirements analysis, environment configuration, release lifecycle and platform fit.",
+    "core": "Requirements analysis, environment configuration, release lifecycle and platform fit.",
+    "watchouts": "Deployment choices change operational constraints; account for configuration and rollback.",
+    "tips": "Map requirements to runtime, operational and security constraints.",
+    "priority": "Medium",
+    "relatedLessons": [],
+    "domainIds": [
+      "Applications and Integration",
+      "Agents and Workflows"
+    ]
+  }
+];
+const domainWeight=new Map(domains.map(([name,weight])=>[name,weight]));
+const domainsEl=document.getElementById("domains"), domainFilter=document.getElementById("domainFilter"), grid=document.getElementById("topicGrid");
+domains.forEach(([name,weight])=>{const d=document.createElement("article");d.className="domain";d.innerHTML=`<b>${weight===null?"Weight unconfirmed":`${weight.toFixed(1)}%`}</b><span>${name}</span>${weight===null?"":`<div class="bar-track" role="img" aria-label="${weight}% exam weight"><span class="bar-fill" style="width:${weight}%"></span></div>`}`;domainsEl.append(d);const o=document.createElement("option");o.value=name;o.textContent=name;domainFilter.append(o)});
+const safe=(s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key="ccdv-topics-v1";
+const safeGet=(name)=>{try{return localStorage.getItem(name)}catch{return null}};
+const safeSet=(name,value)=>{try{localStorage.setItem(name,value);return true}catch{return false}};
+const safeRemove=(name)=>{try{localStorage.removeItem(name);return true}catch{return false}};
+const getDone=()=>{try{return JSON.parse(safeGet(key)||"[]")}catch{return []}};
+function render(){const q=document.getElementById("search").value.trim().toLowerCase(),d=domainFilter.value,p=document.getElementById("priorityFilter").value,status=document.getElementById("statusFilter").value,done=getDone();const items=topics.filter(t=>(d==="all"||t.domainIds.includes(d))&&(p==="all"||t.priority===p)&&(status==="all"||(status==="complete")===done.includes(t.id))&&JSON.stringify(t).toLowerCase().includes(q));
+document.getElementById("progressSummary").textContent=`${done.length} / 16 topics complete`;
+grid.innerHTML=items.length?items.map(t=>{const id=t.id,topicNumber=topics.indexOf(t)+1;const crosswalk=t.domainIds.map(name=>{const weight=domainWeight.get(name);return `${safe(name)} (${weight===null||weight===undefined?"weight unconfirmed":`${weight.toFixed(1)}%`})`}).join(" · ");return `<article id="topic-${safe(id)}" class="card topic"><div class="topic-head"><span class="number">${String(topicNumber).padStart(2,"0")}</span><span class="priority">${safe(t.priority)} priority</span></div><h3>${safe(t.title)}</h3><p>${safe(t.summary)}</p><div class="meta"><b>Watch-outs:</b> ${safe(t.watchouts)}<br><b>Exam tip:</b> ${safe(t.tips)}<br><b>Editorial domain crosswalk:</b> <span class="crosswalk">${crosswalk}</span></div><details id="details-${safe(id)}"><summary class="expand" role="button" tabindex="0" aria-expanded="false" aria-controls="content-${safe(id)}">Topic details</summary><div id="content-${safe(id)}"><p><b>Core concepts:</b> ${safe(t.core)}</p><p><b>Postmortem takeaway:</b> ${safe(t.watchouts)}</p>${t.relatedLessons.map(l=>`<a class="lesson-link" href="${safe(l.href)}">Lesson ${safe(l.lesson)}: ${safe(l.title)} ↗</a>`).join("")||"<p>No direct lesson link; use the source PDF topic.</p>"}</div></details><label class="progress"><input type="checkbox" data-topic="${safe(id)}" ${done.includes(id)?"checked":""}> Mark topic complete</label></article>`}).join(""):`<article class="card empty">No topics match. Adjust the search or filters.</article>`;
+grid.querySelectorAll("details").forEach(el=>{const summary=el.querySelector("summary");summary.addEventListener("click",e=>{e.preventDefault();el.open=!el.open});summary.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.open=!el.open}});el.addEventListener("toggle",()=>summary.setAttribute("aria-expanded",String(el.open)))});grid.querySelectorAll("[data-topic]").forEach(el=>el.addEventListener("change",()=>{let next=getDone();const id=el.dataset.topic;next=el.checked?[...new Set([...next,id])]:next.filter(x=>x!==id);safeSet(key,JSON.stringify(next));render()}));
+}
+["search","domainFilter","priorityFilter","statusFilter"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));document.getElementById("resetProgress").addEventListener("click",()=>{safeRemove(key);render()});render();
+document.getElementById("quizForm").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.currentTarget),answers=["b","b","a"];let score=0;answers.forEach((answer,i)=>{if(data.get("q"+(i+1))===answer)score++});document.getElementById("quizResult").textContent=score+"/3 correct. "+(score===3?"Strong reasoning.":"Review agent boundaries, approval and evaluation topics.");safeSet("ccdv-score",String(score))});document.getElementById("resetQuiz").addEventListener("click",()=>{document.getElementById("quizForm").reset();document.getElementById("quizResult").textContent="Answer all three questions to see your result.";safeRemove("ccdv-score")});const savedQuiz=safeGet("ccdv-score");if(savedQuiz!==null)document.getElementById("quizResult").textContent="Saved score: "+savedQuiz+"/3.";
+</script></body></html>
